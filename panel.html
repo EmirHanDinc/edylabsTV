@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanal Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1115);--card:light-dark(#fff,#181b21);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#646b76,#9aa2ad);--line:light-dark(#e2e5ea,#2a2f38);--acc:#e30a17;--ok:#1f9d55;--bad:#d64545}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;font-size:16px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:40px}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.s{padding:6px 10px;min-height:34px}
+button:disabled{opacity:.5;cursor:default}
+header{background:var(--acc);color:#fff;padding:18px 20px}
+header .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:26px;line-height:1.1;flex:1}
+.w{max-width:1240px;margin:0 auto}
+main{padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute);font-size:13px}
+.url{display:flex;gap:8px;align-items:center;margin-top:6px}
+.url code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;font-size:13px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14161a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90vw}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.off td{opacity:.45}
+.logo{width:40px;height:28px;object-fit:contain;border-radius:4px;background:var(--bg)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 8px;white-space:nowrap}
+.acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.name{font-weight:600}
+.surl{font-size:12px;color:var(--mute);overflow-wrap:anywhere;max-width:420px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(640px,94vw);max-height:90vh}
+dialog::backdrop{background:#0008}
+dialog .h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+dialog .h b{font-size:17px}
+dialog .b{padding:16px;overflow:auto;max-height:70vh}
+dialog .f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+video{width:100%;background:#000;border-radius:8px;aspect-ratio:16/9}
+.ilist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.ilist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;margin:0;cursor:pointer}
+.ilist input{width:auto}
+.dirty{background:#fff3;border-radius:20px;padding:3px 10px;font-size:13px}
+@media(max-width:700px){.hide-s{display:none}.surl{max-width:180px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>Kanal Paneli</h1>
+  <span id="dirty" class="dirty" hidden>Kaydedilmemiş değişiklik var</span>
+  <button id="saveBtn" class="s" style="background:#fff;color:#e30a17;font-weight:700;border:0" disabled>Kaydet ve yayınla</button>
+</div></header>
+
+<main class="w">
+  <section class="card" id="setup">
+    <div class="row" style="justify-content:space-between">
+      <b>GitHub bağlantısı</b>
+      <span class="mute" id="connInfo">Bağlı değil</span>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="owner">Kullanıcı adı</label><input id="owner" placeholder="ornek: edylabs"></div>
+      <div><label for="repo">Repo</label><input id="repo" placeholder="kanallarim"></div>
+      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
+      <div><label for="token">Erişim token'ı</label><input id="token" type="password" placeholder="github_pat_..."></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="p" id="connBtn">Bağlan ve yükle</button>
+      <button id="forgetBtn">Token'ı bu tarayıcıdan sil</button>
+      <span class="mute">Token sadece bu tarayıcıda saklanır, hiçbir yere gönderilmez (GitHub hariç).</span>
+    </div>
+  </section>
+
+  <section class="card" id="links" hidden>
+    <b>Oynatıcıya gireceğin adres</b>
+    <div class="url"><code id="pagesUrl"></code><button class="s" data-copy="pagesUrl">Kopyala</button></div>
+    <div class="url"><code id="rawUrl"></code><button class="s" data-copy="rawUrl">Kopyala</button></div>
+    <p class="mute" style="margin:8px 0 0">Üstteki GitHub Pages adresi (Pages açıksa), alttaki raw adres. Kaydettikten sonra liste yaklaşık 1–2 dakikada güncellenir.</p>
+    <div class="grid" style="margin-top:12px">
+      <div><label for="epg">EPG (yayın akışı) adresi, isteğe bağlı</label><input id="epg" placeholder="https://.../epg.xml"></div>
+    </div>
+  </section>
+
+  <section class="card" id="listCard" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <button class="p" id="addBtn">+ Kanal ekle</button>
+        <button id="importBtn">iptv-org'dan içe aktar</button>
+        <button id="pasteBtn">M3U yapıştır</button>
+      </div>
+      <div class="row">
+        <button id="runBtn">Link kontrolünü şimdi çalıştır</button>
+        <button id="reloadBtn">Yenile</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <input id="q" placeholder="Kanal ara" style="flex:2;min-width:160px">
+      <select id="gf" style="flex:1;min-width:140px"></select>
+    </div>
+    <p class="mute" id="statusInfo" style="margin:10px 0 0"></p>
+    <div style="overflow-x:auto;margin-top:8px">
+      <table>
+        <thead><tr><th></th><th></th><th>Kanal</th><th class="hide-s">Grup</th><th>Açık</th><th style="text-align:right">İşlem</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <p class="mute" id="empty" hidden>Henüz kanal yok. "iptv-org'dan içe aktar" ile Türk kanallarını hızlıca ekleyebilirsin.</p>
+  </section>
+</main>
+
+<dialog id="edit">
+  <div class="h"><b id="editTitle">Kanal</b><button class="s" data-close>Kapat</button></div>
+  <div class="b">
+    <div class="grid">
+      <div><label for="e_name">Kanal adı</label><input id="e_name"></div>
+      <div><label for="e_group">Grup</label><input id="e_group" list="groups" placeholder="Ulusal"></div>
+    </div>
+    <div style="margin-top:10px"><label for="e_url">Yayın adresi (.m3u8)</label><input id="e_url" placeholder="https://..."></div>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="e_logo">Logo adresi</label><input id="e_logo"></div>
+      <div><label for="e_tvg">tvg-id (EPG eşleşmesi)</label><input id="e_tvg" placeholder="TRT1.tr"></div>
+    </div>
+    <div style="margin-top:10px"><label for="e_opts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="e_opts" rows="2"></textarea></div>
+    <datalist id="groups"></datalist>
+  </div>
+  <div class="f"><button data-close>Vazgeç</button><button class="p" id="e_save">Tamam</button></div>
+</dialog>
+
+<dialog id="play">
+  <div class="h"><b id="playTitle">Test</b><button class="s" data-close>Kapat</button></div>
+  <div class="b">
+    <video id="vid" controls playsinline></video>
+    <p class="mute" id="playMsg" style="margin:8px 0 0"></p>
+  </div>
+</dialog>
+
+<dialog id="imp">
+  <div class="h"><b id="impTitle">İçe aktar</b><button class="s" data-close>Kapat</button></div>
+  <div class="b">
+    <div id="pasteBox" hidden><label for="pasteTxt">M3U içeriğini yapıştır</label><textarea id="pasteTxt" rows="6" placeholder="#EXTM3U&#10;#EXTINF:-1 ...,Kanal&#10;https://..."></textarea><button class="s" id="parseBtn" style="margin-top:8px">Oku</button></div>
+    <div class="row" style="margin-top:10px"><input id="iq" placeholder="Listede ara" style="flex:1"><button class="s" id="iall">Görünenleri seç</button><button class="s" id="inone">Temizle</button></div>
+    <p class="mute" id="iinfo" style="margin:8px 0 0"></p>
+    <div class="ilist" id="ilist"></div>
+  </div>
+  <div class="f"><button data-close>Vazgeç</button><button class="p" id="iadd">Seçilenleri ekle</button></div>
+</dialog>
+
+<div id="msg"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'm3uPanelCfg';
+let cfg = {owner:'', repo:'', branch:'main', token:''};
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+let data = {epg:'', channels:[]}, sha = null, status = {results:{}}, dirty = false, editIdx = -1, impItems = [], hls = null;
+
+const toast = (t, ms = 2600) => { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', ms); };
+const uid = () => Math.random().toString(36).slice(2, 10);
+const setDirty = v => { dirty = v; $('#dirty').hidden = !v; $('#saveBtn').disabled = !v; };
+
+// ---------- GitHub API ----------
+async function gh(path, opt = {}) {
+  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+    ...opt,
+    headers: {'Authorization': `Bearer ${cfg.token}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {})}
+  });
+  return r;
+}
+const b64enc = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(o); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+
+async function loadAll() {
+  $('#connInfo').textContent = 'Yükleniyor…';
+  const r = await gh(`contents/channels.json?ref=${encodeURIComponent(cfg.branch)}`);
+  if (r.status === 401) throw new Error('Token geçersiz.');
+  if (r.status === 404) {
+    const rr = await gh('');
+    if (rr.status === 404) throw new Error('Repo bulunamadı ya da token bu repoya erişemiyor.');
+    data = {epg:'', channels:[]}; sha = null;
+  } else if (!r.ok) throw new Error('GitHub hatası: ' + r.status);
+  else {
+    const j = await r.json(); sha = j.sha;
+    let d = JSON.parse(b64dec(j.content));
+    if (Array.isArray(d)) d = {epg:'', channels:d};
+    d.channels = (d.channels || []).map(c => ({id: c.id || uid(), enabled: c.enabled !== false, opts: c.opts || [], ...c}));
+    data = d;
+  }
+  status = {results:{}};
+  const s = await gh(`contents/status.json?ref=${encodeURIComponent(cfg.branch)}`, {headers:{Accept:'application/vnd.github.raw+json'}});
+  if (s.ok) { try { status = await s.json(); } catch (e) {} }
+  $('#epg').value = data.epg || '';
+  $('#connInfo').textContent = `${cfg.owner}/${cfg.repo} bağlı`;
+  $('#pagesUrl').textContent = `https://${cfg.owner.toLowerCase()}.github.io/${cfg.repo}/playlist.m3u`;
+  $('#rawUrl').textContent = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/playlist.m3u`;
+  $('#links').hidden = $('#listCard').hidden = false;
+  setDirty(false); render();
+}
+
+async function save() {
+  $('#saveBtn').disabled = true;
+  data.epg = $('#epg').value.trim();
+  const body = {message: 'Panelden kanal listesi güncellendi', content: b64enc(JSON.stringify(data, null, 2) + '\n'), branch: cfg.branch};
+  if (sha) body.sha = sha;
+  const r = await gh('contents/channels.json', {method:'PUT', body: JSON.stringify(body)});
+  if (r.status === 409) { toast('Repo başka yerden değişmiş. Yenile’ye basıp tekrar dene.', 4000); $('#saveBtn').disabled = false; return; }
+  if (!r.ok) { toast('Kaydedilemedi: ' + r.status + ' (token’ın Contents yazma izni var mı?)', 5000); $('#saveBtn').disabled = false; return; }
+  sha = (await r.json()).content.sha;
+  setDirty(false);
+  toast('Kaydedildi. Playlist 1–2 dakika içinde güncellenecek.', 4000);
+}
+
+// ---------- Liste ----------
+function render() {
+  const groups = [...new Set(data.channels.map(c => c.group || 'Diğer'))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const gsel = $('#gf'), cur = gsel.value;
+  gsel.innerHTML = '<option value="">Tüm gruplar</option>' + groups.map(g => `<option${g === cur ? ' selected' : ''}>${esc(g)}</option>`).join('');
+  $('#groups').innerHTML = groups.map(g => `<option value="${esc(g)}">`).join('');
+  const q = $('#q').value.trim().toLocaleLowerCase('tr'), gf = gsel.value;
+  const res = status.results || {};
+  $('#tb').innerHTML = data.channels.map((c, i) => {
+    if (gf && (c.group || 'Diğer') !== gf) return '';
+    if (q && !(c.name || '').toLocaleLowerCase('tr').includes(q)) return '';
+    const st = c.id in res ? (res[c.id] ? 'ok' : 'bad') : '';
+    const tip = st === 'ok' ? 'Son kontrolde yanıt verdi' : st === 'bad' ? 'Son kontrolde yanıt vermedi' : 'Henüz kontrol edilmedi';
+    return `<tr class="${c.enabled ? '' : 'off'}">
+      <td title="${tip}"><span class="dot ${st}"></span></td>
+      <td>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}</td>
+      <td><div class="name">${esc(c.name)}</div><div class="surl">${esc(c.url)}</div></td>
+      <td class="hide-s"><span class="tag">${esc(c.group || 'Diğer')}</span></td>
+      <td><input type="checkbox" data-a="tog" data-i="${i}" ${c.enabled ? 'checked' : ''} aria-label="Açık" style="width:20px;height:20px"></td>
+      <td><div class="acts">
+        <button class="s" data-a="up" data-i="${i}" title="Yukarı" aria-label="Yukarı">↑</button>
+        <button class="s" data-a="down" data-i="${i}" title="Aşağı" aria-label="Aşağı">↓</button>
+        <button class="s" data-a="play" data-i="${i}">Test</button>
+        <button class="s" data-a="edit" data-i="${i}">Düzenle</button>
+        <button class="s" data-a="del" data-i="${i}" style="color:var(--bad)">Sil</button>
+      </div></td></tr>`;
+  }).join('');
+  $('#empty').hidden = data.channels.length > 0;
+  const n = data.channels.length, on = data.channels.filter(c => c.enabled).length;
+  const bad = data.channels.filter(c => c.enabled && res[c.id] === false).length;
+  const when = status.updated ? new Date(status.updated).toLocaleString('tr-TR') : 'hiç';
+  $('#statusInfo').textContent = `${n} kanal, ${on} tanesi listede. Son link kontrolü: ${when}${bad ? `, ${bad} kanal yanıt vermedi` : ''}. Türkiye dışından erişilemeyen yayınlar kontrolde kırmızı görünebilir ama sende çalışır.`;
+}
+
+$('#tb').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const i = +b.dataset.i, a = b.dataset.a, ch = data.channels;
+  if (a === 'tog') { ch[i].enabled = b.checked; setDirty(true); render(); return; }
+  if (a === 'up' && i > 0) { [ch[i - 1], ch[i]] = [ch[i], ch[i - 1]]; setDirty(true); render(); }
+  if (a === 'down' && i < ch.length - 1) { [ch[i + 1], ch[i]] = [ch[i], ch[i + 1]]; setDirty(true); render(); }
+  if (a === 'edit') openEdit(i);
+  if (a === 'play') openPlay(ch[i]);
+  if (a === 'del') {
+    if (b.dataset.sure) { ch.splice(i, 1); setDirty(true); render(); }
+    else { b.dataset.sure = 1; b.textContent = 'Emin misin?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Sil'; } }, 3000); }
+  }
+});
+
+// ---------- Düzenle ----------
+function openEdit(i) {
+  editIdx = i;
+  const c = i >= 0 ? data.channels[i] : {name:'', group:'Ulusal', url:'', logo:'', tvg_id:'', opts:[]};
+  $('#editTitle').textContent = i >= 0 ? 'Kanalı düzenle' : 'Yeni kanal';
+  $('#e_name').value = c.name || ''; $('#e_group').value = c.group || ''; $('#e_url').value = c.url || '';
+  $('#e_logo').value = c.logo || ''; $('#e_tvg').value = c.tvg_id || ''; $('#e_opts').value = (c.opts || []).join('\n');
+  $('#edit').showModal(); $('#e_name').focus();
+}
+$('#e_save').addEventListener('click', () => {
+  const name = $('#e_name').value.trim(), url = $('#e_url').value.trim();
+  if (!name || !url) { toast('Kanal adı ve yayın adresi gerekli.'); return; }
+  const v = {name, url, group: $('#e_group').value.trim() || 'Diğer', logo: $('#e_logo').value.trim(), tvg_id: $('#e_tvg').value.trim(),
+             opts: $('#e_opts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#'))};
+  if (editIdx >= 0) Object.assign(data.channels[editIdx], v);
+  else data.channels.push({id: uid(), enabled: true, ...v});
+  $('#edit').close(); setDirty(true); render();
+});
+
+// ---------- Test oynatma ----------
+function openPlay(c) {
+  $('#playTitle').textContent = c.name; $('#playMsg').textContent = 'Yükleniyor…';
+  const v = $('#vid');
+  if (hls) { hls.destroy(); hls = null; }
+  $('#play').showModal();
+  const fail = () => { $('#playMsg').textContent = 'Tarayıcıda açılmadı. Bu her zaman ölü link demek değil: bazı yayınlar tarayıcı erişimini (CORS) engeller ama VLC ve IPTV uygulamalarında çalışır.'; };
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls(); hls.loadSource(c.url); hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { $('#playMsg').textContent = 'Yayın açıldı.'; v.play().catch(() => {}); });
+    hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
+  } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+    v.src = c.url; v.onloadedmetadata = () => { $('#playMsg').textContent = 'Yayın açıldı.'; v.play().catch(() => {}); }; v.onerror = fail;
+  } else fail();
+}
+$('#play').addEventListener('close', () => { const v = $('#vid'); v.pause(); if (hls) { hls.destroy(); hls = null; } v.removeAttribute('src'); v.load(); });
+
+// ---------- İçe aktarma ----------
+function parseM3U(txt) {
+  const out = []; let cur = null;
+  for (const raw of txt.split(/\r?\n/)) {
+    const l = raw.trim(); if (!l) continue;
+    if (l.startsWith('#EXTINF')) {
+      const attr = k => (l.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
+      const ci = l.lastIndexOf(',');
+      cur = {name: ci >= 0 ? l.slice(ci + 1).trim() : 'Kanal', tvg_id: attr('tvg-id'), logo: attr('tvg-logo'), group: attr('group-title').split(';')[0] || 'Diğer', opts: []};
+    } else if (l.startsWith('#EXTVLCOPT') && cur) cur.opts.push(l);
+    else if (!l.startsWith('#') && cur) { cur.url = l; out.push(cur); cur = null; }
+  }
+  return out;
+}
+function renderImp() {
+  const q = $('#iq').value.trim().toLocaleLowerCase('tr');
+  const have = new Set(data.channels.map(c => c.url));
+  $('#ilist').innerHTML = impItems.map((c, i) => {
+    if (q && !c.name.toLocaleLowerCase('tr').includes(q)) return '';
+    const dup = have.has(c.url);
+    return `<label><input type="checkbox" data-ii="${i}" ${c._sel ? 'checked' : ''} ${dup ? 'disabled' : ''}><span style="flex:1">${esc(c.name)}</span><span class="tag">${dup ? 'Zaten var' : esc(c.group)}</span></label>`;
+  }).join('');
+  $('#iinfo').textContent = `${impItems.length} kanal bulundu, ${impItems.filter(c => c._sel).length} seçili.`;
+}
+$('#ilist').addEventListener('change', e => { const i = e.target.dataset.ii; if (i != null) { impItems[i]._sel = e.target.checked; $('#iinfo').textContent = `${impItems.length} kanal bulundu, ${impItems.filter(c => c._sel).length} seçili.`; } });
+$('#iq').addEventListener('input', renderImp);
+$('#iall').addEventListener('click', () => { $('#ilist').querySelectorAll('input:not(:disabled)').forEach(x => impItems[x.dataset.ii]._sel = true); renderImp(); });
+$('#inone').addEventListener('click', () => { impItems.forEach(c => c._sel = false); renderImp(); });
+$('#iadd').addEventListener('click', () => {
+  const sel = impItems.filter(c => c._sel); if (!sel.length) { toast('Hiç kanal seçmedin.'); return; }
+  sel.forEach(({_sel, ...c}) => data.channels.push({id: uid(), enabled: true, ...c}));
+  $('#imp').close(); setDirty(true); render(); toast(sel.length + ' kanal eklendi. Kaydetmeyi unutma.');
+});
+$('#importBtn').addEventListener('click', async () => {
+  $('#impTitle').textContent = "iptv-org Türkiye listesi"; $('#pasteBox').hidden = true; impItems = []; $('#iq').value = ''; renderImp();
+  $('#iinfo').textContent = 'Liste indiriliyor…'; $('#imp').showModal();
+  try {
+    const r = await fetch('https://iptv-org.github.io/iptv/countries/tr.m3u');
+    impItems = parseM3U(await r.text()); renderImp();
+  } catch (e) { $('#iinfo').textContent = 'Liste indirilemedi: ' + e.message; }
+});
+$('#pasteBtn').addEventListener('click', () => {
+  $('#impTitle').textContent = 'M3U yapıştır'; $('#pasteBox').hidden = false; $('#pasteTxt').value = ''; impItems = []; $('#iq').value = ''; renderImp();
+  $('#imp').showModal(); $('#pasteTxt').focus();
+});
+$('#parseBtn').addEventListener('click', () => { impItems = parseM3U($('#pasteTxt').value); impItems.forEach(c => c._sel = true); renderImp(); });
+
+// ---------- Genel ----------
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); toast('Kopyalandı'); } catch (e) { toast('Kopyalanamadı, elle seç.'); }
+}));
+$('#q').addEventListener('input', render);
+$('#gf').addEventListener('change', render);
+$('#epg').addEventListener('input', () => setDirty(true));
+$('#addBtn').addEventListener('click', () => openEdit(-1));
+$('#saveBtn').addEventListener('click', save);
+$('#reloadBtn').addEventListener('click', () => { if (dirty && !$('#reloadBtn').dataset.sure) { $('#reloadBtn').dataset.sure = 1; $('#reloadBtn').textContent = 'Değişiklikler gidecek, tekrar bas'; return; } delete $('#reloadBtn').dataset.sure; $('#reloadBtn').textContent = 'Yenile'; loadAll().catch(e => toast(e.message, 4000)); });
+$('#runBtn').addEventListener('click', async () => {
+  const r = await gh('actions/workflows/build.yml/dispatches', {method:'POST', body: JSON.stringify({ref: cfg.branch})});
+  toast(r.status === 204 ? 'Kontrol başlatıldı. 1–2 dakika sonra Yenile’ye bas.' : 'Başlatılamadı (' + r.status + '). Token’ın Actions yazma izni var mı?', 4500);
+});
+$('#connBtn').addEventListener('click', () => {
+  cfg = {owner: $('#owner').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main', token: $('#token').value.trim()};
+  if (!cfg.owner || !cfg.repo || !cfg.token) { toast('Kullanıcı adı, repo ve token gerekli.'); return; }
+  try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+  loadAll().catch(e => { $('#connInfo').textContent = 'Bağlanamadı'; toast(e.message, 4500); });
+});
+$('#forgetBtn').addEventListener('click', () => { cfg.token = ''; $('#token').value = ''; try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} toast('Token silindi.'); });
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+$('#owner').value = cfg.owner; $('#repo').value = cfg.repo; $('#branch').value = cfg.branch; $('#token').value = cfg.token;
+if (cfg.owner && cfg.repo && cfg.token) loadAll().catch(e => { $('#connInfo').textContent = 'Bağlanamadı'; toast(e.message, 4500); });
+}
+</script>
+</body>
+</html>
