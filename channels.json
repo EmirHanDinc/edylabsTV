@@ -1,5 +1,6 @@
 {
   "epg": "",
+  "server": "https://edylabs-tv.edylabss.workers.dev",
   "categories": {
     "live": [
       "Ulusal",
