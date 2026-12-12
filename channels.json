@@ -789,6 +789,26 @@
       "poster": "https://archive.org/services/img/charlie_chaplin_film_fest",
       "desc": "Four Chaplin shorts from 1917: The Adventurer, The Cure, Easy Street and The Immigrant, presented with music and sound effects. You can find more information regarding this film on its IMDb page.",
       "src": "archive:charlie_chaplin_film_fest"
+    },
+    {
+      "id": "et3jmh5j",
+      "enabled": true,
+      "name": "Avengers: Doomsday",
+      "url": "https://image.tmdb.org/t/p/w500/6G1pDOTBl1xN9YbYiZ3mlOZrGWQ.jpg",
+      "year": "2026",
+      "category": "Aksiyon",
+      "poster": "https://image.tmdb.org/t/p/w500/6G1pDOTBl1xN9YbYiZ3mlOZrGWQ.jpg",
+      "desc": ""
+    },
+    {
+      "id": "07wc9end",
+      "enabled": true,
+      "name": "Dune: Part III",
+      "url": "https://image.tmdb.org/t/p/w500/sfAtwC0GSdcwVnstu62Mv3n0lbh.jpg",
+      "year": "2026",
+      "category": "Aksiyon",
+      "poster": "https://image.tmdb.org/t/p/w500/sfAtwC0GSdcwVnstu62Mv3n0lbh.jpg",
+      "desc": ""
     }
   ],
   "series": [
