@@ -9,7 +9,18 @@
       "Belgesel",
       "Müzik",
       "Dini",
-      "Yerel"
+      "Yerel",
+      "News",
+      "General",
+      "Undefined",
+      "Business",
+      "Lifestyle",
+      "Music",
+      "Documentary",
+      "Kids",
+      "Education",
+      "Sports",
+      "Diğer"
     ],
     "movie": [
       "Aksiyon",
@@ -145,7 +156,7 @@
       "name": "Kanal 7 (720p)",
       "tvg_id": "Kanal7.tr@SD",
       "logo": "https://i.imgur.com/0gq9xOm.png",
-      "group": "Entertainment",
+      "group": "Diğer",
       "opts": [],
       "url": "https://kanal7.blutv.com/blutv_kanal7_live/live.m3u8"
     },
@@ -155,7 +166,7 @@
       "name": "Kanal 7 Avrupa (720p) [Not 24/7]",
       "tvg_id": "Kanal7Avrupa.tr@SD",
       "logo": "https://i.imgur.com/wlfyj5l.png",
-      "group": "Entertainment",
+      "group": "Diğer",
       "opts": [],
       "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
     },
@@ -175,7 +186,7 @@
       "name": "NOW (720p)",
       "tvg_id": "NOW.tr@SD",
       "logo": "https://i.imgur.com/5EYjWK7.png",
-      "group": "Entertainment",
+      "group": "Diğer",
       "opts": [],
       "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
     },
@@ -315,7 +326,7 @@
       "name": "TRT Genc (1440p) [Geo-blocked]",
       "tvg_id": "TRTGenc.tr@SD",
       "logo": "https://i.imgur.com/fCHQYWS.png",
-      "group": "Culture",
+      "group": "Diğer",
       "opts": [],
       "url": "https://tv-trtgenc.medya.trt.com.tr/master.m3u8"
     },
