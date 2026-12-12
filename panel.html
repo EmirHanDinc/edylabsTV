@@ -130,6 +130,7 @@ aside .brand{padding:4px 8px 18px}
     <button class="nav" data-v="sr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 16v4M15 16v4"/></svg>Diziler<span class="cnt" id="nSr">0</span></button>
     <div class="nsep">Yönetim</div>
     <button class="nav" data-v="ct"><svg class="i" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Kategoriler</button>
+    <button class="nav" data-v="us"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Kullanıcılar<span class="cnt" id="nUs">0</span></button>
     <button class="nav" data-v="pl"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Playlist linkleri</button>
     <button class="nav" data-v="st"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</button>
     <div class="sfoot">
@@ -269,6 +270,62 @@ aside .brand{padding:4px 8px 18px}
         </div>
         <div class="grl" id="grl"></div>
         <p class="mute" style="font-size:13px;margin:10px 2px 0">Sıra, oynatıcıda kategorilerin görünme sırasını belirler. Adı değiştirince içindeki her şey güncellenir. Silinen kategorideki içerikler "Diğer" kategorisine taşınır.</p>
+      </section>
+
+      <!-- KULLANICILAR -->
+      <style>
+      .ul{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+      .uh,.ur{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 150px minmax(0,1.1fr) 52px 150px;gap:12px;align-items:center;padding:10px 14px}
+      .uh{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);font-weight:500}
+      .ur{border-bottom:1px solid var(--line)}
+      .ur:last-child{border-bottom:0}
+      .ur.off .un{opacity:.45}
+      .un b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .un small{color:var(--mute);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .pw{display:flex;align-items:center;gap:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+      .pw code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .pk{display:flex;gap:4px;flex-wrap:wrap}
+      .pk .chip.on{border-color:var(--ok);color:var(--ok)}
+      .pk .chip.no{opacity:.35;text-decoration:line-through}
+      .ex b{display:block;font-size:13.5px;font-weight:600}
+      .ex small{font-size:12px;color:var(--mute)}
+      .ex.warn small{color:var(--warn)}.ex.bad b,.ex.bad small{color:var(--bad)}
+      .setupCard{border-color:var(--acc)}
+      .keybox{display:flex;gap:8px;align-items:center;margin-top:8px}
+      .keybox code{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px;overflow-wrap:anywhere}
+      @media(max-width:900px){.uh{display:none}.ur{grid-template-columns:minmax(0,1fr) 52px;row-gap:8px}.ur .un{grid-column:1}.ur .swc{grid-column:2;grid-row:1}.ur .pw,.ur .pk,.ur .ex,.ur .acts{grid-column:1/-1}.ur .acts{justify-content:flex-start}}
+      </style>
+      <section id="pUs" class="hide">
+        <div class="card setupCard hide" id="usSetup">
+          <h3>Kullanıcı sistemini başlat</h3>
+          <div class="mute" style="font-size:13.5px;margin:4px 0 12px">Kullanıcılar repoya şifreli olarak kaydedilecek. Bunun için bir anahtar üretilir ve panel girişine eklenir; panel şifren bir kez sorulacak. Ardından bu anahtarı Cloudflare Worker'a USERS_KEY olarak ekleyeceksin.</div>
+          <button class="p" id="usInit">Başlat</button>
+        </div>
+        <div id="usMain" class="hide">
+          <div class="stats">
+            <div class="stat" style="cursor:default"><b id="uAll">0</b><span>Toplam kullanıcı</span></div>
+            <div class="stat ok" style="cursor:default"><b id="uAct">0</b><span>Aktif</span></div>
+            <div class="stat" style="cursor:default"><b id="uSoon" style="color:var(--warn)">0</b><span>7 gün içinde bitecek</span></div>
+            <div class="stat bad" style="cursor:default"><b id="uExp">0</b><span>Süresi dolan / kapalı</span></div>
+          </div>
+          <div class="tools">
+            <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="uq" placeholder="Kullanıcı ara"></div>
+            <select id="uf" aria-label="Durum"><option value="">Tüm kullanıcılar</option><option value="act">Aktif</option><option value="soon">Yakında bitecek</option><option value="exp">Süresi dolan</option><option value="off">Kapalı</option></select>
+            <button class="p" id="uAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kullanıcı ekle</button>
+          </div>
+          <div class="ul">
+            <div class="uh"><span>Kullanıcı</span><span>Şifre</span><span>Paket</span><span>Bitiş</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
+            <div id="uRows"></div>
+          </div>
+          <p class="mute" style="font-size:13px;margin:10px 2px 16px">Kullanıcı değişiklikleri anında kaydedilir ve 1–2 dakika içinde sunucuda geçerli olur. Süresi dolan ya da kapatılan kullanıcı uygulamada "Üyelik süresi doldu" / "Hesap kapalı" uyarısı alır.</p>
+          <div class="card">
+            <h3>Xtream sunucusu</h3>
+            <div class="mute" style="font-size:13.5px">Cloudflare Worker adresin. Kullanıcı bilgilerini kopyalarken bu adres kullanılır.</div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="srvUrl" placeholder="https://edylabs-tv.hesabin.workers.dev" style="flex:1 1 260px"><button id="srvSave">Kaydet</button></div>
+            <div style="margin-top:14px"><b style="font-size:14px">USERS_KEY</b><div class="mute" style="font-size:13px">Bu değeri Cloudflare'de Worker → Settings → Variables and Secrets bölümüne <b>Secret</b> olarak, adı USERS_KEY olacak şekilde ekle. Kimseyle paylaşma.</div>
+              <div class="keybox"><code id="ukey">••••••••••••••••</code><button class="sm" id="ukeyShow">Göster</button><button class="sm" id="ukeyCopy">Kopyala</button></div></div>
+          </div>
+        </div>
       </section>
 
       <!-- PLAYLIST -->
@@ -436,6 +493,28 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
   <div class="df"><button class="d g" id="srDel" style="margin-right:auto">Diziyi sil</button><button data-close>Vazgeç</button><button class="p" id="srSave">Tamam</button></div>
 </dialog>
 
+<dialog id="dUser">
+  <div class="dh"><b id="uTitle">Kullanıcı</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="g2">
+      <div><label for="uName">Kullanıcı adı</label><input id="uName" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="uPass">Şifre</label><div style="display:flex;gap:8px"><input id="uPass" autocomplete="off" autocapitalize="none" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace"><button id="uGen" title="Rastgele şifre üret">Üret</button></div></div>
+    </div>
+    <div class="g2">
+      <div><label for="uDur">Süre</label><select id="uDur"><option value="0">Süresiz</option><option value="1">1 ay</option><option value="3">3 ay</option><option value="6">6 ay</option><option value="12">1 yıl</option><option value="c">Özel tarih</option><option value="keep" class="hide" id="uKeep">Mevcut bitiş tarihini koru</option></select></div>
+      <div><label for="uExpD">Bitiş tarihi</label><input id="uExpD" type="date"></div>
+    </div>
+    <label>Paket</label>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" class="ck" id="uLive" checked>Kanallar</label>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" class="ck" id="uMovie" checked>Filmler</label>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" class="ck" id="uSeries" checked>Diziler</label>
+    </div>
+    <div><label for="uNote">Not (sadece sen görürsün)</label><input id="uNote" placeholder="Örn. Annemin tableti"></div>
+  </div>
+  <div class="df"><button class="d g" id="uDel" style="margin-right:auto">Kullanıcıyı sil</button><button data-close>Vazgeç</button><button class="p" id="uSave">Kaydet</button></div>
+</dialog>
+
 <dialog id="dPlay">
   <div class="dh"><b id="pTitle">Test</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
   <div class="db"><video id="pVid" controls playsinline></video><div class="vmsg" id="pMsg"></div></div>
@@ -478,7 +557,7 @@ const DEF_CATS = {
   movie:['Aksiyon','Komedi','Dram','Korku','Bilim Kurgu','Animasyon','Belgesel','Yerli'],
   series:['Yerli','Yabancı','Animasyon','Belgesel']
 };
-const emptyData = () => ({epg:'', categories:JSON.parse(JSON.stringify(DEF_CATS)), channels:[], movies:[], series:[]});
+const emptyData = () => ({epg:'', server:'', categories:JSON.parse(JSON.stringify(DEF_CATS)), channels:[], movies:[], series:[]});
 const S = {cfg:null, data:emptyData(), sha:null, saved:'', status:{results:{}}, hist:[], sel:new Set(), view:'ch', ctType:'live', lastRun:null, poll:null};
 
 /* ---------- yardımcılar ---------- */
@@ -512,12 +591,13 @@ async function keyFrom(pw, salt, iter = ITER){
 }
 async function seal(cfg, pw){
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFrom(pw, salt), enc.encode(JSON.stringify({token:cfg.token})));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFrom(pw, salt), enc.encode(JSON.stringify({token:cfg.token, usersKey:cfg.usersKey || ''})));
   return {v:1, owner:cfg.owner, repo:cfg.repo, branch:cfg.branch, iter:ITER, salt:b64(salt), iv:b64(iv), data:b64(new Uint8Array(ct))};
 }
 async function unseal(a, pw){
   const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(a.iv)}, await keyFrom(pw, unb64(a.salt), a.iter || ITER), unb64(a.data));
-  return {owner:a.owner, repo:a.repo, branch:a.branch, token:JSON.parse(dec.decode(pt)).token};
+  const x = JSON.parse(dec.decode(pt));
+  return {owner:a.owner, repo:a.repo, branch:a.branch, token:x.token, usersKey:x.usersKey || ''};
 }
 
 /* ---------- GitHub ---------- */
@@ -605,7 +685,7 @@ async function enterApp(){
   $('#links').innerHTML = FILES.map(([n, f], i) => `<div class="lnk"><span>${n}</span><code id="lk${i}">${esc(base + f)}</code><button class="sm" data-copy="lk${i}">Kopyala</button></div>`).join('');
   $('#rawBase').textContent = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
   $('#actLink').href = `https://github.com/${owner}/${repo}/actions`;
-  try { await loadData(); } catch (e) {
+  try { await loadData(); await loadUsers(); } catch (e) {
     if (e.auth) { ss.del(SS_SES); toast(e.message, 6000); const a = await readAuth(); if (a) { S.auth = a; show('#vLogin'); } else show('#vSetup'); return; }
     toast(e.message, 5000);
   }
@@ -614,7 +694,7 @@ async function enterApp(){
 function normalize(d){
   if (Array.isArray(d)) d = {channels:d};
   const out = emptyData();
-  out.epg = d.epg || '';
+  out.epg = d.epg || ''; out.server = d.server || '';
   if (d.categories) ['live','movie','series'].forEach(t => { if (Array.isArray(d.categories[t])) out.categories[t] = d.categories[t]; });
   out.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
   out.movies = (d.movies || []).map(m => ({...m, id:m.id || uid(), enabled:m.enabled !== false, category:m.category || 'Diğer'}));
@@ -681,7 +761,7 @@ function filtered(){
   });
 }
 const isFiltered = () => !!($('#q').value.trim() || $('#fg').value || $('#fs').value);
-function renderAll(){ renderStats(); renderFilters(); renderRows(); renderMovies(); renderSeries(); renderCats(); renderPl(); syncBar(); }
+function renderAll(){ renderStats(); renderFilters(); renderRows(); renderMovies(); renderSeries(); renderCats(); renderPl(); if (S.cfg) renderUsers(); syncBar(); }
 function renderStats(){
   const ch = S.data.channels;
   $('#sAll').textContent = ch.length; $('#sOn').textContent = ch.filter(c => c.enabled).length;
@@ -1203,9 +1283,165 @@ $('#logoutBtn').addEventListener('click', async () => {
 });
 $('#themeBtn').addEventListener('click', () => { const l = document.documentElement.classList.toggle('light'); ls.set(LS_THEME, l ? 'light' : 'dark'); });
 
+/* ---------- kullanıcılar ---------- */
+const USERS_FILE = 'users.enc.json';
+S.users = []; S.usersSha = null;
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const todayStr = () => ymd(new Date());
+function addMonths(base, m){ const d = base ? new Date(base + 'T12:00:00') : new Date(); if (base && base < todayStr()) d.setTime(Date.now()); d.setMonth(d.getMonth() + m); return ymd(d); }
+const daysLeft = exp => Math.round((new Date(exp + 'T12:00:00') - new Date(todayStr() + 'T12:00:00')) / 864e5);
+function uState(u){
+  if (u.enabled === false) return 'off';
+  if (!u.exp) return 'act';
+  const d = daysLeft(u.exp);
+  return d < 0 ? 'exp' : d <= 7 ? 'soon' : 'act';
+}
+const trDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}) : '';
+function randPass(n = 10){ const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint8Array(n)); return [...r].map(x => a[x % a.length]).join(''); }
+async function usersKeyObj(){ return crypto.subtle.importKey('raw', unb64(S.cfg.usersKey), 'AES-GCM', false, ['encrypt','decrypt']); }
+
+async function loadUsers(){
+  S.users = []; S.usersSha = null;
+  if (!S.cfg.usersKey) { renderUsers(); return; }
+  const r = await gh(`contents/${USERS_FILE}?ref=${encodeURIComponent(S.cfg.branch)}`);
+  if (r.ok) {
+    const j = await r.json(); S.usersSha = j.sha;
+    try {
+      const e = JSON.parse(dec.decode(unb64(j.content)));
+      const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(e.iv)}, await usersKeyObj(), unb64(e.data));
+      S.users = JSON.parse(dec.decode(pt)).users || [];
+    } catch (err) { toast('Kullanıcı listesi çözülemedi. Anahtar değişmiş olabilir.', 5000); }
+  }
+  renderUsers();
+}
+async function saveUsers(msg = 'Kullanıcılar güncellendi'){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await usersKeyObj(), enc.encode(JSON.stringify({users:S.users})));
+  const body = JSON.stringify({v:1, iv:b64(iv), data:b64(new Uint8Array(ct))}) + '\n';
+  let r = await putFile(USERS_FILE, body, msg, S.usersSha);
+  if (r.status === 409 || r.status === 422) { S.usersSha = await getSha(USERS_FILE); r = await putFile(USERS_FILE, body, msg, S.usersSha); }
+  if (!r.ok) { toast('Kullanıcılar kaydedilemedi (' + r.status + ').', 5000); return false; }
+  S.usersSha = (await r.json()).content.sha; renderUsers(); return true;
+}
+function renderUsers(){
+  $('#nUs').textContent = S.users.length;
+  const ready = !!(S.cfg && S.cfg.usersKey);
+  $('#usSetup').classList.toggle('hide', ready); $('#usMain').classList.toggle('hide', !ready);
+  if (!ready) return;
+  const st = S.users.map(uState);
+  $('#uAll').textContent = S.users.length; $('#uAct').textContent = st.filter(x => x === 'act' || x === 'soon').length;
+  $('#uSoon').textContent = st.filter(x => x === 'soon').length; $('#uExp').textContent = st.filter(x => x === 'exp' || x === 'off').length;
+  const q = $('#uq').value.trim().toLocaleLowerCase('tr'), f = $('#uf').value;
+  const list = S.users.filter(u => (!q || (u.username + ' ' + (u.note || '')).toLocaleLowerCase('tr').includes(q)) && (!f || uState(u) === f || (f === 'act' && uState(u) === 'soon')));
+  if (document.activeElement !== $('#srvUrl')) $('#srvUrl').value = S.data.server || '';
+  if (!S.users.length) { $('#uRows').innerHTML = '<div class="emptyBox"><b>Henüz kullanıcı yok</b>"Kullanıcı ekle" ile ilk kullanıcıyı oluştur.</div>'; return; }
+  if (!list.length) { $('#uRows').innerHTML = '<div class="emptyBox"><b>Sonuç yok</b>Filtreyi temizlemeyi dene.</div>'; return; }
+  $('#uRows').innerHTML = list.map(u => {
+    const s = uState(u), d = u.exp ? daysLeft(u.exp) : null;
+    const exTxt = !u.exp ? '<b>Süresiz</b><small>Bitiş tarihi yok</small>' : `<b>${esc(trDate(u.exp))}</b><small>${d < 0 ? `${-d} gün önce doldu` : d === 0 ? 'Bugün bitiyor' : `${d} gün kaldı`}</small>`;
+    const pk = [['live','Kanal'],['movie','Film'],['series','Dizi']].map(([k, n]) => `<span class="chip ${u[k] === false ? 'no' : 'on'}">${n}</span>`).join('');
+    return `<div class="ur${u.enabled === false ? ' off' : ''}" data-u="${esc(u.username)}">
+      <span class="un"><b>${esc(u.username)}</b><small>${esc(u.note || ' ')}</small></span>
+      <span class="pw"><code data-pw>••••••••</code><button class="g sm" data-a="pshow" aria-label="Şifreyi göster">👁</button></span>
+      <span class="pk">${pk}</span>
+      <span class="ex ${s === 'exp' ? 'bad' : s === 'soon' ? 'warn' : ''}">${exTxt}</span>
+      <span class="swc"><label class="sw" title="Hesap açık"><input type="checkbox" data-a="utog" ${u.enabled === false ? '' : 'checked'} aria-label="Hesap açık"><span></span></label></span>
+      <span class="acts">
+        <button class="g sm" data-a="ext" title="Süreyi 1 ay uzat">+1 ay</button>
+        <button class="g sm" data-a="info" title="Giriş bilgilerini kopyala">${ICON.dup}</button>
+        <button class="g sm" data-a="uedit" title="Düzenle" aria-label="Düzenle">${ICON.edit}</button>
+      </span></div>`;
+  }).join('');
+}
+const findUser = name => S.users.find(u => u.username === name);
+$('#uRows').addEventListener('click', async e => {
+  const row = e.target.closest('.ur'); if (!row) return;
+  const u = findUser(row.dataset.u), a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'pshow') { const c = row.querySelector('[data-pw]'); c.textContent = c.textContent.startsWith('•') ? u.password : '••••••••'; }
+  if (a === 'uedit') openUser(u);
+  if (a === 'ext') { const old = u.exp; u.exp = addMonths(u.exp || '', 1); if (await saveUsers(`${u.username}: süre uzatıldı`)) toast(`${u.username} için bitiş: ${trDate(u.exp)}`); else u.exp = old; }
+  if (a === 'info') {
+    const t = `Sunucu: ${S.data.server || '(Xtream sunucu adresi)'}\nKullanıcı adı: ${u.username}\nŞifre: ${u.password}${u.exp ? '\nBitiş: ' + trDate(u.exp) : ''}`;
+    try { await navigator.clipboard.writeText(t); toast(S.data.server ? 'Giriş bilgileri kopyalandı' : 'Kopyalandı. Sunucu adresini aşağıdan kaydetmeyi unutma.', 3500); } catch (err) { toast('Kopyalanamadı.'); }
+  }
+});
+$('#uRows').addEventListener('change', async e => {
+  if (e.target.dataset.a !== 'utog') return;
+  const u = findUser(e.target.closest('.ur').dataset.u); u.enabled = e.target.checked;
+  if (await saveUsers(`${u.username}: ${u.enabled ? 'açıldı' : 'kapatıldı'}`)) toast(`${u.username} ${u.enabled ? 'açıldı' : 'kapatıldı'}`); else { u.enabled = !u.enabled; renderUsers(); }
+});
+$('#uq').addEventListener('input', renderUsers);
+$('#uf').addEventListener('change', renderUsers);
+
+let uEditing = null;
+function openUser(u){
+  uEditing = u || null;
+  $('#uTitle').textContent = u ? 'Kullanıcıyı düzenle' : 'Yeni kullanıcı';
+  $('#uName').value = u ? u.username : ''; $('#uPass').value = u ? u.password : randPass();
+  $('#uKeep').classList.toggle('hide', !u || !u.exp);
+  $('#uDur').value = u ? (u.exp ? 'keep' : '0') : '1';
+  $('#uExpD').value = u && u.exp ? u.exp : addMonths('', 1);
+  $('#uExpD').disabled = !(u && u.exp) && $('#uDur').value === '0';
+  $('#uLive').checked = !u || u.live !== false; $('#uMovie').checked = !u || u.movie !== false; $('#uSeries').checked = !u || u.series !== false;
+  $('#uNote').value = u ? (u.note || '') : '';
+  $('#uDel').classList.toggle('hide', !u);
+  $('#dUser').showModal(); (u ? $('#uNote') : $('#uName')).focus();
+}
+$('#uDur').addEventListener('change', () => {
+  const v = $('#uDur').value;
+  if (v === '0') { $('#uExpD').disabled = true; }
+  else if (v === 'c' || v === 'keep') { $('#uExpD').disabled = false; if (v === 'keep' && uEditing) $('#uExpD').value = uEditing.exp; }
+  else { $('#uExpD').disabled = false; $('#uExpD').value = addMonths(uEditing && uEditing.exp ? uEditing.exp : '', +v); }
+});
+$('#uExpD').addEventListener('input', () => { if (!['c','keep'].includes($('#uDur').value)) $('#uDur').value = 'c'; });
+$('#uGen').addEventListener('click', () => { $('#uPass').value = randPass(); });
+$('#uAdd').addEventListener('click', () => openUser(null));
+$('#uSave').addEventListener('click', async () => {
+  const name = $('#uName').value.trim(), pass = $('#uPass').value.trim();
+  if (!/^[A-Za-z0-9._-]{3,32}$/.test(name)) return toast('Kullanıcı adı 3–32 karakter olmalı; harf, rakam, nokta, tire ve alt çizgi kullanılabilir.', 4500);
+  if (!/^[A-Za-z0-9._-]{6,64}$/.test(pass)) return toast('Şifre en az 6 karakter olmalı; harf, rakam, nokta, tire ve alt çizgi kullanılabilir.', 4500);
+  const other = S.users.find(u => u.username === name && u !== uEditing);
+  if (other) return toast('Bu kullanıcı adı zaten var.');
+  if (!$('#uLive').checked && !$('#uMovie').checked && !$('#uSeries').checked) return toast('En az bir paket seç.');
+  const exp = $('#uDur').value === '0' ? '' : $('#uExpD').value;
+  const v = {username:name, password:pass, exp, live:$('#uLive').checked, movie:$('#uMovie').checked, series:$('#uSeries').checked, note:$('#uNote').value.trim()};
+  const backup = clone(S.users);
+  if (uEditing) Object.assign(uEditing, v); else S.users.push({...v, enabled:true, created:todayStr()});
+  $('#uSave').disabled = true;
+  const ok = await saveUsers(uEditing ? `${name}: güncellendi` : `${name}: eklendi`);
+  $('#uSave').disabled = false;
+  if (ok) { $('#dUser').close(); toast(uEditing ? 'Kullanıcı güncellendi' : `${name} eklendi. Giriş bilgilerini kopyalamak için satırdaki kopyala simgesine bas.`, 4000); }
+  else { S.users = backup; renderUsers(); }
+});
+$('#uDel').addEventListener('click', async () => {
+  const u = uEditing; $('#dUser').close();
+  if (!await confirmBox(`"${u.username}" silinsin mi?`, 'Bu kullanıcı artık giriş yapamaz. Bu işlem geri alınamaz.', 'Sil')) return;
+  const backup = clone(S.users); S.users = S.users.filter(x => x !== u);
+  if (await saveUsers(`${u.username}: silindi`)) toast('Kullanıcı silindi'); else { S.users = backup; renderUsers(); }
+});
+$('#usInit').addEventListener('click', async () => {
+  const ok = await dlg('Panel şifren', '<input id="apw" type="password" style="margin-top:8px" autocomplete="current-password">', 'Onayla');
+  const pw = ok ? $('#apw').value : ''; if (!pw) return;
+  try { await unseal(S.auth, pw); } catch (e) { return toast('Panel şifresi yanlış.'); }
+  const cfg = {...S.cfg, usersKey:b64(crypto.getRandomValues(new Uint8Array(32)))};
+  try { await reseal(cfg, pw); } catch (e) { return toast(e.message, 4000); }
+  S.cfg = cfg; ss.set(SS_SES, JSON.stringify(cfg));
+  S.users = []; await saveUsers('Kullanıcı sistemi başlatıldı');
+  renderUsers(); toast('Kullanıcı sistemi hazır. USERS_KEY değerini Cloudflare Worker\'a eklemeyi unutma.', 5000);
+});
+$('#ukeyShow').addEventListener('click', () => { const c = $('#ukey'); const hid = c.textContent.startsWith('•'); c.textContent = hid ? S.cfg.usersKey : '••••••••••••••••'; $('#ukeyShow').textContent = hid ? 'Gizle' : 'Göster'; });
+$('#ukeyCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(S.cfg.usersKey); toast('USERS_KEY kopyalandı'); } catch (e) { toast('Kopyalanamadı.'); } });
+$('#srvSave').addEventListener('click', async () => {
+  let v = $('#srvUrl').value.trim().replace(/\/+$/, '');
+  if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+  change(() => S.data.server = v); $('#srvUrl').value = v;
+  await save();
+});
+
 /* ---------- gezinme ---------- */
-const TITLES = {ch:'Kanallar', mv:'Filmler', sr:'Diziler', ct:'Kategoriler', pl:'Playlist linkleri', st:'Ayarlar'};
-const PANES = {ch:'#pCh', mv:'#pMv', sr:'#pSr', ct:'#pCt', pl:'#pPl', st:'#pSt'};
+const TITLES = {ch:'Kanallar', mv:'Filmler', sr:'Diziler', ct:'Kategoriler', us:'Kullanıcılar', pl:'Playlist linkleri', st:'Ayarlar'};
+const PANES = {ch:'#pCh', mv:'#pMv', sr:'#pSr', ct:'#pCt', us:'#pUs', pl:'#pPl', st:'#pSt'};
 function go(v){
   S.view = v; $('#title').textContent = TITLES[v];
   Object.entries(PANES).forEach(([k, p]) => $(p).classList.toggle('hide', k !== v));
@@ -1213,6 +1449,7 @@ function go(v){
   $('#side').classList.remove('open');
   if (v === 'pl') checkRun();
   if (v === 'ct') renderCats();
+  if (v === 'us') renderUsers();
 }
 $$('.nav[data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('open'));
@@ -1231,7 +1468,7 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey, typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if (mod && k === 's') { e.preventDefault(); save(); }
   else if (mod && k === 'z' && !typing) { e.preventDefault(); undo(); }
-  else if (k === '/' && !typing) { e.preventDefault(); const m = {ch:'#q', mv:'#mq', sr:'#sq'}[S.view]; if (m) $(m).focus(); }
+  else if (k === '/' && !typing) { e.preventDefault(); const m = {ch:'#q', mv:'#mq', sr:'#sq', us:'#uq'}[S.view]; if (m) $(m).focus(); }
 });
 window.addEventListener('beforeunload', e => { if (S.cfg && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
