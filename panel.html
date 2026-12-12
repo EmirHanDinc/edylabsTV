@@ -29,6 +29,7 @@ svg.i{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-widt
 label{display:block;font-size:12.5px;color:var(--mute);margin:0 0 5px;font-weight:500}
 .mute{color:var(--mute)}
 .hide{display:none!important}
+select.cat{padding:4px 26px 4px 10px;font-size:13px;border-radius:20px;width:auto;max-width:100%;background-color:var(--card2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,7 +57,7 @@ label{display:block;font-size:12.5px;color:var(--mute);margin:0 0 5px;font-weigh
     <div class="fld"><label for="lpw">Şifre</label><input id="lpw" type="password" autocomplete="current-password" required></div>
     <div class="err" id="lerr"></div>
     <button class="p" type="submit" id="lbtn">Giriş yap</button>
-    <div class="note">Şifreni unutursan "Yeniden kur" ile token'ı tekrar girip yeni şifre belirleyebilirsin. <button type="button" class="g sm" id="resetLink" style="padding:0 4px;min-height:0;color:var(--acc2)">Yeniden kur</button></div>
+    <div class="note">Şifreni unutursan token'ı tekrar girip yeni şifre belirleyebilirsin. <button type="button" class="g sm" id="resetLink" style="padding:0 4px;min-height:0;color:var(--acc2)">Yeniden kur</button></div>
   </form>
 </section>
 
@@ -82,17 +83,18 @@ label{display:block;font-size:12.5px;color:var(--mute);margin:0 0 5px;font-weigh
 <!-- ============ UYGULAMA ============ -->
 <style>
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
-aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
 aside .brand{padding:4px 8px 18px}
 .nav{width:100%;justify-content:flex-start;background:transparent;border-color:transparent;color:var(--mute);font-weight:500}
 .nav.on{background:var(--card2);color:var(--ink);border-color:var(--line)}
 .nav .cnt{margin-left:auto;font-size:12px;color:var(--mute)}
+.nsep{font-size:11.5px;color:var(--mute);padding:12px 10px 4px;font-weight:600}
 .sfoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px}
 .repoTag{font-size:12px;color:var(--mute);padding:0 8px 6px;overflow-wrap:anywhere}
 .main{padding:20px 26px 90px;max-width:1240px;width:100%}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .top h1{font-size:28px;line-height:1.1;margin:0;flex:1;letter-spacing:-.02em}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 12px;font-size:13px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 12px;font-size:13px;color:var(--mute);cursor:pointer}
 .pill .dt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .pill.run .dt{background:var(--warn);animation:pulse 1s infinite}
 .pill.ok .dt{background:var(--ok)}.pill.bad .dt{background:var(--bad)}
@@ -100,15 +102,36 @@ aside .brand{padding:4px 8px 18px}
 .savebar{display:flex;gap:8px;align-items:center}
 .chg{font-size:13px;color:var(--warn)}
 .mobtop{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools .srch{flex:1 1 220px;position:relative}
+.tools .srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.tools .srch input{padding-left:36px}
+.tools select{flex:0 1 180px}
+.emptyBox{padding:40px 20px;text-align:center;color:var(--mute)}
+.emptyBox b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.sw{position:relative;width:40px;height:22px;flex:none;display:inline-block;margin:0}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:.15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(18px)}
+.sw input:focus-visible+span{outline:2px solid var(--acc)}
+.acts{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.ck{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;padding:0}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:inline-block}
 @media(max-width:860px){.app{grid-template-columns:1fr}aside{display:none;position:fixed;inset:0 auto 0 0;width:260px;z-index:20;box-shadow:20px 0 60px #0008}aside.open{display:flex}.mobtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);position:sticky;top:0;z-index:10}.main{padding:16px 14px 90px}.top h1{font-size:23px}}
 </style>
 <div class="app hide" id="vApp">
   <aside id="side">
     <div class="brand"><span class="lg"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span>edylabs TV</div>
-    <button class="nav on" data-v="ch"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Kanallar<span class="cnt" id="nCh">0</span></button>
-    <button class="nav" data-v="gr"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>Gruplar<span class="cnt" id="nGr">0</span></button>
-    <button class="nav" data-v="pl"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Playlist linki</button>
-    <button class="nav" data-v="st"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
+    <div class="nsep">İçerik</div>
+    <button class="nav on" data-v="ch"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg>Kanallar<span class="cnt" id="nCh">0</span></button>
+    <button class="nav" data-v="mv"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg>Filmler<span class="cnt" id="nMv">0</span></button>
+    <button class="nav" data-v="sr"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 16v4M15 16v4"/></svg>Diziler<span class="cnt" id="nSr">0</span></button>
+    <div class="nsep">Yönetim</div>
+    <button class="nav" data-v="ct"><svg class="i" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Kategoriler</button>
+    <button class="nav" data-v="pl"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Playlist linkleri</button>
+    <button class="nav" data-v="st"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</button>
     <div class="sfoot">
       <div class="repoTag" id="repoTag"></div>
       <button class="nav" id="themeBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Açık / koyu tema</button>
@@ -121,11 +144,11 @@ aside .brand{padding:4px 8px 18px}
     <main class="main">
       <div class="top">
         <h1 id="title">Kanallar</h1>
-        <span class="pill" id="runPill" title="GitHub Actions durumu"><span class="dt"></span><span id="runTxt">Durum bilinmiyor</span></span>
+        <span class="pill" id="runPill" title="GitHub Actions durumu, yenilemek için tıkla"><span class="dt"></span><span id="runTxt">Durum bilinmiyor</span></span>
         <div class="savebar">
           <span class="chg hide" id="chg">Kaydedilmemiş değişiklik</span>
           <button class="g" id="undoBtn" disabled title="Geri al (Ctrl+Z)"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Geri al</button>
-          <button class="p" id="saveBtn" disabled title="Ctrl+S"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Kaydet ve yayınla</button>
+          <button class="p" id="saveBtn" disabled title="Ctrl+S"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Kaydet ve yayınla</span></button>
         </div>
       </div>
 
@@ -138,15 +161,10 @@ aside .brand{padding:4px 8px 18px}
       .stat.on{border-color:var(--acc)}
       .stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}
       @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:24px}}
-      .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-      .tools .srch{flex:1 1 220px;position:relative}
-      .tools .srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute)}
-      .tools .srch input{padding-left:36px}
-      .tools select{flex:0 1 180px}
       .bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--acc);border-radius:var(--r);padding:8px 10px;margin-bottom:12px}
       .bulk select{width:auto;padding:6px 10px;font-size:14px}
       .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-      .lh,.ch{display:grid;grid-template-columns:22px 22px 44px 52px minmax(0,1fr) 140px 64px 52px 150px;gap:10px;align-items:center;padding:8px 12px}
+      .lh,.ch{display:grid;grid-template-columns:22px 22px 40px 52px minmax(0,1fr) 150px 92px 52px 118px;gap:10px;align-items:center;padding:8px 12px}
       .lh{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);font-weight:500}
       .ch{border-bottom:1px solid var(--line);background:var(--card)}
       .ch:last-child{border-bottom:0}
@@ -157,24 +175,13 @@ aside .brand{padding:4px 8px 18px}
       .drag.dis{cursor:default;opacity:.25}
       .num{font-size:13px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
       .lg2{width:48px;height:32px;object-fit:contain;border-radius:6px;background:var(--card2);display:block}
+      .nm{cursor:pointer}
       .nm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .nm small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .chip{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:inline-block}
       .sd{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
       .sd i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
       .sd.ok i{background:var(--ok)}.sd.bad i{background:var(--bad)}
-      .sw{position:relative;width:40px;height:22px;flex:none}
-      .sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-      .sw span{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:.15s}
-      .sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
-      .sw input:checked+span{background:var(--ok)}
-      .sw input:checked+span::after{transform:translateX(18px)}
-      .sw input:focus-visible+span{outline:2px solid var(--acc)}
-      .acts{display:flex;gap:4px;justify-content:flex-end}
-      .ck{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;padding:0}
       .ghost{opacity:.4;background:var(--card2)}
-      .emptyBox{padding:40px 20px;text-align:center;color:var(--mute)}
-      .emptyBox b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
       @media(max-width:900px){.lh{display:none}.ch{grid-template-columns:22px 22px 48px minmax(0,1fr) 44px;grid-template-areas:"d c l n s" ". . . g a";row-gap:6px}.ch .drag{grid-area:d}.ch .ckc{grid-area:c}.ch .num,.ch .sdc{display:none}.ch .lgc{grid-area:l}.ch .nm{grid-area:n}.ch .grc{grid-area:g}.ch .swc{grid-area:s}.ch .acts{grid-area:a}}
       </style>
       <section id="pCh">
@@ -186,68 +193,112 @@ aside .brand{padding:4px 8px 18px}
         </div>
         <div class="tools">
           <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Kanal ara"></div>
-          <select id="fg" aria-label="Grup"></select>
+          <select id="fg" aria-label="Kategori"></select>
           <select id="fs" aria-label="Durum">
             <option value="">Tüm durumlar</option><option value="on">Playlist'te</option><option value="offl">Kapalı</option><option value="ok">Çalışan</option><option value="bad">Yanıt vermeyen</option><option value="none">Kontrol edilmemiş</option>
           </select>
           <button class="p" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kanal ekle</button>
           <button id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>İçe aktar</button>
-          <button id="expBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V9m0 0-4 4m4-4 4 4M4 3h16"/></svg>M3U indir</button>
         </div>
         <div class="bulk hide" id="bulk">
           <b id="bulkN">0 seçili</b>
           <button class="sm" data-b="on">Aç</button>
           <button class="sm" data-b="off">Kapat</button>
-          <select id="bulkG" aria-label="Gruba taşı"></select>
+          <select id="bulkG" aria-label="Kategoriye taşı"></select>
           <button class="sm d" data-b="del">Sil</button>
           <button class="sm g" data-b="clr">Seçimi kaldır</button>
         </div>
         <div class="list">
-          <div class="lh"><span></span><input type="checkbox" class="ck" id="ckAll" aria-label="Tümünü seç"><span>No</span><span>Logo</span><span>Kanal</span><span>Grup</span><span>Durum</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
+          <div class="lh"><span></span><input type="checkbox" class="ck" id="ckAll" aria-label="Tümünü seç"><span>No</span><span>Logo</span><span>Kanal</span><span>Kategori</span><span>Durum</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
           <div id="rows"></div>
         </div>
         <p class="mute" id="hint" style="font-size:13px;margin:10px 2px 0"></p>
       </section>
 
-      <!-- GRUPLAR -->
+      <!-- FİLMLER & DİZİLER -->
       <style>
+      .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+      .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+      .pc.off .pimg,.pc.off .pt{opacity:.4}
+      .pimg{aspect-ratio:2/3;background:linear-gradient(160deg,#2a1013,#14171c);position:relative;cursor:pointer;display:grid;place-items:center;color:#ffffff55;font-weight:800;font-size:44px}
+      .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .pimg .bd{position:absolute;left:8px;top:8px;background:#000b;color:#fff;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px}
+      .pimg .sd{position:absolute;right:8px;top:8px;background:#000b;border-radius:20px;padding:3px 7px}
+      .pb{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .pt b{display:block;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .pt small{color:var(--mute);font-size:12px}
+      .pf{display:flex;align-items:center;gap:6px;margin-top:auto}
+      .pf .cat{flex:1}
+      .vodnote{font-size:13px;color:var(--mute);margin:14px 2px 0}
+      </style>
+      <section id="pMv" class="hide">
+        <div class="tools">
+          <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="mq" placeholder="Film ara"></div>
+          <select id="mfg" aria-label="Kategori"></select>
+          <button class="p" id="mAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Film ekle</button>
+        </div>
+        <div class="pgrid" id="mGrid"></div>
+        <p class="vodnote">Filmler playlist'te "Filmler | Kategori" grubunda görünür. Ayrıca sadece filmleri içeren filmler.m3u dosyası da oluşur. Kendi dosyaların (örneğin NAS'tan paylaştığın .mp4) ya da yayın hakkı serbest içerikler için kullan.</p>
+      </section>
+
+      <section id="pSr" class="hide">
+        <div class="tools">
+          <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="sq" placeholder="Dizi ara"></div>
+          <select id="sfg" aria-label="Kategori"></select>
+          <button class="p" id="sAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Dizi ekle</button>
+        </div>
+        <div class="pgrid" id="sGrid"></div>
+        <p class="vodnote">Bölümler "Dizi Adı S01 E01" biçiminde yazılır. TiviMate, IPTV Smarters gibi oynatıcılar bu biçimi tanıyıp bölümleri sezonlara göre gruplar. Sadece dizileri içeren diziler.m3u dosyası da oluşur.</p>
+      </section>
+
+      <!-- KATEGORİLER -->
+      <style>
+      .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+      .tabs button.on{border-color:var(--acc);color:var(--ink);background:#e30a171a}
       .grl{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-      .gr{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 90px auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+      .gr{display:grid;grid-template-columns:28px minmax(0,1fr) 90px 80px auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
       .gr:last-child{border-bottom:0}
       .gr input{padding:7px 10px}
-      @media(max-width:600px){.gr{grid-template-columns:24px minmax(0,1fr) auto}.gr .gc,.gr .go{display:none}}
+      @media(max-width:640px){.gr{grid-template-columns:28px minmax(0,1fr);row-gap:6px}.gr .gc,.gr .go{display:none}.gr .acts{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}}
       </style>
-      <section id="pGr" class="hide">
-        <p class="mute" style="margin:0 0 12px">Grupların sırası playlist'teki sırayı belirler. Grup adını değiştirince içindeki tüm kanallar güncellenir.</p>
+      <section id="pCt" class="hide">
+        <div class="tabs" id="ctTabs"><button class="sm on" data-ct="live">Kanal kategorileri</button><button class="sm" data-ct="movie">Film kategorileri</button><button class="sm" data-ct="series">Dizi kategorileri</button></div>
+        <div class="tools">
+          <input id="ctNew" placeholder="Yeni kategori adı" style="flex:1 1 220px">
+          <button class="p" id="ctAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kategori ekle</button>
+        </div>
         <div class="grl" id="grl"></div>
+        <p class="mute" style="font-size:13px;margin:10px 2px 0">Sıra, oynatıcıda kategorilerin görünme sırasını belirler. Adı değiştirince içindeki her şey güncellenir. Silinen kategorideki içerikler "Diğer" kategorisine taşınır.</p>
       </section>
 
       <!-- PLAYLIST -->
       <style>
       .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
       .card h3{margin:0 0 4px;font-size:16px}
-      .lnk{display:flex;gap:8px;align-items:center;margin-top:10px}
-      .lnk code{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
-      .kv{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px;font-size:14px;margin-top:10px}
+      .lnk{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}
+      .lnk span{font-size:13.5px;font-weight:600}
+      .lnk code{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px;overflow-wrap:anywhere}
+      @media(max-width:600px){.lnk{grid-template-columns:minmax(0,1fr) auto}.lnk span{grid-column:1/-1}}
+      .kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px;font-size:14px;margin-top:10px}
       .kv dt{color:var(--mute)}.kv dd{margin:0}
       </style>
       <section id="pPl" class="hide">
         <div class="card">
-          <h3>Oynatıcıya gireceğin adres</h3>
-          <div class="mute" style="font-size:13.5px">VLC, TiviMate, Kodi, IPTV Smarters ya da kendi uygulamana bu adresi bir kez gir. Kaydettiğin her değişiklik birkaç dakika içinde buraya yansır.</div>
-          <div class="lnk"><code id="uPages"></code><button data-copy="uPages">Kopyala</button></div>
-          <div class="lnk"><code id="uRaw"></code><button data-copy="uRaw">Kopyala</button></div>
-          <div class="mute" style="font-size:12.5px;margin-top:8px">Üstteki GitHub Pages adresi. Alttaki raw adres, Pages gecikirse ya da açılmazsa yedek olarak kullanılır.</div>
+          <h3>Oynatıcıya gireceğin adresler</h3>
+          <div class="mute" style="font-size:13.5px">"Hepsi" adresi kanalları, filmleri ve dizileri birlikte içerir. Sadece bir türü istiyorsan diğer adresleri kullan. Kaydettiğin her değişiklik birkaç dakika içinde bu adreslere yansır.</div>
+          <div id="links"></div>
+          <div class="mute" style="font-size:12.5px;margin-top:10px">Pages gecikirse aynı dosyaları raw adresinden de açabilirsin: <code id="rawBase" style="overflow-wrap:anywhere"></code></div>
         </div>
         <div class="card">
           <h3>Durum</h3>
           <dl class="kv">
             <dt>Son yayın işlemi</dt><dd id="kRun">-</dd>
             <dt>Son link kontrolü</dt><dd id="kChk">-</dd>
-            <dt>Playlist'teki kanal</dt><dd id="kOn">-</dd>
+            <dt>Playlist içeriği</dt><dd id="kOn">-</dd>
           </dl>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
             <button id="runBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Link kontrolünü şimdi çalıştır</button>
+            <button id="expBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>playlist.m3u indir</button>
             <a id="actLink" href="#" target="_blank" rel="noopener" style="align-self:center;color:var(--acc2);font-size:14px">GitHub Actions sayfasını aç</a>
           </div>
         </div>
@@ -286,32 +337,43 @@ aside .brand{padding:4px 8px 18px}
 
 <!-- ============ DİYALOGLAR ============ -->
 <style>
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(640px,94vw);max-height:92vh}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(660px,94vw);max-height:92vh}
+dialog.wide{width:min(880px,96vw)}
 dialog::backdrop{background:#000a}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 .dh b{font-size:17px}
-.db{padding:18px;overflow:auto;max-height:68vh}
+.db{padding:18px;overflow:auto;max-height:70vh}
 .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
 .lprev{display:flex;gap:12px;align-items:center}
-.lprev img{width:64px;height:44px;object-fit:contain;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+.lprev img{width:64px;height:44px;object-fit:contain;border-radius:8px;background:var(--card2);border:1px solid var(--line);flex:none}
+.lprev img.ps{width:44px;height:66px;object-fit:cover}
+.catrow{display:flex;gap:8px}
+.catrow select{flex:1}
 video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:block}
 .vmsg{font-size:13px;color:var(--mute);margin-top:8px}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button.on{border-color:var(--acc);color:var(--ink)}
 .ilist{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 .ilist label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;margin:0;cursor:pointer}
 .ilist label:last-child{border-bottom:0}
 .ilist input{width:auto}
 .ilist img{width:36px;height:24px;object-fit:contain}
+.eps{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ep{display:grid;grid-template-columns:62px 62px minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}
+.ep:last-child{border-bottom:0}
+.ep input{padding:6px 9px;font-size:14px}
+.ep.h{font-size:12px;color:var(--mute);background:var(--card2)}
+.sh{background:var(--card2);font-size:12.5px;font-weight:700;padding:6px 10px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.ep{grid-template-columns:52px 52px minmax(0,1fr) auto}.ep .eu{grid-column:1/-1;grid-row:2}.ep.h{display:none}}
+.bulkbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#20252d;color:#fff;border:1px solid #333a45;padding:11px 16px;border-radius:12px;display:none;z-index:99;max-width:92vw;box-shadow:0 10px 40px #0008;font-size:14px}
 </style>
+
 <dialog id="dEdit">
   <div class="dh"><b id="eTitle">Kanal</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
   <div class="db">
     <div class="g2">
       <div><label for="eName">Kanal adı</label><input id="eName"></div>
-      <div><label for="eGroup">Grup</label><input id="eGroup" list="dlG"></div>
+      <div><label for="eCat">Kategori</label><select id="eCat" data-cat="live"></select></div>
     </div>
     <div style="margin-bottom:12px"><label for="eUrl">Yayın adresi (.m3u8)</label><input id="eUrl" placeholder="https://..."></div>
     <div class="g2">
@@ -324,9 +386,54 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     <div style="margin-bottom:12px"><label for="eOpts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="eOpts" rows="2"></textarea></div>
     <button id="eTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button>
     <div id="eVidBox" class="hide" style="margin-top:12px"><video id="eVid" controls playsinline muted></video><div class="vmsg" id="eVmsg"></div></div>
-    <datalist id="dlG"></datalist>
   </div>
   <div class="df"><button class="d g" id="eDel" style="margin-right:auto">Kanalı sil</button><button data-close>Vazgeç</button><button class="p" id="eSave">Tamam</button></div>
+</dialog>
+
+<dialog id="dMovie">
+  <div class="dh"><b id="mTitle">Film</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="g2">
+      <div><label for="mName">Film adı</label><input id="mName"></div>
+      <div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px">
+        <div><label for="mYear">Yıl</label><input id="mYear" inputmode="numeric" placeholder="2024"></div>
+        <div><label for="mCat">Kategori</label><select id="mCat" data-cat="movie"></select></div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px"><label for="mUrl">Video adresi (.mp4, .m3u8, .mkv)</label><input id="mUrl" placeholder="https://..."></div>
+    <div style="margin-bottom:12px"><label for="mPoster">Afiş adresi</label><div class="lprev"><img id="mPosterP" class="ps" alt=""><input id="mPoster" placeholder="https://.../afis.jpg"></div></div>
+    <div style="margin-bottom:12px"><label for="mDesc">Açıklama (sadece panelde görünür)</label><textarea id="mDesc" rows="2"></textarea></div>
+    <button id="mTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button>
+    <div id="mVidBox" class="hide" style="margin-top:12px"><video id="mVid" controls playsinline muted></video><div class="vmsg" id="mVmsg"></div></div>
+  </div>
+  <div class="df"><button class="d g" id="mDel" style="margin-right:auto">Filmi sil</button><button data-close>Vazgeç</button><button class="p" id="mSave">Tamam</button></div>
+</dialog>
+
+<dialog id="dSeries" class="wide">
+  <div class="dh"><b id="srTitle">Dizi</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="g2">
+      <div><label for="srName">Dizi adı</label><input id="srName"></div>
+      <div><label for="srCat">Kategori</label><select id="srCat" data-cat="series"></select></div>
+    </div>
+    <div style="margin-bottom:12px"><label for="srPoster">Afiş adresi</label><div class="lprev"><img id="srPosterP" class="ps" alt=""><input id="srPoster" placeholder="https://.../afis.jpg"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px;gap:8px;flex-wrap:wrap">
+      <b id="epCount">Bölümler</b>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" id="epAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Bölüm ekle</button><button class="sm" id="epBulkT">Toplu bölüm ekle</button></div>
+    </div>
+    <div class="bulkbox hide" id="epBulk">
+      <div style="display:grid;grid-template-columns:110px 130px;gap:10px;margin-bottom:10px">
+        <div><label for="bSeason">Sezon</label><input id="bSeason" inputmode="numeric" value="1"></div>
+        <div><label for="bStart">Başlangıç bölümü</label><input id="bStart" inputmode="numeric" value="1"></div>
+      </div>
+      <label for="bTxt">Her satıra bir bölüm: sadece adres ya da "Bölüm adı | adres"</label>
+      <textarea id="bTxt" rows="5" placeholder="https://.../bolum1.mp4&#10;Pilot | https://.../bolum2.mp4"></textarea>
+      <button class="sm p" id="bGo" style="margin-top:8px">Bölümleri ekle</button>
+    </div>
+    <div class="eps" id="epList" style="margin-top:12px"></div>
+    <div id="epVidBox" class="hide" style="margin-top:12px"><video id="epVid" controls playsinline muted></video><div class="vmsg" id="epVmsg"></div></div>
+  </div>
+  <div class="df"><button class="d g" id="srDel" style="margin-right:auto">Diziyi sil</button><button data-close>Vazgeç</button><button class="p" id="srSave">Tamam</button></div>
 </dialog>
 
 <dialog id="dPlay">
@@ -335,13 +442,13 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
 </dialog>
 
 <dialog id="dImp">
-  <div class="dh"><b>İçe aktar</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="dh"><b>Kanal içe aktar</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
   <div class="db">
     <div class="tabs"><button class="sm on" data-it="org">iptv-org Türkiye</button><button class="sm" data-it="url">M3U adresinden</button><button class="sm" data-it="txt">M3U yapıştır</button></div>
     <div id="iUrlBox" class="hide" style="display:flex;gap:8px"><input id="iUrl" placeholder="https://.../liste.m3u"><button id="iUrlGo">Oku</button></div>
     <div id="iTxtBox" class="hide"><textarea id="iTxt" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1 ...,Kanal&#10;https://..."></textarea><button class="sm" id="iTxtGo" style="margin-top:8px">Oku</button></div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="iq" placeholder="Listede ara" style="flex:1 1 200px"><button class="sm" id="iAll">Görünenleri seç</button><button class="sm" id="iNone">Temizle</button></div>
-    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="iGrp" style="margin:0">Eklenen kanalların grubu</label><select id="iGrp" style="width:auto;flex:1 1 160px"></select></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="iGrp" style="margin:0">Eklenenlerin kategorisi</label><select id="iGrp" style="width:auto;flex:1 1 160px"></select></div>
     <div class="vmsg" id="iInfo"></div>
     <div class="ilist" id="ilist"></div>
   </div>
@@ -366,23 +473,36 @@ const LS_AUTH = 'edyTvAuth', SS_SES = 'edyTvSession', LS_THEME = 'edyTvTheme', A
 const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 
-const S = {cfg:null, data:{epg:'', channels:[]}, sha:null, saved:'', status:{results:{}}, hist:[], sel:new Set(), view:'ch', lastRun:null, poll:null};
+const DEF_CATS = {
+  live:['Ulusal','Haber','Spor','Çocuk','Belgesel','Müzik','Dini','Yerel'],
+  movie:['Aksiyon','Komedi','Dram','Korku','Bilim Kurgu','Animasyon','Belgesel','Yerli'],
+  series:['Yerli','Yabancı','Animasyon','Belgesel']
+};
+const emptyData = () => ({epg:'', categories:JSON.parse(JSON.stringify(DEF_CATS)), channels:[], movies:[], series:[]});
+const S = {cfg:null, data:emptyData(), sha:null, saved:'', status:{results:{}}, hist:[], sel:new Set(), view:'ch', ctType:'live', lastRun:null, poll:null};
 
 /* ---------- yardımcılar ---------- */
 function toast(t, ms = 2800){ const m = $('#toast'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', ms); }
 const uid = () => Math.random().toString(36).slice(2, 10);
-function confirmBox(title, text, yes = 'Evet'){
+const clone = o => JSON.parse(JSON.stringify(o));
+function dlg(title, html, yes){
   return new Promise(res => {
-    $('#cTitle').textContent = title; $('#cText').textContent = text; $('#cYes').textContent = yes;
-    const d = $('#dConfirm'); d.showModal();
-    const done = v => { d.close(); $('#cYes').onclick = $('#cNo').onclick = null; res(v); };
-    $('#cYes').onclick = () => done(true); $('#cNo').onclick = () => done(false);
-    d.onclose = () => res(false);
+    $('#cTitle').textContent = title; $('#cText').innerHTML = html; $('#cYes').textContent = yes;
+    const d = $('#dConfirm'); let v = false;
+    $('#cYes').onclick = () => { v = true; d.close(); }; $('#cNo').onclick = () => d.close();
+    d.onclose = () => res(v);
+    d.showModal(); const inp = d.querySelector('#cText input'); if (inp) setTimeout(() => inp.focus(), 30);
   });
+}
+const confirmBox = (title, text, yes = 'Evet') => dlg(title, esc(text), yes);
+async function promptBox(title, ph = ''){
+  const ok = await dlg(title, `<input id="pbIn" placeholder="${esc(ph)}" style="margin-top:8px">`, 'Tamam');
+  return ok ? ($('#pbIn')?.value || '').trim() : '';
 }
 const b64 = u8 => { let o = ''; for (let i = 0; i < u8.length; i += 0x8000) o += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(o); };
 const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
 const enc = new TextEncoder(), dec = new TextDecoder();
+const imgTag = (u, cls = '') => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '';
 
 /* ---------- şifreleme ---------- */
 const ITER = 600000;
@@ -392,12 +512,12 @@ async function keyFrom(pw, salt, iter = ITER){
 }
 async function seal(cfg, pw){
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFrom(pw, salt), enc.encode(JSON.stringify({token: cfg.token})));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFrom(pw, salt), enc.encode(JSON.stringify({token:cfg.token})));
   return {v:1, owner:cfg.owner, repo:cfg.repo, branch:cfg.branch, iter:ITER, salt:b64(salt), iv:b64(iv), data:b64(new Uint8Array(ct))};
 }
 async function unseal(a, pw){
   const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(a.iv)}, await keyFrom(pw, unb64(a.salt), a.iter || ITER), unb64(a.data));
-  return {owner:a.owner, repo:a.repo, branch:a.branch, token: JSON.parse(dec.decode(pt)).token};
+  return {owner:a.owner, repo:a.repo, branch:a.branch, token:JSON.parse(dec.decode(pt)).token};
 }
 
 /* ---------- GitHub ---------- */
@@ -411,7 +531,7 @@ async function getSha(path, cfg = S.cfg){
   const r = await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`, {}, cfg);
   return r.ok ? (await r.json()).sha : null;
 }
-async function putFile(path, text, msg, sha, cfg = S.cfg){
+function putFile(path, text, msg, sha, cfg = S.cfg){
   const body = {message:msg, content:b64(enc.encode(text)), branch:cfg.branch};
   if (sha) body.sha = sha;
   return gh(`contents/${path}`, {method:'PUT', body:JSON.stringify(body)}, cfg);
@@ -428,11 +548,10 @@ async function boot(){
   if (ls.get(LS_THEME) === 'light') document.documentElement.classList.add('light');
   try { const s = JSON.parse(ss.get(SS_SES) || 'null'); if (s && s.token) { S.cfg = s; return enterApp(); } } catch (e) {}
   const a = await readAuth();
-  if (a) { S.auth = a; $('#loginRepo').textContent = `${a.owner}/${a.repo} kanal yönetimi`; show('#vLogin'); $('#lpw').focus(); }
+  if (a) { S.auth = a; $('#loginRepo').textContent = `${a.owner}/${a.repo} yönetim paneli`; show('#vLogin'); $('#lpw').focus(); }
   else { show('#vSetup'); $('#sOwner').focus(); }
 }
 
-/* giriş */
 let fails = 0, lockUntil = 0;
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -450,7 +569,6 @@ $('#loginForm').addEventListener('submit', async e => {
 });
 $('#resetLink').addEventListener('click', () => { if (S.auth) { $('#sOwner').value = S.auth.owner; $('#sRepo').value = S.auth.repo; $('#sBranch').value = S.auth.branch; } show('#vSetup'); $('#sToken').focus(); });
 
-/* kurulum */
 $('#setupForm').addEventListener('submit', async e => {
   e.preventDefault(); const er = $('#serr'); er.textContent = '';
   const cfg = {owner:$('#sOwner').value.trim(), repo:$('#sRepo').value.trim(), branch:$('#sBranch').value.trim() || 'main', token:$('#sToken').value.trim()};
@@ -478,12 +596,14 @@ $('#setupForm').addEventListener('submit', async e => {
 });
 
 /* ---------- uygulama ---------- */
+const FILES = [['Hepsi','playlist.m3u'],['Kanallar','kanallar.m3u'],['Filmler','filmler.m3u'],['Diziler','diziler.m3u']];
 async function enterApp(){
   show('#vApp');
   const {owner, repo, branch} = S.cfg;
   $('#repoTag').textContent = `${owner}/${repo} · ${branch}`;
-  $('#uPages').textContent = `https://${owner.toLowerCase()}.github.io/${repo}/playlist.m3u`;
-  $('#uRaw').textContent = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/playlist.m3u`;
+  const base = `https://${owner.toLowerCase()}.github.io/${repo}/`;
+  $('#links').innerHTML = FILES.map(([n, f], i) => `<div class="lnk"><span>${n}</span><code id="lk${i}">${esc(base + f)}</code><button class="sm" data-copy="lk${i}">Kopyala</button></div>`).join('');
+  $('#rawBase').textContent = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
   $('#actLink').href = `https://github.com/${owner}/${repo}/actions`;
   try { await loadData(); } catch (e) {
     if (e.auth) { ss.del(SS_SES); toast(e.message, 6000); const a = await readAuth(); if (a) { S.auth = a; show('#vLogin'); } else show('#vSetup'); return; }
@@ -491,18 +611,22 @@ async function enterApp(){
   }
   checkRun();
 }
+function normalize(d){
+  if (Array.isArray(d)) d = {channels:d};
+  const out = emptyData();
+  out.epg = d.epg || '';
+  if (d.categories) ['live','movie','series'].forEach(t => { if (Array.isArray(d.categories[t])) out.categories[t] = d.categories[t]; });
+  out.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
+  out.movies = (d.movies || []).map(m => ({...m, id:m.id || uid(), enabled:m.enabled !== false, category:m.category || 'Diğer'}));
+  out.series = (d.series || []).map(s => ({...s, id:s.id || uid(), enabled:s.enabled !== false, category:s.category || 'Diğer', episodes:(s.episodes || []).map(e => ({...e, id:e.id || uid()}))}));
+  return out;
+}
 async function loadData(){
   const r = await gh(`contents/channels.json?ref=${encodeURIComponent(S.cfg.branch)}`);
-  if (r.status === 401) { const e = new Error('Token geçersiz ya da süresi dolmuş. Ayarlar\'dan ya da "Yeniden kur" ile yeni token gir.'); e.auth = true; throw e; }
-  if (r.status === 404) { S.data = {epg:'', channels:[]}; S.sha = null; }
-  else if (!r.ok) throw new Error('Kanal listesi okunamadı (' + r.status + ').');
-  else {
-    const j = await r.json(); S.sha = j.sha;
-    let d = JSON.parse(dec.decode(unb64(j.content)));
-    if (Array.isArray(d)) d = {epg:'', channels:d};
-    d.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
-    S.data = {epg:d.epg || '', channels:d.channels};
-  }
+  if (r.status === 401) { const e = new Error('Token geçersiz ya da süresi dolmuş. "Yeniden kur" ile yeni token gir.'); e.auth = true; throw e; }
+  if (r.status === 404) { S.data = emptyData(); S.sha = null; }
+  else if (!r.ok) throw new Error('Liste okunamadı (' + r.status + ').');
+  else { const j = await r.json(); S.sha = j.sha; S.data = normalize(JSON.parse(dec.decode(unb64(j.content)))); }
   const s = await gh(`contents/status.json?ref=${encodeURIComponent(S.cfg.branch)}`, {headers:{Accept:'application/vnd.github.raw+json'}});
   S.status = {results:{}};
   if (s.ok) { try { S.status = await s.json(); } catch (e) {} }
@@ -511,15 +635,40 @@ async function loadData(){
   renderAll();
 }
 
-/* durum ve geçmiş */
+/* geçmiş */
 const isDirty = () => JSON.stringify(S.data) !== S.saved;
 function change(fn){ S.hist.push(JSON.stringify(S.data)); if (S.hist.length > 40) S.hist.shift(); fn(); renderAll(); }
 function undo(){ if (!S.hist.length) return; S.data = JSON.parse(S.hist.pop()); $('#epg').value = S.data.epg; renderAll(); toast('Geri alındı'); }
 function syncBar(){ const d = isDirty(); $('#chg').classList.toggle('hide', !d); $('#saveBtn').disabled = !d; $('#undoBtn').disabled = !S.hist.length; }
 
+/* ---------- kategoriler ---------- */
+const itemsOf = t => t === 'live' ? S.data.channels : t === 'movie' ? S.data.movies : S.data.series;
+const catKey = t => t === 'live' ? 'group' : 'category';
+function cats(t){
+  const list = [...(S.data.categories[t] || [])];
+  itemsOf(t).forEach(x => { const c = x[catKey(t)]; if (c && !list.includes(c)) list.push(c); });
+  return list;
+}
+function catOpts(t, cur, withNew = true){
+  const list = cats(t); if (cur && !list.includes(cur)) list.push(cur);
+  return list.map(c => `<option${c === cur ? ' selected' : ''}>${esc(c)}</option>`).join('') + (withNew ? '<option value="__new">+ Yeni kategori…</option>' : '');
+}
+function addCat(t, name){ if (!S.data.categories[t].includes(name)) S.data.categories[t].push(name); }
+/* bir kategori <select>'inde "+ Yeni kategori" seçilirse */
+async function resolveNewCat(sel, t, prev){
+  if (sel.value !== '__new') return sel.value;
+  const name = await promptBox('Yeni kategori', 'Örn. Spor');
+  if (!name) { sel.value = prev || cats(t)[0] || ''; return null; }
+  if (!cats(t).includes(name)) change(() => addCat(t, name));
+  sel.innerHTML = catOpts(t, name); return name;
+}
+$$('select[data-cat]').forEach(sel => {
+  sel.addEventListener('focus', () => sel.dataset.prev = sel.value);
+  sel.addEventListener('change', () => resolveNewCat(sel, sel.dataset.cat, sel.dataset.prev));
+});
+
 /* ---------- render ---------- */
-const groupsOf = () => { const o = []; S.data.channels.forEach(c => { if (!o.includes(c.group)) o.push(c.group); }); return o; };
-const stOf = c => { const r = S.status.results || {}; return c.id in r ? (r[c.id] ? 'ok' : 'bad') : 'none'; };
+const stOf = x => { const r = S.status.results || {}; return x.id in r ? (r[x.id] ? 'ok' : 'bad') : 'none'; };
 function filtered(){
   const q = $('#q').value.trim().toLocaleLowerCase('tr'), g = $('#fg').value, st = $('#fs').value;
   return S.data.channels.filter(c => {
@@ -532,57 +681,51 @@ function filtered(){
   });
 }
 const isFiltered = () => !!($('#q').value.trim() || $('#fg').value || $('#fs').value);
-
-function renderAll(){ renderStats(); renderFilters(); renderRows(); renderGroups(); renderPl(); syncBar(); }
+function renderAll(){ renderStats(); renderFilters(); renderRows(); renderMovies(); renderSeries(); renderCats(); renderPl(); syncBar(); }
 function renderStats(){
   const ch = S.data.channels;
   $('#sAll').textContent = ch.length; $('#sOn').textContent = ch.filter(c => c.enabled).length;
   $('#sOk').textContent = ch.filter(c => c.enabled && stOf(c) === 'ok').length;
   $('#sBad').textContent = ch.filter(c => c.enabled && stOf(c) === 'bad').length;
-  $('#nCh').textContent = ch.length; $('#nGr').textContent = groupsOf().length;
+  $('#nCh').textContent = ch.length; $('#nMv').textContent = S.data.movies.length; $('#nSr').textContent = S.data.series.length;
   $$('.stat').forEach(b => b.classList.toggle('on', b.dataset.st === $('#fs').value && b.dataset.st !== ''));
 }
+function fillFilter(sel, t){ const cur = sel.value; sel.innerHTML = '<option value="">Tüm kategoriler</option>' + cats(t).map(g => `<option${g === cur ? ' selected' : ''}>${esc(g)}</option>`).join(''); }
 function renderFilters(){
-  const gs = groupsOf(), cur = $('#fg').value;
-  $('#fg').innerHTML = '<option value="">Tüm gruplar</option>' + gs.map(g => `<option${g === cur ? ' selected' : ''}>${esc(g)}</option>`).join('');
-  $('#dlG').innerHTML = gs.map(g => `<option value="${esc(g)}">`).join('');
-  const opts = gs.map(g => `<option>${esc(g)}</option>`).join('');
-  $('#bulkG').innerHTML = '<option value="">Gruba taşı…</option>' + opts + '<option value="__new">+ Yeni grup</option>';
+  fillFilter($('#fg'), 'live'); fillFilter($('#mfg'), 'movie'); fillFilter($('#sfg'), 'series');
+  $('#bulkG').innerHTML = '<option value="">Kategoriye taşı…</option>' + catOpts('live', null);
   const ig = $('#iGrp').value;
-  $('#iGrp').innerHTML = '<option value="">Kaynaktaki grubu kullan</option>' + gs.map(g => `<option${g === ig ? ' selected' : ''}>${esc(g)}</option>`).join('') + (gs.includes('Ulusal') ? '' : '<option value="Ulusal">Ulusal</option>');
+  $('#iGrp').innerHTML = '<option value="">Kaynaktaki kategoriyi kullan</option>' + cats('live').map(g => `<option${g === ig ? ' selected' : ''}>${esc(g)}</option>`).join('');
 }
 const ICON = {
   play:'<svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>',
   edit:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
   dup:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  del:'<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
   grip:'<svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>'
 };
 function renderRows(){
   const list = filtered(), f = isFiltered(), all = S.data.channels;
-  if (!all.length) {
-    $('#rows').innerHTML = `<div class="emptyBox"><b>Henüz kanal yok</b>"İçe aktar" ile iptv-org'daki Türk kanallarını seçebilir ya da "Kanal ekle" ile elle ekleyebilirsin.</div>`;
-  } else if (!list.length) {
-    $('#rows').innerHTML = `<div class="emptyBox"><b>Sonuç yok</b>Filtreleri temizlemeyi dene.</div>`;
-  } else {
-    $('#rows').innerHTML = list.map(c => {
-      const i = all.indexOf(c), st = stOf(c), num = c.chno || (i + 1);
-      const stT = st === 'ok' ? 'Çalışıyor' : st === 'bad' ? 'Yanıt yok' : '—';
-      return `<div class="ch${c.enabled ? '' : ' off'}${S.sel.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}">
-        <span class="drag${f ? ' dis' : ''}" title="${f ? 'Sıralamak için filtreleri temizle' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
-        <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
-        <span class="num">${esc(num)}</span>
-        <span class="lgc">${c.logo ? `<img class="lg2" src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lg2"></span>'}</span>
-        <span class="nm"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></span>
-        <span class="grc"><span class="chip">${esc(c.group)}</span></span>
-        <span class="sdc"><span class="sd ${st}"><i></i>${stT}</span></span>
-        <span class="swc"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${c.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label></span>
-        <span class="acts">
-          <button class="g sm" data-a="play" title="Test et" aria-label="Test et">${ICON.play}</button>
-          <button class="g sm" data-a="dup" title="Kopyala" aria-label="Kopyala">${ICON.dup}</button>
-          <button class="g sm" data-a="edit" title="Düzenle" aria-label="Düzenle">${ICON.edit}</button>
-        </span></div>`;
-    }).join('');
-  }
+  if (!all.length) $('#rows').innerHTML = `<div class="emptyBox"><b>Henüz kanal yok</b>"İçe aktar" ile iptv-org'daki Türk kanallarını seçebilir ya da "Kanal ekle" ile elle ekleyebilirsin.</div>`;
+  else if (!list.length) $('#rows').innerHTML = `<div class="emptyBox"><b>Sonuç yok</b>Filtreleri temizlemeyi dene.</div>`;
+  else $('#rows').innerHTML = list.map(c => {
+    const i = all.indexOf(c), st = stOf(c);
+    const stT = st === 'ok' ? 'Çalışıyor' : st === 'bad' ? 'Yanıt yok' : '—';
+    return `<div class="ch${c.enabled ? '' : ' off'}${S.sel.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}">
+      <span class="drag${f ? ' dis' : ''}" title="${f ? 'Sıralamak için filtreleri temizle' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
+      <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
+      <span class="num">${esc(c.chno || i + 1)}</span>
+      <span class="lgc">${c.logo ? imgTag(c.logo, 'lg2') : '<span class="lg2"></span>'}</span>
+      <span class="nm" data-a="edit"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></span>
+      <span class="grc"><select class="cat" data-a="cat" aria-label="Kategori">${catOpts('live', c.group)}</select></span>
+      <span class="sdc"><span class="sd ${st}"><i></i>${stT}</span></span>
+      <span class="swc"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${c.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label></span>
+      <span class="acts">
+        <button class="g sm" data-a="play" title="Test et" aria-label="Test et">${ICON.play}</button>
+        <button class="g sm" data-a="dup" title="Kopyala" aria-label="Kopyala">${ICON.dup}</button>
+        <button class="g sm" data-a="edit" title="Düzenle" aria-label="Düzenle">${ICON.edit}</button>
+      </span></div>`;
+  }).join('');
   sortable.option('disabled', f);
   const vis = list.map(c => c.id);
   $('#ckAll').checked = vis.length > 0 && vis.every(id => S.sel.has(id));
@@ -591,121 +734,189 @@ function renderRows(){
   const when = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
   $('#hint').textContent = `Son link kontrolü: ${when}. Kontrol GitHub'ın yurt dışındaki sunucularından yapılır; Türkiye'ye kısıtlı yayınlar "yanıt yok" görünüp sende çalışabilir.`;
 }
-function renderGroups(){
-  const gs = groupsOf();
-  $('#grl').innerHTML = gs.length ? gs.map((g, i) => {
-    const n = S.data.channels.filter(c => c.group === g), on = n.filter(c => c.enabled).length;
+function posterCard(x, t, sub){
+  const st = t === 'movie' ? stOf(x) : 'none';
+  const init = (x.name || '?').trim().charAt(0).toLocaleUpperCase('tr');
+  return `<div class="pc${x.enabled ? '' : ' off'}" data-id="${esc(x.id)}">
+    <div class="pimg" data-a="edit">${init}${imgTag(x.poster)}${sub ? `<span class="bd">${esc(sub)}</span>` : ''}${st !== 'none' ? `<span class="sd ${st}"><i></i></span>` : ''}</div>
+    <div class="pb">
+      <div class="pt"><b title="${esc(x.name)}">${esc(x.name)}</b><small>${t === 'movie' ? esc(x.year || '') : esc((x.episodes || []).length + ' bölüm')}</small></div>
+      <select class="cat" data-a="cat" aria-label="Kategori" style="width:100%">${catOpts(t, x.category)}</select>
+      <div class="pf"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${x.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label><span style="flex:1"></span>
+        ${t === 'movie' ? `<button class="g sm" data-a="play" aria-label="Oynat">${ICON.play}</button>` : ''}
+        <button class="g sm" data-a="edit" aria-label="Düzenle">${ICON.edit}</button></div>
+    </div></div>`;
+}
+function renderMovies(){
+  const q = $('#mq').value.trim().toLocaleLowerCase('tr'), g = $('#mfg').value;
+  const list = S.data.movies.filter(m => (!g || m.category === g) && (!q || (m.name || '').toLocaleLowerCase('tr').includes(q)));
+  $('#mGrid').innerHTML = list.length ? list.map(m => posterCard(m, 'movie', m.category)).join('')
+    : `<div class="emptyBox" style="grid-column:1/-1"><b>${S.data.movies.length ? 'Sonuç yok' : 'Henüz film yok'}</b>${S.data.movies.length ? 'Filtreyi temizlemeyi dene.' : '"Film ekle" ile ilk filmini ekle.'}</div>`;
+}
+function renderSeries(){
+  const q = $('#sq').value.trim().toLocaleLowerCase('tr'), g = $('#sfg').value;
+  const list = S.data.series.filter(s => (!g || s.category === g) && (!q || (s.name || '').toLocaleLowerCase('tr').includes(q)));
+  $('#sGrid').innerHTML = list.length ? list.map(s => { const ss_ = new Set((s.episodes || []).map(e => +e.season || 1)).size; return posterCard(s, 'series', ss_ ? ss_ + ' sezon' : ''); }).join('')
+    : `<div class="emptyBox" style="grid-column:1/-1"><b>${S.data.series.length ? 'Sonuç yok' : 'Henüz dizi yok'}</b>${S.data.series.length ? 'Filtreyi temizlemeyi dene.' : '"Dizi ekle" ile dizi oluştur, sonra bölümlerini ekle.'}</div>`;
+}
+function renderCats(){
+  const t = S.ctType, list = cats(t), items = itemsOf(t), k = catKey(t);
+  $$('[data-ct]').forEach(b => b.classList.toggle('on', b.dataset.ct === t));
+  $('#grl').innerHTML = list.length ? list.map((g, i) => {
+    const n = items.filter(x => x[k] === g), on = n.filter(x => x.enabled).length;
     return `<div class="gr" data-g="${esc(g)}">
       <span class="num">${i + 1}</span>
-      <input value="${esc(g)}" data-a="ren" aria-label="Grup adı">
-      <span class="gc mute" style="font-size:13px">${n.length} kanal</span>
+      <input value="${esc(g)}" data-a="ren" aria-label="Kategori adı">
+      <span class="gc mute" style="font-size:13px">${n.length} içerik</span>
       <span class="go mute" style="font-size:13px">${on} açık</span>
       <span class="acts">
         <button class="g sm" data-a="gup" ${i === 0 ? 'disabled' : ''} aria-label="Yukarı">↑</button>
-        <button class="g sm" data-a="gdn" ${i === gs.length - 1 ? 'disabled' : ''} aria-label="Aşağı">↓</button>
-        <button class="g sm" data-a="gon">Hepsini aç</button>
-        <button class="g sm" data-a="goff">Kapat</button>
+        <button class="g sm" data-a="gdn" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Aşağı">↓</button>
+        <button class="g sm" data-a="gon" ${n.length ? '' : 'disabled'}>Hepsini aç</button>
+        <button class="g sm" data-a="goff" ${n.length ? '' : 'disabled'}>Kapat</button>
+        <button class="g sm d" data-a="gdel" aria-label="Sil">${ICON.del}</button>
       </span></div>`;
-  }).join('') : '<div class="emptyBox"><b>Grup yok</b>Kanal ekledikçe gruplar burada görünür.</div>';
+  }).join('') : '<div class="emptyBox"><b>Kategori yok</b>Yukarıdan yeni kategori ekle.</div>';
 }
 function renderPl(){
-  $('#kOn').textContent = S.data.channels.filter(c => c.enabled).length + ' kanal';
+  const eps = S.data.series.filter(s => s.enabled).reduce((n, s) => n + (s.episodes || []).length, 0);
+  $('#kOn').textContent = `${S.data.channels.filter(c => c.enabled).length} kanal, ${S.data.movies.filter(m => m.enabled).length} film, ${S.data.series.filter(s => s.enabled).length} dizi (${eps} bölüm)`;
   $('#kChk').textContent = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
 }
 
 /* sürükle-bırak */
 const sortable = Sortable.create($('#rows'), {
   handle:'.drag', animation:150, ghostClass:'ghost',
-  onEnd(ev){
-    if (ev.oldIndex === ev.newIndex) return;
-    change(() => { const a = S.data.channels; const [m] = a.splice(ev.oldIndex, 1); a.splice(ev.newIndex, 0, m); });
-  }
+  onEnd(ev){ if (ev.oldIndex === ev.newIndex) return; change(() => { const a = S.data.channels; const [m] = a.splice(ev.oldIndex, 1); a.splice(ev.newIndex, 0, m); }); }
 });
 
-/* satır olayları */
-const byId = id => S.data.channels.find(c => c.id === id);
+/* ---------- kanal satırı olayları ---------- */
+const findIn = (arr, id) => arr.find(x => x.id === id);
 $('#rows').addEventListener('click', e => {
   const row = e.target.closest('.ch'); if (!row) return;
-  const c = byId(row.dataset.id), a = e.target.closest('[data-a]')?.dataset.a;
-  if (a === 'play') openPlay(c);
+  const c = findIn(S.data.channels, row.dataset.id), a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'play') openPlay(c.name, c.url);
   else if (a === 'edit') openEdit(c);
-  else if (a === 'dup') change(() => { const i = S.data.channels.indexOf(c); S.data.channels.splice(i + 1, 0, {...c, id:uid(), name:c.name + ' (kopya)', opts:[...c.opts]}); });
-  else if (!a && !e.target.closest('button,input,label,.drag')) openEdit(c);
+  else if (a === 'dup') change(() => { const i = S.data.channels.indexOf(c); S.data.channels.splice(i + 1, 0, {...clone(c), id:uid(), name:c.name + ' (kopya)'}); });
 });
-$('#rows').addEventListener('change', e => {
+$('#rows').addEventListener('focusin', e => { if (e.target.dataset.a === 'cat') e.target.dataset.prev = e.target.value; });
+$('#rows').addEventListener('change', async e => {
   const row = e.target.closest('.ch'); if (!row) return;
-  const c = byId(row.dataset.id), a = e.target.dataset.a;
+  const c = findIn(S.data.channels, row.dataset.id), a = e.target.dataset.a;
   if (a === 'tog') change(() => c.enabled = e.target.checked);
   if (a === 'sel') { e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id); renderRows(); }
+  if (a === 'cat') { const v = await resolveNewCat(e.target, 'live', c.group); if (v) change(() => c.group = v); }
 });
 $('#ckAll').addEventListener('change', e => { filtered().forEach(c => e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id)); renderRows(); });
 
-/* toplu işlem */
 $('#bulk').addEventListener('click', async e => {
   const b = e.target.closest('[data-b]')?.dataset.b; if (!b) return;
   const sel = S.data.channels.filter(c => S.sel.has(c.id));
   if (b === 'on') change(() => sel.forEach(c => c.enabled = true));
   if (b === 'off') change(() => sel.forEach(c => c.enabled = false));
   if (b === 'clr') { S.sel.clear(); renderRows(); }
-  if (b === 'del' && await confirmBox(`${sel.length} kanal silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil')) {
+  if (b === 'del' && await confirmBox(`${sel.length} kanal silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil'))
     change(() => { S.data.channels = S.data.channels.filter(c => !S.sel.has(c.id)); S.sel.clear(); });
-  }
 });
-$('#bulkG').addEventListener('change', e => {
-  let g = e.target.value; e.target.value = ''; if (!g) return;
-  if (g === '__new') { openNewGroup(); return; }
+$('#bulkG').addEventListener('change', async e => {
+  const v = await resolveNewCat(e.target, 'live', ''); e.target.value = ''; if (!v) return;
   const sel = S.data.channels.filter(c => S.sel.has(c.id));
-  change(() => sel.forEach(c => c.group = g)); toast(`${sel.length} kanal "${g}" grubuna taşındı`);
+  change(() => sel.forEach(c => c.group = v)); toast(`${sel.length} kanal "${v}" kategorisine taşındı`);
 });
-function openNewGroup(){
-  $('#cTitle').textContent = 'Yeni grup adı';
-  $('#cText').innerHTML = '<input id="ngName" placeholder="Örn. Haber" style="margin-top:8px">';
-  $('#cYes').textContent = 'Taşı';
-  const d = $('#dConfirm'); d.showModal(); setTimeout(() => $('#ngName').focus(), 30);
-  $('#cNo').onclick = () => d.close();
-  $('#cYes').onclick = () => {
-    const g = $('#ngName').value.trim(); d.close(); if (!g) return;
-    const sel = S.data.channels.filter(c => S.sel.has(c.id)); change(() => sel.forEach(c => c.group = g));
-  };
-}
 
-/* gruplar */
-$('#grl').addEventListener('click', e => {
+/* ---------- film/dizi kart olayları ---------- */
+function gridEvents(grid, t){
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.pc'); if (!card) return;
+    const x = findIn(itemsOf(t), card.dataset.id), a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'edit') t === 'movie' ? openMovie(x) : openSeries(x);
+    if (a === 'play') openPlay(x.name, x.url);
+  });
+  grid.addEventListener('focusin', e => { if (e.target.dataset.a === 'cat') e.target.dataset.prev = e.target.value; });
+  grid.addEventListener('change', async e => {
+    const card = e.target.closest('.pc'); if (!card) return;
+    const x = findIn(itemsOf(t), card.dataset.id), a = e.target.dataset.a;
+    if (a === 'tog') change(() => x.enabled = e.target.checked);
+    if (a === 'cat') { const v = await resolveNewCat(e.target, t, x.category); if (v) change(() => x.category = v); }
+  });
+}
+gridEvents($('#mGrid'), 'movie'); gridEvents($('#sGrid'), 'series');
+['#mq','#mfg'].forEach(s => $(s).addEventListener(s === '#mq' ? 'input' : 'change', renderMovies));
+['#sq','#sfg'].forEach(s => $(s).addEventListener(s === '#sq' ? 'input' : 'change', renderSeries));
+
+/* ---------- kategori sayfası ---------- */
+$$('[data-ct]').forEach(b => b.addEventListener('click', () => { S.ctType = b.dataset.ct; renderCats(); }));
+$('#ctAdd').addEventListener('click', () => {
+  const n = $('#ctNew').value.trim(); if (!n) return;
+  if (cats(S.ctType).includes(n)) return toast('Bu kategori zaten var.');
+  change(() => addCat(S.ctType, n)); $('#ctNew').value = ''; toast(`"${n}" eklendi`);
+});
+$('#ctNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('#ctAdd').click(); });
+$('#grl').addEventListener('click', async e => {
   const a = e.target.closest('[data-a]')?.dataset.a, row = e.target.closest('.gr'); if (!a || !row) return;
-  const g = row.dataset.g, gs = groupsOf(), i = gs.indexOf(g);
-  const reorder = order => change(() => { S.data.channels.sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group)); });
-  if (a === 'gup' && i > 0) { [gs[i - 1], gs[i]] = [gs[i], gs[i - 1]]; reorder(gs); }
-  if (a === 'gdn' && i < gs.length - 1) { [gs[i + 1], gs[i]] = [gs[i], gs[i + 1]]; reorder(gs); }
-  if (a === 'gon') change(() => S.data.channels.forEach(c => { if (c.group === g) c.enabled = true; }));
-  if (a === 'goff') change(() => S.data.channels.forEach(c => { if (c.group === g) c.enabled = false; }));
+  const t = S.ctType, k = catKey(t), g = row.dataset.g, list = cats(t), i = list.indexOf(g), items = itemsOf(t);
+  const reorder = order => change(() => { S.data.categories[t] = order; items.sort((x, y) => order.indexOf(x[k]) - order.indexOf(y[k])); });
+  if (a === 'gup' && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; reorder(list); }
+  if (a === 'gdn' && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; reorder(list); }
+  if (a === 'gon') change(() => items.forEach(x => { if (x[k] === g) x.enabled = true; }));
+  if (a === 'goff') change(() => items.forEach(x => { if (x[k] === g) x.enabled = false; }));
+  if (a === 'gdel') {
+    const n = items.filter(x => x[k] === g).length;
+    if (n && !await confirmBox(`"${g}" silinsin mi?`, `İçindeki ${n} içerik "Diğer" kategorisine taşınacak.`, 'Sil')) return;
+    change(() => { S.data.categories[t] = list.filter(c => c !== g); items.forEach(x => { if (x[k] === g) x[k] = 'Diğer'; }); if (n) addCat(t, 'Diğer'); });
+  }
 });
 $('#grl').addEventListener('change', e => {
   if (e.target.dataset.a !== 'ren') return;
-  const old = e.target.closest('.gr').dataset.g, nu = e.target.value.trim();
+  const t = S.ctType, k = catKey(t), old = e.target.closest('.gr').dataset.g, nu = e.target.value.trim();
   if (!nu || nu === old) { e.target.value = old; return; }
-  change(() => S.data.channels.forEach(c => { if (c.group === old) c.group = nu; }));
-  toast(`"${old}" grubu "${nu}" oldu`);
+  change(() => {
+    const list = cats(t).map(c => c === old ? nu : c);
+    S.data.categories[t] = list.filter((c, i) => list.indexOf(c) === i);
+    itemsOf(t).forEach(x => { if (x[k] === old) x[k] = nu; });
+  });
+  toast(`"${old}" artık "${nu}"`);
 });
 
-/* ---------- düzenleme ---------- */
-let editing = null, eHls = null;
+/* ---------- oynatma ---------- */
+function playInto(v, url, msg, old){
+  stopVid(v, old); msg.textContent = 'Yükleniyor…';
+  const fail = () => msg.textContent = 'Tarayıcıda açılmadı. Bu her zaman bozuk link demek değil: bazı sunucular tarayıcı erişimini (CORS) engeller, .mkv gibi biçimleri de tarayıcılar oynatamaz. VLC ve IPTV uygulamalarında çalışabilir.';
+  const ok = () => { msg.textContent = 'Yayın açıldı.'; v.play().catch(() => {}); };
+  const isHls = /\.m3u8(\?|#|$)/i.test(url) || !/\.(mp4|m4v|webm|mov|mkv|avi|ts)(\?|#|$)/i.test(url);
+  if (isHls && window.Hls && Hls.isSupported()) {
+    const h = new Hls(); h.loadSource(url); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED, ok); h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
+    return h;
+  }
+  v.src = url; v.onloadedmetadata = ok; v.onerror = fail; return null;
+}
+function stopVid(v, h){ v.pause(); if (h) h.destroy(); v.removeAttribute('src'); v.onerror = null; v.load(); return null; }
+let pHls = null, eHls = null, mHls = null, epHls = null;
+function openPlay(name, url){ $('#pTitle').textContent = name; $('#dPlay').showModal(); pHls = playInto($('#pVid'), url, $('#pMsg'), pHls); }
+$('#dPlay').addEventListener('close', () => { pHls = stopVid($('#pVid'), pHls); });
+
+function bindPreview(inp, img){ const f = () => { const u = inp.value.trim(); img.style.visibility = u ? 'visible' : 'hidden'; if (u) { img.src = u; img.onerror = () => img.style.visibility = 'hidden'; } }; inp.addEventListener('input', f); return f; }
+const logoPrev = bindPreview($('#eLogo'), $('#eLogoP')), mPrev = bindPreview($('#mPoster'), $('#mPosterP')), srPrev = bindPreview($('#srPoster'), $('#srPosterP'));
+const validUrl = u => /^https?:\/\//i.test(u);
+
+/* ---------- kanal düzenleme ---------- */
+let editing = null;
 function openEdit(c){
   editing = c || null;
-  const v = c || {name:'', group:$('#fg').value || 'Ulusal', url:'', logo:'', tvg_id:'', chno:'', opts:[]};
+  const v = c || {name:'', group:$('#fg').value || cats('live')[0] || 'Ulusal', url:'', logo:'', tvg_id:'', chno:'', opts:[]};
   $('#eTitle').textContent = c ? 'Kanalı düzenle' : 'Yeni kanal';
-  $('#eName').value = v.name; $('#eGroup').value = v.group; $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
+  $('#eName').value = v.name; $('#eCat').innerHTML = catOpts('live', v.group); $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
   $('#eTvg').value = v.tvg_id || ''; $('#eChno').value = v.chno || ''; $('#eOpts').value = (v.opts || []).join('\n');
   $('#eDel').classList.toggle('hide', !c); $('#eVidBox').classList.add('hide');
   logoPrev(); $('#dEdit').showModal(); $('#eName').focus();
 }
-function logoPrev(){ const u = $('#eLogo').value.trim(), im = $('#eLogoP'); im.style.visibility = u ? 'visible' : 'hidden'; if (u) { im.src = u; im.onerror = () => im.style.visibility = 'hidden'; } }
-$('#eLogo').addEventListener('input', logoPrev);
 $('#eSave').addEventListener('click', () => {
   const name = $('#eName').value.trim(), url = $('#eUrl').value.trim();
-  if (!name || !url) { toast('Kanal adı ve yayın adresi gerekli.'); return; }
-  if (!/^https?:\/\//i.test(url)) { toast('Yayın adresi http:// ya da https:// ile başlamalı.'); return; }
+  if (!name || !url) return toast('Kanal adı ve yayın adresi gerekli.');
+  if (!validUrl(url)) return toast('Yayın adresi http:// ya da https:// ile başlamalı.');
   const dupe = S.data.channels.find(c => c.url === url && c !== editing);
-  const v = {name, url, group:$('#eGroup').value.trim() || 'Diğer', logo:$('#eLogo').value.trim(), tvg_id:$('#eTvg').value.trim(),
+  const v = {name, url, group:$('#eCat').value === '__new' ? 'Diğer' : $('#eCat').value, logo:$('#eLogo').value.trim(), tvg_id:$('#eTvg').value.trim(),
              chno:$('#eChno').value.replace(/\D/g, ''), opts:$('#eOpts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#'))};
   change(() => { if (editing) Object.assign(editing, v); else S.data.channels.push({id:uid(), enabled:true, ...v}); });
   $('#dEdit').close();
@@ -715,32 +926,119 @@ $('#eDel').addEventListener('click', async () => {
   const c = editing; $('#dEdit').close();
   if (await confirmBox(`"${c.name}" silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil')) change(() => { S.data.channels = S.data.channels.filter(x => x !== c); S.sel.delete(c.id); });
 });
-$('#eTest').addEventListener('click', () => {
-  const u = $('#eUrl').value.trim(); if (!u) return;
-  $('#eVidBox').classList.remove('hide'); eHls = playInto($('#eVid'), u, $('#eVmsg'), eHls);
-});
+$('#eTest').addEventListener('click', () => { const u = $('#eUrl').value.trim(); if (!u) return; $('#eVidBox').classList.remove('hide'); eHls = playInto($('#eVid'), u, $('#eVmsg'), eHls); });
 $('#dEdit').addEventListener('close', () => { eHls = stopVid($('#eVid'), eHls); });
 
-/* ---------- oynatma ---------- */
-function playInto(v, url, msg, old){
-  stopVid(v, old); msg.textContent = 'Yükleniyor…';
-  const fail = () => msg.textContent = 'Tarayıcıda açılmadı. Bu her zaman ölü link demek değil: bazı yayınlar tarayıcı erişimini (CORS) engeller ama VLC ve IPTV uygulamalarında çalışır.';
-  const ok = () => { msg.textContent = 'Yayın açıldı.'; v.play().catch(() => {}); };
-  if (window.Hls && Hls.isSupported()) {
-    const h = new Hls(); h.loadSource(url); h.attachMedia(v);
-    h.on(Hls.Events.MANIFEST_PARSED, ok); h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
-    return h;
-  }
-  if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; v.onloadedmetadata = ok; v.onerror = fail; return null; }
-  fail(); return null;
+/* ---------- film düzenleme ---------- */
+let mEditing = null;
+function openMovie(m){
+  mEditing = m || null;
+  const v = m || {name:'', year:'', category:$('#mfg').value || cats('movie')[0] || 'Diğer', url:'', poster:'', desc:''};
+  $('#mTitle').textContent = m ? 'Filmi düzenle' : 'Yeni film';
+  $('#mName').value = v.name; $('#mYear').value = v.year || ''; $('#mCat').innerHTML = catOpts('movie', v.category);
+  $('#mUrl').value = v.url; $('#mPoster').value = v.poster || ''; $('#mDesc').value = v.desc || '';
+  $('#mDel').classList.toggle('hide', !m); $('#mVidBox').classList.add('hide');
+  mPrev(); $('#dMovie').showModal(); $('#mName').focus();
 }
-function stopVid(v, h){ v.pause(); if (h) h.destroy(); v.removeAttribute('src'); v.load(); return null; }
-let pHls = null;
-function openPlay(c){ $('#pTitle').textContent = c.name; $('#dPlay').showModal(); pHls = playInto($('#pVid'), c.url, $('#pMsg'), pHls); }
-$('#dPlay').addEventListener('close', () => { pHls = stopVid($('#pVid'), pHls); });
+$('#mAdd').addEventListener('click', () => openMovie(null));
+$('#mSave').addEventListener('click', () => {
+  const name = $('#mName').value.trim(), url = $('#mUrl').value.trim();
+  if (!name || !url) return toast('Film adı ve video adresi gerekli.');
+  if (!validUrl(url)) return toast('Video adresi http:// ya da https:// ile başlamalı.');
+  const v = {name, url, year:$('#mYear').value.replace(/\D/g, '').slice(0, 4), category:$('#mCat').value === '__new' ? 'Diğer' : $('#mCat').value,
+             poster:$('#mPoster').value.trim(), desc:$('#mDesc').value.trim()};
+  change(() => { if (mEditing) Object.assign(mEditing, v); else S.data.movies.push({id:uid(), enabled:true, ...v}); });
+  $('#dMovie').close();
+});
+$('#mDel').addEventListener('click', async () => {
+  const m = mEditing; $('#dMovie').close();
+  if (await confirmBox(`"${m.name}" silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil')) change(() => { S.data.movies = S.data.movies.filter(x => x !== m); });
+});
+$('#mTest').addEventListener('click', () => { const u = $('#mUrl').value.trim(); if (!u) return; $('#mVidBox').classList.remove('hide'); mHls = playInto($('#mVid'), u, $('#mVmsg'), mHls); });
+$('#dMovie').addEventListener('close', () => { mHls = stopVid($('#mVid'), mHls); });
+
+/* ---------- dizi düzenleme ---------- */
+let srEditing = null, draftEps = [];
+function openSeries(s){
+  srEditing = s || null;
+  const v = s || {name:'', category:$('#sfg').value || cats('series')[0] || 'Diğer', poster:'', episodes:[]};
+  $('#srTitle').textContent = s ? 'Diziyi düzenle' : 'Yeni dizi';
+  $('#srName').value = v.name; $('#srCat').innerHTML = catOpts('series', v.category); $('#srPoster').value = v.poster || '';
+  draftEps = clone(v.episodes || []);
+  $('#srDel').classList.toggle('hide', !s); $('#epBulk').classList.add('hide'); $('#epVidBox').classList.add('hide');
+  srPrev(); renderEps(); $('#dSeries').showModal(); $('#srName').focus();
+}
+const sortEps = () => draftEps.sort((a, b) => (+a.season || 1) - (+b.season || 1) || (+a.episode || 0) - (+b.episode || 0));
+function renderEps(){
+  $('#epCount').textContent = `Bölümler (${draftEps.length})`;
+  if (!draftEps.length) { $('#epList').innerHTML = '<div class="emptyBox" style="padding:24px">Henüz bölüm yok. "Bölüm ekle" ya da "Toplu bölüm ekle" ile başla.</div>'; return; }
+  let html = '<div class="ep h"><span>Sezon</span><span>Bölüm</span><span>Bölüm adı</span><span class="eu">Video adresi</span><span></span></div>', last = null;
+  draftEps.forEach((e, i) => {
+    const s = +e.season || 1;
+    if (s !== last) { html += `<div class="sh">${s}. Sezon</div>`; last = s; }
+    html += `<div class="ep" data-i="${i}">
+      <input data-f="season" value="${esc(e.season)}" inputmode="numeric" aria-label="Sezon">
+      <input data-f="episode" value="${esc(e.episode)}" inputmode="numeric" aria-label="Bölüm">
+      <input data-f="title" value="${esc(e.title || '')}" placeholder="İsteğe bağlı" aria-label="Bölüm adı">
+      <input class="eu" data-f="url" value="${esc(e.url)}" placeholder="https://..." aria-label="Video adresi">
+      <span class="acts"><button class="g sm" data-a="eplay" aria-label="Oynat">${ICON.play}</button><button class="g sm d" data-a="edel" aria-label="Sil">${ICON.del}</button></span></div>`;
+  });
+  $('#epList').innerHTML = html;
+}
+$('#epList').addEventListener('change', e => {
+  const r = e.target.closest('.ep'), f = e.target.dataset.f; if (!r || !f) return;
+  const ep = draftEps[+r.dataset.i];
+  ep[f] = (f === 'season' || f === 'episode') ? (e.target.value.replace(/\D/g, '') || '1') : e.target.value.trim();
+  if (f === 'season' || f === 'episode') { sortEps(); renderEps(); }
+});
+$('#epList').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a, r = e.target.closest('.ep'); if (!a || !r) return;
+  const ep = draftEps[+r.dataset.i];
+  if (a === 'edel') { draftEps.splice(+r.dataset.i, 1); renderEps(); }
+  if (a === 'eplay' && ep.url) { $('#epVidBox').classList.remove('hide'); epHls = playInto($('#epVid'), ep.url, $('#epVmsg'), epHls); }
+});
+$('#epAdd').addEventListener('click', () => {
+  const last = draftEps[draftEps.length - 1], s = last ? +last.season || 1 : 1;
+  const n = Math.max(0, ...draftEps.filter(e => (+e.season || 1) === s).map(e => +e.episode || 0)) + 1;
+  draftEps.push({id:uid(), season:String(s), episode:String(n), title:'', url:''}); renderEps();
+  const inputs = $$('#epList .ep [data-f="url"]'); inputs[inputs.length - 1]?.focus();
+});
+$('#epBulkT').addEventListener('click', () => {
+  const box = $('#epBulk'); box.classList.toggle('hide');
+  if (!box.classList.contains('hide')) {
+    const s = draftEps.length ? +draftEps[draftEps.length - 1].season || 1 : 1;
+    $('#bSeason').value = s; $('#bStart').value = Math.max(0, ...draftEps.filter(e => (+e.season || 1) === s).map(e => +e.episode || 0)) + 1;
+    $('#bTxt').focus();
+  }
+});
+$('#bGo').addEventListener('click', () => {
+  const s = $('#bSeason').value.replace(/\D/g, '') || '1'; let n = +($('#bStart').value.replace(/\D/g, '') || 1), added = 0;
+  $('#bTxt').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+    const p = l.lastIndexOf('|'); const title = p >= 0 ? l.slice(0, p).trim() : ''; const url = (p >= 0 ? l.slice(p + 1) : l).trim();
+    if (!validUrl(url)) return;
+    draftEps.push({id:uid(), season:s, episode:String(n++), title, url}); added++;
+  });
+  if (!added) return toast('Geçerli adres bulunamadı. Her satırda http ile başlayan bir adres olmalı.');
+  sortEps(); renderEps(); $('#bTxt').value = ''; $('#epBulk').classList.add('hide'); toast(`${added} bölüm eklendi`);
+});
+$('#sAdd').addEventListener('click', () => openSeries(null));
+$('#srSave').addEventListener('click', () => {
+  const name = $('#srName').value.trim(); if (!name) return toast('Dizi adı gerekli.');
+  const bad = draftEps.filter(e => !validUrl(e.url || ''));
+  if (bad.length) return toast(`${bad.length} bölümün adresi eksik ya da hatalı. Doldur ya da sil.`, 3500);
+  sortEps();
+  const v = {name, category:$('#srCat').value === '__new' ? 'Diğer' : $('#srCat').value, poster:$('#srPoster').value.trim(), episodes:clone(draftEps)};
+  change(() => { if (srEditing) Object.assign(srEditing, v); else S.data.series.push({id:uid(), enabled:true, ...v}); });
+  $('#dSeries').close();
+});
+$('#srDel').addEventListener('click', async () => {
+  const s = srEditing; $('#dSeries').close();
+  if (await confirmBox(`"${s.name}" silinsin mi?`, `Dizinin ${(s.episodes || []).length} bölümü de silinir. Kaydetmeden önce "Geri al" ile geri getirebilirsin.`, 'Sil')) change(() => { S.data.series = S.data.series.filter(x => x !== s); });
+});
+$('#dSeries').addEventListener('close', () => { epHls = stopVid($('#epVid'), epHls); });
 
 /* ---------- içe aktarma ---------- */
-let imp = [], impTab = 'org';
+let imp = [];
 function parseM3U(txt){
   const out = []; let cur = null;
   for (const raw of txt.split(/\r?\n/)) {
@@ -759,7 +1057,7 @@ function renderImp(){
   $('#ilist').innerHTML = imp.map((c, i) => {
     if (q && !c.name.toLocaleLowerCase('tr').includes(q)) return '';
     const d = have.has(c.url);
-    return `<label><input type="checkbox" class="ck" data-ii="${i}" ${c._s ? 'checked' : ''} ${d ? 'disabled' : ''}>${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span style="width:36px"></span>'}<span style="flex:1">${esc(c.name)}</span><span class="chip">${d ? 'Zaten var' : esc(c.group)}</span></label>`;
+    return `<label><input type="checkbox" class="ck" data-ii="${i}" ${c._s ? 'checked' : ''} ${d ? 'disabled' : ''}>${c.logo ? imgTag(c.logo) : '<span style="width:36px"></span>'}<span style="flex:1">${esc(c.name)}</span><span class="chip">${d ? 'Zaten var' : esc(c.group)}</span></label>`;
   }).join('');
   impInfo();
 }
@@ -770,10 +1068,9 @@ async function loadOrg(){
   catch (e) { $('#iInfo').textContent = 'Liste indirilemedi: ' + e.message; }
 }
 function setImpTab(t){
-  impTab = t; $$('[data-it]').forEach(b => b.classList.toggle('on', b.dataset.it === t));
+  $$('[data-it]').forEach(b => b.classList.toggle('on', b.dataset.it === t));
   $('#iUrlBox').classList.toggle('hide', t !== 'url'); $('#iTxtBox').classList.toggle('hide', t !== 'txt');
-  imp = []; renderImp();
-  if (t === 'org') loadOrg();
+  imp = []; renderImp(); if (t === 'org') loadOrg();
 }
 $$('[data-it]').forEach(b => b.addEventListener('click', () => setImpTab(b.dataset.it)));
 $('#impBtn').addEventListener('click', () => { $('#iq').value = ''; $('#dImp').showModal(); setImpTab('org'); });
@@ -788,20 +1085,28 @@ $('#ilist').addEventListener('change', e => { const i = e.target.dataset.ii; if 
 $('#iAll').addEventListener('click', () => { $$('#ilist input:not(:disabled)').forEach(x => imp[x.dataset.ii]._s = true); renderImp(); });
 $('#iNone').addEventListener('click', () => { imp.forEach(c => c._s = false); renderImp(); });
 $('#iAdd').addEventListener('click', () => {
-  const sel = imp.filter(c => c._s); if (!sel.length) { toast('Hiç kanal seçmedin.'); return; }
+  const sel = imp.filter(c => c._s); if (!sel.length) return toast('Hiç kanal seçmedin.');
   const g = $('#iGrp').value;
   change(() => sel.forEach(({_s, ...c}) => S.data.channels.push({...c, id:uid(), enabled:true, group:g || c.group})));
   $('#dImp').close(); toast(`${sel.length} kanal eklendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4000);
 });
 
-/* ---------- dışa aktarma ---------- */
+/* ---------- dışa aktarma (build.py ile aynı biçim) ---------- */
 function buildM3U(){
-  const q = s => String(s || '').replace(/"/g, "'");
-  const L = [S.data.epg ? `#EXTM3U url-tvg="${q(S.data.epg)}"` : '#EXTM3U'];
-  S.data.channels.filter(c => c.enabled && c.url).forEach(c => {
+  const q = s => String(s || '').replace(/"/g, "'"), d = S.data;
+  const ord = (arr, t, k) => { const o = cats(t); return [...arr].sort((a, b) => o.indexOf(a[k]) - o.indexOf(b[k])); };
+  const L = [d.epg ? `#EXTM3U url-tvg="${q(d.epg)}"` : '#EXTM3U'];
+  ord(d.channels.filter(c => c.enabled && c.url), 'live', 'group').forEach(c => {
     L.push(`#EXTINF:-1 tvg-id="${q(c.tvg_id)}"${c.chno ? ` tvg-chno="${q(c.chno)}"` : ''} tvg-logo="${q(c.logo)}" group-title="${q(c.group)}",${c.name}`);
     (c.opts || []).forEach(o => L.push(o)); L.push(c.url);
   });
+  ord(d.movies.filter(m => m.enabled && m.url), 'movie', 'category').forEach(m => {
+    L.push(`#EXTINF:-1 tvg-id="" tvg-logo="${q(m.poster)}" tvg-type="movie" group-title="Filmler | ${q(m.category)}",${m.name}${m.year ? ` (${m.year})` : ''}`); L.push(m.url);
+  });
+  ord(d.series.filter(s => s.enabled), 'series', 'category').forEach(s => (s.episodes || []).forEach(e => {
+    const p = n => String(+n || 0).padStart(2, '0');
+    L.push(`#EXTINF:-1 tvg-id="" tvg-logo="${q(s.poster)}" tvg-type="series" group-title="Diziler | ${q(s.name)}",${s.name} S${p(e.season || 1)} E${p(e.episode)}${e.title ? ' - ' + e.title : ''}`); L.push(e.url);
+  }));
   return L.join('\n') + '\n';
 }
 $('#expBtn').addEventListener('click', () => {
@@ -812,22 +1117,19 @@ $('#expBtn').addEventListener('click', () => {
 /* ---------- kaydet ---------- */
 async function save(){
   if (!isDirty()) return;
-  $('#saveBtn').disabled = true; $('#saveBtn').lastChild.textContent = 'Kaydediliyor…';
+  const lbl = $('#saveBtn span'); $('#saveBtn').disabled = true; lbl.textContent = 'Kaydediliyor…';
+  const body = () => JSON.stringify(S.data, null, 2) + '\n';
   try {
-    const r = await putFile('channels.json', JSON.stringify(S.data, null, 2) + '\n', 'Panelden kanal listesi güncellendi', S.sha);
-    if (r.status === 409 || r.status === 422) {
-      S.sha = await getSha('channels.json');
-      const r2 = await putFile('channels.json', JSON.stringify(S.data, null, 2) + '\n', 'Panelden kanal listesi güncellendi', S.sha);
-      if (!r2.ok) throw new Error('Kaydedilemedi (' + r2.status + ').');
-      S.sha = (await r2.json()).content.sha;
-    } else if (r.status === 401) throw new Error('Token geçersiz ya da süresi dolmuş. Ayarlar → Token\'ı yenile.');
-    else if (!r.ok) throw new Error('Kaydedilemedi (' + r.status + '). Token\'ın Contents yazma izni var mı?');
-    else S.sha = (await r.json()).content.sha;
+    let r = await putFile('channels.json', body(), 'Panelden liste güncellendi', S.sha);
+    if (r.status === 409 || r.status === 422) { S.sha = await getSha('channels.json'); r = await putFile('channels.json', body(), 'Panelden liste güncellendi', S.sha); }
+    if (r.status === 401) throw new Error('Token geçersiz ya da süresi dolmuş. Ayarlar → Token\'ı yenile.');
+    if (!r.ok) throw new Error('Kaydedilemedi (' + r.status + '). Token\'ın Contents yazma izni var mı?');
+    S.sha = (await r.json()).content.sha;
     S.saved = JSON.stringify(S.data); S.hist = [];
     toast('Kaydedildi. Playlist birkaç dakika içinde güncellenecek.', 3500);
     setTimeout(checkRun, 4000);
   } catch (e) { toast(e.message, 5000); }
-  $('#saveBtn').lastChild.textContent = 'Kaydet ve yayınla'; syncBar();
+  lbl.textContent = 'Kaydet ve yayınla'; syncBar();
 }
 $('#saveBtn').addEventListener('click', save);
 $('#undoBtn').addEventListener('click', undo);
@@ -885,37 +1187,32 @@ $('#tokBtn').addEventListener('click', async () => {
   const cfg = {...S.cfg, token:t};
   const r = await gh('', {}, cfg);
   if (!r.ok) return toast('Bu token repoya erişemiyor (' + r.status + ').', 4000);
-  const pw = await askPw(); if (!pw) return;
+  const ok = await dlg('Panel şifren', '<input id="apw" type="password" style="margin-top:8px" autocomplete="current-password">', 'Onayla');
+  const pw = ok ? $('#apw').value : ''; if (!pw) return;
   try { await unseal(S.auth, pw); } catch (e) { return toast('Panel şifresi yanlış.'); }
   try { await reseal(cfg, pw); S.cfg = cfg; ss.set(SS_SES, JSON.stringify(cfg)); $('#ntok').value = ''; toast('Token güncellendi.'); }
   catch (e) { toast(e.message, 4000); }
 });
-function askPw(){
-  return new Promise(res => {
-    $('#cTitle').textContent = 'Panel şifren'; $('#cText').innerHTML = '<input id="apw" type="password" style="margin-top:8px" autocomplete="current-password">';
-    $('#cYes').textContent = 'Onayla'; const d = $('#dConfirm'); d.showModal(); setTimeout(() => $('#apw').focus(), 30);
-    let v = null; $('#cYes').onclick = () => { v = $('#apw').value; d.close(); }; $('#cNo').onclick = () => d.close();
-    d.onclose = () => res(v);
-  });
-}
 $('#forgetBtn').addEventListener('click', async () => {
   if (!await confirmBox('Bu cihazdaki bilgiler silinsin mi?', 'Çıkış yapılır. Tekrar girişte şifre sorulur.', 'Sil')) return;
-  ls.del(LS_AUTH); ss.del(SS_SES); location.reload();
+  ls.del(LS_AUTH); ss.del(SS_SES); S.saved = JSON.stringify(S.data); location.reload();
 });
 $('#logoutBtn').addEventListener('click', async () => {
   if (isDirty() && !await confirmBox('Kaydedilmemiş değişiklikler var', 'Çıkış yaparsan kaybolacaklar.', 'Yine de çık')) return;
-  ss.del(SS_SES); S.data = {epg:'', channels:[]}; S.saved = JSON.stringify(S.data); location.reload();
+  ss.del(SS_SES); S.saved = JSON.stringify(S.data); location.reload();
 });
 $('#themeBtn').addEventListener('click', () => { const l = document.documentElement.classList.toggle('light'); ls.set(LS_THEME, l ? 'light' : 'dark'); });
 
 /* ---------- gezinme ---------- */
-const TITLES = {ch:'Kanallar', gr:'Gruplar', pl:'Playlist linki', st:'Ayarlar'}, PANES = {ch:'#pCh', gr:'#pGr', pl:'#pPl', st:'#pSt'};
+const TITLES = {ch:'Kanallar', mv:'Filmler', sr:'Diziler', ct:'Kategoriler', pl:'Playlist linkleri', st:'Ayarlar'};
+const PANES = {ch:'#pCh', mv:'#pMv', sr:'#pSr', ct:'#pCt', pl:'#pPl', st:'#pSt'};
 function go(v){
   S.view = v; $('#title').textContent = TITLES[v];
   Object.entries(PANES).forEach(([k, p]) => $(p).classList.toggle('hide', k !== v));
   $$('.nav[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $('#side').classList.remove('open');
   if (v === 'pl') checkRun();
+  if (v === 'ct') renderCats();
 }
 $$('.nav[data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('open'));
@@ -925,15 +1222,16 @@ $('#fg').addEventListener('change', renderRows);
 $('#fs').addEventListener('change', () => { renderStats(); renderRows(); });
 $('#addBtn').addEventListener('click', () => openEdit(null));
 $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
-$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); toast('Kopyalandı'); } catch (e) { toast('Kopyalanamadı, elle seç.'); }
-}));
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); toast('Kopyalandı'); } catch (err) { toast('Kopyalanamadı, elle seç.'); }
+});
 document.addEventListener('keydown', e => {
   if ($('#vApp').classList.contains('hide') || document.querySelector('dialog[open]')) return;
-  const k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey;
+  const k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey, typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if (mod && k === 's') { e.preventDefault(); save(); }
-  else if (mod && k === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
-  else if (k === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); go('ch'); $('#q').focus(); }
+  else if (mod && k === 'z' && !typing) { e.preventDefault(); undo(); }
+  else if (k === '/' && !typing) { e.preventDefault(); const m = {ch:'#q', mv:'#mq', sr:'#sq'}[S.view]; if (m) $(m).focus(); }
 });
 window.addEventListener('beforeunload', e => { if (S.cfg && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
