@@ -212,6 +212,7 @@ aside .brand{padding:4px 8px 18px}
           <button id="compactBtn" title="Sıkı görünüm"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Sıkı</button>
           <button class="p" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kanal ekle</button>
           <button id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>İçe aktar</button>
+          <button id="fixBtn" title="Kopyaları sil, adları ve kategorileri düzelt"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Liste bakımı</button>
         </div>
         <div class="bulk hide" id="bulk">
           <b id="bulkN">0 seçili</b>
@@ -568,6 +569,15 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     <p class="vmsg">Internet Archive'daki bu koleksiyonlar çoğunlukla telif süresi dolmuş (kamu malı) filmlerden oluşur. Videolar archive.org'dan doğrudan akış olarak oynatılır, indirmen gerekmez. Bir filmin lisansından emin değilsen archive.org sayfasındaki bilgilere bak.</p>
   </div>
   <div class="df"><span class="mute" id="arcAdded" style="margin-right:auto;align-self:center;font-size:13px"></span><button data-close>Kapat</button></div>
+</dialog>
+
+<dialog id="dFix">
+  <div class="dh"><b>Liste bakımı</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <p class="mute" style="margin:0 0 12px;font-size:13.5px">Yapılacak düzeltmeleri seç. Değişiklikler "Kaydet ve yayınla"ya basana kadar yayınlanmaz, "Geri al" ile geri alınabilir.</p>
+    <div id="fixList"></div>
+  </div>
+  <div class="df"><button data-close>Vazgeç</button><button class="p" id="fixGo">Seçilenleri uygula</button></div>
 </dialog>
 
 <dialog id="dPlay">
@@ -1343,6 +1353,42 @@ $('#iAdd').addEventListener('click', () => {
   const cl = $('#iClean').checked;
   change(() => sel.forEach(c0 => { const {_s, ...c} = cl ? cleanItem(c0) : c0; const grp = g || c.group || 'Diğer'; if (cl) addCat('live', grp); S.data.channels.push({...c, id:uid(), enabled:true, group:grp}); }));
   $('#dImp').close(); toast(`${sel.length} kanal eklendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4000);
+});
+
+/* ---------- liste bakımı ---------- */
+function fixPlan(){
+  const ch = S.data.channels, keyOf = c => (c.url || '').trim().toLowerCase();
+  const seen = new Map(), dups = [];
+  ch.forEach(c => { const k = keyOf(c); if (!k) return; if (seen.has(k)) dups.push(c); else seen.set(k, c); });
+  const names = ch.filter(c => !dups.includes(c) && cleanItem({...c}).name !== c.name);
+  const cats = ch.filter(c => !dups.includes(c) && CAT_TR[(c.group || '').toLowerCase()] && CAT_TR[(c.group || '').toLowerCase()] !== c.group);
+  const known = new Set(Object.values(CAT_TR));
+  const engCats = (S.data.categories.live || []).filter(g => CAT_TR[g.toLowerCase()] && !known.has(g));
+  return {dups, names, cats, engCats};
+}
+function renderFix(){
+  const P = fixPlan();
+  const row = (id, n, title, sample) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;color:var(--ink);font-size:14px;cursor:${n ? 'pointer' : 'default'}">
+    <input type="checkbox" class="ck" id="${id}" ${n ? 'checked' : 'disabled'} style="margin-top:2px"><span style="flex:1"><b>${title}</b> <span class="chip">${n}</span>${sample ? `<small style="display:block;color:var(--mute);margin-top:3px">${sample}</small>` : ''}</span></label>`;
+  $('#fixList').innerHTML =
+    row('fxDup', P.dups.length, 'Aynı adrese sahip kopya kanalları sil', P.dups.slice(0, 6).map(c => esc(c.name)).join(', ') + (P.dups.length > 6 ? '…' : '') + (P.dups.length ? ' · her adresin ilk kaydı kalır' : '')) +
+    row('fxName', P.names.length, 'Adları temizle: (1080p), [Geo-blocked], [Not 24/7] gibi ekleri kaldır', P.names.slice(0, 3).map(c => `${esc(c.name)} → <b>${esc(cleanItem({...c}).name)}</b>`).join(' · ')) +
+    row('fxCat', P.cats.length + P.engCats.length, 'İngilizce kategorileri Türkçeye çevir', [...new Set(P.cats.map(c => `${c.group} → ${CAT_TR[c.group.toLowerCase()]}`))].slice(0, 5).map(esc).join(' · '));
+  $('#fixGo').disabled = !(P.dups.length || P.names.length || P.cats.length || P.engCats.length);
+}
+$('#fixBtn').addEventListener('click', () => { renderFix(); $('#dFix').showModal(); });
+$('#fixGo').addEventListener('click', () => {
+  const P = fixPlan(), doDup = $('#fxDup').checked, doName = $('#fxName').checked, doCat = $('#fxCat').checked;
+  let n = 0;
+  change(() => {
+    if (doDup && P.dups.length) { const del = new Set(P.dups.map(c => c.id)); S.data.channels = S.data.channels.filter(c => !del.has(c.id)); P.dups.forEach(c => S.sel.delete(c.id)); n += P.dups.length; }
+    if (doName) P.names.forEach(c => { if (S.data.channels.includes(c)) { c.name = cleanItem({...c}).name; n++; } });
+    if (doCat) {
+      P.cats.forEach(c => { if (S.data.channels.includes(c)) { const t = CAT_TR[c.group.toLowerCase()]; addCat('live', t); c.group = t; n++; } });
+      S.data.categories.live = (S.data.categories.live || []).filter(g => !(CAT_TR[g.toLowerCase()] && CAT_TR[g.toLowerCase()] !== g));
+    }
+  });
+  $('#dFix').close(); toast(`${n} düzeltme yapıldı. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4500);
 });
 
 /* ---------- dışa aktarma (build.py ile aynı biçim) ---------- */
