@@ -392,5 +392,57 @@
       "desc": ""
     }
   ],
-  "series": []
+  "series": [
+    {
+      "id": "qmds2pwr",
+      "enabled": true,
+      "name": "Blindspot",
+      "category": "Yabancı",
+      "poster": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg",
+      "episodes": [
+        {
+          "id": "eeo1d6s8",
+          "season": "1",
+          "episode": "1",
+          "title": "Pilot",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        },
+        {
+          "id": "zwobxisu",
+          "season": "1",
+          "episode": "2",
+          "title": "",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        },
+        {
+          "id": "j51b1s59",
+          "season": "1",
+          "episode": "3",
+          "title": "",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        },
+        {
+          "id": "islrxoyw",
+          "season": "1",
+          "episode": "4",
+          "title": "",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        },
+        {
+          "id": "mcb4r7og",
+          "season": "1",
+          "episode": "5",
+          "title": "",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        },
+        {
+          "id": "8qa9l565",
+          "season": "1",
+          "episode": "6",
+          "title": "",
+          "url": "https://www.dizibox.live/wp-content/uploads/afisler/blindspot-200x290.jpg"
+        }
+      ]
+    }
+  ]
 }
