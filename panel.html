@@ -250,6 +250,7 @@ aside .brand{padding:4px 8px 18px}
         <div class="tools">
           <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="mq" placeholder="Film ara"></div>
           <select id="mfg" aria-label="Kategori"></select>
+          <button id="arcBtn"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/></svg>Archive.org'dan ekle</button>
           <button class="p" id="mAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Film ekle</button>
         </div>
         <div class="pgrid" id="mGrid"></div>
@@ -531,6 +532,29 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     <div><label for="uNote">Not (sadece sen görürsün)</label><input id="uNote" placeholder="Örn. Annemin tableti"></div>
   </div>
   <div class="df"><button class="d g" id="uDel" style="margin-right:auto">Kullanıcıyı sil</button><button data-close>Vazgeç</button><button class="p" id="uSave">Kaydet</button></div>
+</dialog>
+
+<dialog id="dArc" class="wide">
+  <div class="dh"><b>Archive.org'dan telifsiz film ekle</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="arcQ" placeholder="Film adı ya da oyuncu (boş bırakırsan en popülerler)" style="flex:1 1 260px">
+      <select id="arcCol" style="flex:0 1 200px" aria-label="Koleksiyon">
+        <option value="feature_films">Uzun metraj filmler</option>
+        <option value="Film_Noir">Film Noir</option>
+        <option value="SciFi_Horror">Bilim kurgu ve korku</option>
+        <option value="silent_films">Sessiz filmler</option>
+        <option value="animationandcartoons">Çizgi filmler</option>
+      </select>
+      <button class="p" id="arcGo">Ara</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="arcCat" style="margin:0">Eklenen filmlerin kategorisi</label><select id="arcCat" style="width:auto;flex:1 1 160px"></select></div>
+    <div class="vmsg" id="arcInfo"></div>
+    <div class="pgrid" id="arcGrid" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"></div>
+    <div style="text-align:center;margin-top:12px"><button id="arcMore" class="hide">Daha fazla göster</button></div>
+    <p class="vmsg">Internet Archive'daki bu koleksiyonlar çoğunlukla telif süresi dolmuş (kamu malı) filmlerden oluşur. Videolar archive.org'dan doğrudan akış olarak oynatılır, indirmen gerekmez. Bir filmin lisansından emin değilsen archive.org sayfasındaki bilgilere bak.</p>
+  </div>
+  <div class="df"><span class="mute" id="arcAdded" style="margin-right:auto;align-self:center;font-size:13px"></span><button data-close>Kapat</button></div>
 </dialog>
 
 <dialog id="dPlay">
@@ -1085,6 +1109,76 @@ $('#mDel').addEventListener('click', async () => {
 });
 $('#mTest').addEventListener('click', () => { const u = $('#mUrl').value.trim(); if (!u) return; $('#mVidBox').classList.remove('hide'); mHls = playInto($('#mVid'), u, $('#mVmsg'), mHls); });
 $('#dMovie').addEventListener('close', () => { mHls = stopVid($('#mVid'), mHls); });
+
+/* ---------- Archive.org içe aktarma ---------- */
+const ARC = {page:1, q:'', col:'', added:0, busy:false};
+const ARC_MAP = [[/comed|komedi|slapstick/i,'Komedi'],[/horror|korku|zombie|vampire|monster/i,'Korku'],[/sci-?fi|science fiction|bilim/i,'Bilim Kurgu'],
+  [/animat|cartoon|çizgi/i,'Animasyon'],[/documentar|belgesel/i,'Belgesel'],[/action|western|war|adventure|crime|noir|gangster|thriller/i,'Aksiyon'],[/drama|romance/i,'Dram']];
+function arcGuessCat(meta, col){
+  const txt = [].concat(meta.subject || []).join(' ') + ' ' + col;
+  for (const [re, c] of ARC_MAP) if (re.test(txt)) return c;
+  return 'Klasik';
+}
+const stripHtml = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+function arcPickFile(files){
+  const vids = (files || []).filter(f => /\.mp4$/i.test(f.name || ''));
+  if (!vids.length) return null;
+  const rank = f => /h\.?264/i.test(f.format) ? 0 : /^mpeg4$/i.test(f.format) ? 1 : /512kb/i.test(f.format) ? 2 : 3;
+  return vids.sort((a, b) => rank(a) - rank(b) || (+b.size || 0) - (+a.size || 0))[0];
+}
+async function arcSearch(more){
+  if (ARC.busy) return; ARC.busy = true;
+  if (!more) { ARC.page = 1; ARC.q = $('#arcQ').value.trim(); ARC.col = $('#arcCol').value; $('#arcGrid').innerHTML = ''; }
+  $('#arcInfo').textContent = 'Aranıyor…'; $('#arcMore').classList.add('hide');
+  let q = `collection:(${ARC.col}) AND mediatype:(movies)`;
+  if (ARC.q) q += ` AND (title:(${ARC.q.replace(/[():"]/g, ' ')}) OR creator:(${ARC.q.replace(/[():"]/g, ' ')}))`;
+  const u = 'https://archive.org/advancedsearch.php?' + new URLSearchParams([['q', q], ['fl[]', 'identifier'], ['fl[]', 'title'], ['fl[]', 'year'], ['fl[]', 'downloads'],
+    ['sort[]', 'downloads desc'], ['rows', '36'], ['page', String(ARC.page)], ['output', 'json']]);
+  try {
+    const j = await (await fetch(u)).json();
+    const docs = j.response?.docs || [], total = j.response?.numFound || 0;
+    const have = new Set(S.data.movies.map(m => m.src).filter(Boolean));
+    $('#arcGrid').insertAdjacentHTML('beforeend', docs.map(d => `
+      <div class="pc" data-arc="${esc(d.identifier)}">
+        <div class="pimg" style="cursor:default">${esc((d.title || '?').charAt(0))}<img src="https://archive.org/services/img/${encodeURIComponent(d.identifier)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+        <div class="pb"><div class="pt"><b title="${esc(d.title)}">${esc(d.title || d.identifier)}</b><small>${esc(d.year || '')}</small></div>
+          <div class="pf"><button class="sm ${have.has('archive:' + d.identifier) ? '' : 'p'}" data-a="arcAdd" style="flex:1;justify-content:center" ${have.has('archive:' + d.identifier) ? 'disabled' : ''}>${have.has('archive:' + d.identifier) ? 'Eklendi' : '+ Ekle'}</button>
+          <a href="https://archive.org/details/${encodeURIComponent(d.identifier)}" target="_blank" rel="noopener" class="mute" style="font-size:12px;padding:0 4px" title="archive.org sayfası">↗</a></div></div>
+      </div>`).join(''));
+    const shown = $('#arcGrid').children.length;
+    $('#arcInfo').textContent = total ? `${total.toLocaleString('tr-TR')} sonuçtan ${shown} tanesi gösteriliyor (en çok izlenenler önce).` : 'Sonuç bulunamadı. Başka bir ad ya da koleksiyon dene.';
+    $('#arcMore').classList.toggle('hide', shown >= total);
+  } catch (e) { $('#arcInfo').textContent = 'archive.org\'a ulaşılamadı: ' + e.message; }
+  ARC.busy = false;
+}
+$('#arcBtn').addEventListener('click', () => {
+  $('#arcCat').innerHTML = '<option value="">Otomatik (konusuna göre)</option>' + catOpts('movie', null, false).replace(/ selected/g, '');
+  ARC.added = 0; $('#arcAdded').textContent = '';
+  $('#dArc').showModal(); if (!$('#arcGrid').children.length) arcSearch(false); $('#arcQ').focus();
+});
+$('#arcGo').addEventListener('click', () => arcSearch(false));
+$('#arcQ').addEventListener('keydown', e => { if (e.key === 'Enter') arcSearch(false); });
+$('#arcCol').addEventListener('change', () => arcSearch(false));
+$('#arcMore').addEventListener('click', () => { ARC.page++; arcSearch(true); });
+$('#arcGrid').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a="arcAdd"]'); if (!b) return;
+  const id = b.closest('[data-arc]').dataset.arc;
+  b.disabled = true; b.textContent = 'Ekleniyor…';
+  try {
+    const j = await (await fetch('https://archive.org/metadata/' + encodeURIComponent(id))).json();
+    const f = arcPickFile(j.files);
+    if (!f) { b.textContent = 'Video yok'; toast('Bu kayıtta oynatılabilir MP4 dosyası yok.'); return; }
+    const md = j.metadata || {};
+    const year = String(md.year || md.date || '').match(/\d{4}/)?.[0] || '';
+    const cat = $('#arcCat').value || arcGuessCat(md, ARC.col);
+    const url = `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split('/').map(encodeURIComponent).join('/')}`;
+    const title = stripHtml(Array.isArray(md.title) ? md.title[0] : md.title) || id;
+    change(() => { addCat('movie', cat); S.data.movies.push({id:uid(), enabled:true, name:title, year, category:cat, url,
+      poster:`https://archive.org/services/img/${encodeURIComponent(id)}`, desc:stripHtml(Array.isArray(md.description) ? md.description[0] : md.description).slice(0, 600), src:'archive:' + id}); });
+    b.textContent = 'Eklendi'; b.classList.remove('p');
+    ARC.added++; $('#arcAdded').textContent = `${ARC.added} film eklendi. Yayınlamak için "Kaydet ve yayınla"ya basmayı unutma.`;
+  } catch (err) { b.disabled = false; b.textContent = '+ Ekle'; toast('Film bilgisi alınamadı: ' + err.message); }
+});
 
 /* ---------- dizi düzenleme ---------- */
 let srEditing = null, draftEps = [];
