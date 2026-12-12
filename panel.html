@@ -175,6 +175,16 @@ aside .brand{padding:4px 8px 18px}
       .drag{cursor:grab;color:var(--mute);display:grid;place-items:center;height:32px}
       .drag.dis{cursor:default;opacity:.25}
       .num{font-size:13px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+      input.pos{width:100%;padding:4px 2px;text-align:center;font-size:14px;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--mute);font-variant-numeric:tabular-nums}
+      input.pos:hover{border-color:var(--line)}
+      input.pos:focus{color:var(--ink);background:var(--card2)}
+      body.compact .ch{padding-top:3px;padding-bottom:3px}
+      body.compact .ch .nm small{display:none}
+      body.compact .ch .lg2{height:24px}
+      body.compact .ch .drag{height:26px}
+      .ch.flash{animation:flash 1s}
+      @keyframes flash{0%{background:#e30a1733}100%{background:var(--card)}}
+      .sortSel{flex:0 1 170px}
       .lg2{width:48px;height:32px;object-fit:contain;border-radius:6px;background:var(--card2);display:block}
       .nm{cursor:pointer}
       .nm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -198,6 +208,8 @@ aside .brand{padding:4px 8px 18px}
           <select id="fs" aria-label="Durum">
             <option value="">Tüm durumlar</option><option value="on">Playlist'te</option><option value="offl">Kapalı</option><option value="ok">Çalışan</option><option value="bad">Yanıt vermeyen</option><option value="none">Kontrol edilmemiş</option>
           </select>
+          <select id="sortSel" class="sortSel" aria-label="Otomatik sırala"><option value="">Sırala…</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="cat">Kategoriye göre</option><option value="rev">Ters çevir</option></select>
+          <button id="compactBtn" title="Sıkı görünüm"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Sıkı</button>
           <button class="p" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kanal ekle</button>
           <button id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>İçe aktar</button>
         </div>
@@ -205,12 +217,14 @@ aside .brand{padding:4px 8px 18px}
           <b id="bulkN">0 seçili</b>
           <button class="sm" data-b="on">Aç</button>
           <button class="sm" data-b="off">Kapat</button>
+          <button class="sm" data-b="top">⤒ Başa taşı</button>
+          <button class="sm" data-b="bottom">⤓ Sona taşı</button>
           <select id="bulkG" aria-label="Kategoriye taşı"></select>
           <button class="sm d" data-b="del">Sil</button>
           <button class="sm g" data-b="clr">Seçimi kaldır</button>
         </div>
         <div class="list">
-          <div class="lh"><span></span><input type="checkbox" class="ck" id="ckAll" aria-label="Tümünü seç"><span>No</span><span>Logo</span><span>Kanal</span><span>Kategori</span><span>Durum</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
+          <div class="lh"><span></span><input type="checkbox" class="ck" id="ckAll" aria-label="Tümünü seç"><span title="Sıra numarasını yazarak kanalı taşıyabilirsin">Sıra</span><span>Logo</span><span>Kanal</span><span>Kategori</span><span>Durum</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
           <div id="rows"></div>
         </div>
         <p class="mute" id="hint" style="font-size:13px;margin:10px 2px 0"></p>
@@ -531,6 +545,7 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     <div id="iUrlBox" class="hide" style="display:flex;gap:8px"><input id="iUrl" placeholder="https://.../liste.m3u"><button id="iUrlGo">Oku</button></div>
     <div id="iTxtBox" class="hide"><textarea id="iTxt" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1 ...,Kanal&#10;https://..."></textarea><button class="sm" id="iTxtGo" style="margin-top:8px">Oku</button></div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="iq" placeholder="Listede ara" style="flex:1 1 200px"><button class="sm" id="iAll">Görünenleri seç</button><button class="sm" id="iNone">Temizle</button></div>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:10px 0 0"><input type="checkbox" class="ck" id="iClean" checked>Kategorileri Türkçeye çevir, adlardaki (1080p), [Not 24/7] gibi ekleri temizle</label>
     <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="iGrp" style="margin:0">Eklenenlerin kategorisi</label><select id="iGrp" style="width:auto;flex:1 1 160px"></select></div>
     <div class="vmsg" id="iInfo"></div>
     <div class="ilist" id="ilist"></div>
@@ -796,9 +811,9 @@ function renderRows(){
     const i = all.indexOf(c), st = stOf(c);
     const stT = st === 'ok' ? 'Çalışıyor' : st === 'bad' ? 'Yanıt yok' : '—';
     return `<div class="ch${c.enabled ? '' : ' off'}${S.sel.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}">
-      <span class="drag${f ? ' dis' : ''}" title="${f ? 'Sıralamak için filtreleri temizle' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
+      <span class="drag" title="${f ? 'Sürükle: görünen kanallar kendi aralarında sıralanır' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
       <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
-      <span class="num">${esc(c.chno || i + 1)}</span>
+      <span class="num"><input class="pos" data-a="pos" value="${i + 1}" inputmode="numeric" aria-label="Sıra" title="Yeni sıra numarasını yaz, Enter'a bas"></span>
       <span class="lgc">${c.logo ? imgTag(c.logo, 'lg2') : '<span class="lg2"></span>'}</span>
       <span class="nm" data-a="edit"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></span>
       <span class="grc"><select class="cat" data-a="cat" aria-label="Kategori">${catOpts('live', c.group)}</select></span>
@@ -810,7 +825,8 @@ function renderRows(){
         <button class="g sm" data-a="edit" title="Düzenle" aria-label="Düzenle">${ICON.edit}</button>
       </span></div>`;
   }).join('');
-  sortable.option('disabled', f);
+  sortable.option('disabled', false);
+  if (S.flashId) { const r = $(`.ch[data-id="${CSS.escape(S.flashId)}"]`); if (r) { r.classList.add('flash'); r.scrollIntoView({block:'nearest'}); } S.flashId = null; }
   const vis = list.map(c => c.id);
   $('#ckAll').checked = vis.length > 0 && vis.every(id => S.sel.has(id));
   $('#bulk').classList.toggle('hide', !S.sel.size);
@@ -869,9 +885,26 @@ function renderPl(){
 }
 
 /* sürükle-bırak */
+/* görünen (filtrelenmiş) kanalları yeni sıraya koy; görünmeyenler yerinde kalır */
+function applyVisibleOrder(ids){
+  const all = S.data.channels, set = new Set(ids), byId = new Map(all.map(c => [c.id, c]));
+  const slots = []; all.forEach((c, i) => { if (set.has(c.id)) slots.push(i); });
+  const out = [...all]; slots.forEach((slot, k) => { out[slot] = byId.get(ids[k]); });
+  S.data.channels = out;
+}
+function moveTo(c, pos){
+  const a = S.data.channels, from = a.indexOf(c), to = Math.max(0, Math.min(a.length - 1, pos));
+  if (from === to) return false;
+  a.splice(from, 1); a.splice(to, 0, c); return true;
+}
 const sortable = Sortable.create($('#rows'), {
   handle:'.drag', animation:150, ghostClass:'ghost',
-  onEnd(ev){ if (ev.oldIndex === ev.newIndex) return; change(() => { const a = S.data.channels; const [m] = a.splice(ev.oldIndex, 1); a.splice(ev.newIndex, 0, m); }); }
+  scroll:true, bubbleScroll:true, scrollSensitivity:90, scrollSpeed:18, forceAutoScrollFallback:true,
+  onEnd(ev){
+    if (ev.oldIndex === ev.newIndex) return;
+    const ids = [...$('#rows').children].map(r => r.dataset.id).filter(Boolean);
+    change(() => applyVisibleOrder(ids));
+  }
 });
 
 /* ---------- kanal satırı olayları ---------- */
@@ -888,9 +921,17 @@ $('#rows').addEventListener('change', async e => {
   const row = e.target.closest('.ch'); if (!row) return;
   const c = findIn(S.data.channels, row.dataset.id), a = e.target.dataset.a;
   if (a === 'tog') change(() => c.enabled = e.target.checked);
+  if (a === 'pos') {
+    const n = parseInt(e.target.value, 10);
+    if (!n) { e.target.value = S.data.channels.indexOf(c) + 1; return; }
+    S.hist.push(JSON.stringify(S.data));
+    if (moveTo(c, n - 1)) { S.flashId = c.id; renderAll(); toast(`${c.name} → ${S.data.channels.indexOf(c) + 1}. sıra`); } else { S.hist.pop(); e.target.value = n; }
+  }
   if (a === 'sel') { e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id); renderRows(); }
   if (a === 'cat') { const v = await resolveNewCat(e.target, 'live', c.group); if (v) change(() => c.group = v); }
 });
+$('#rows').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.a === 'pos') e.target.blur(); });
+$('#rows').addEventListener('focusin', e => { if (e.target.dataset.a === 'pos') e.target.select(); });
 $('#ckAll').addEventListener('change', e => { filtered().forEach(c => e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id)); renderRows(); });
 
 $('#bulk').addEventListener('click', async e => {
@@ -899,6 +940,10 @@ $('#bulk').addEventListener('click', async e => {
   if (b === 'on') change(() => sel.forEach(c => c.enabled = true));
   if (b === 'off') change(() => sel.forEach(c => c.enabled = false));
   if (b === 'clr') { S.sel.clear(); renderRows(); }
+  if (b === 'top' || b === 'bottom') {
+    change(() => { const rest = S.data.channels.filter(c => !S.sel.has(c.id)); S.data.channels = b === 'top' ? [...sel, ...rest] : [...rest, ...sel]; });
+    toast(`${sel.length} kanal ${b === 'top' ? 'başa' : 'sona'} taşındı`);
+  }
   if (b === 'del' && await confirmBox(`${sel.length} kanal silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil'))
     change(() => { S.data.channels = S.data.channels.filter(c => !S.sel.has(c.id)); S.sel.clear(); });
 });
@@ -1123,6 +1168,14 @@ $('#dSeries').addEventListener('close', () => { epHls = stopVid($('#epVid'), epH
 
 /* ---------- içe aktarma ---------- */
 let imp = [];
+const CAT_TR = {general:'Ulusal', entertainment:'Ulusal', undefined:'Ulusal', news:'Haber', business:'Ekonomi', sports:'Spor', kids:'Çocuk',
+  animation:'Çocuk', documentary:'Belgesel', music:'Müzik', religious:'Dini', education:'Eğitim', movies:'Film', series:'Dizi', lifestyle:'Yaşam',
+  culture:'Kültür', travel:'Gezi', cooking:'Yemek', comedy:'Eğlence', legislative:'Haber', weather:'Hava Durumu', science:'Belgesel', outdoor:'Belgesel'};
+function cleanItem(c){
+  const g = (c.group || '').toLowerCase();
+  const name = c.name.replace(/\s*\[[^\]]*\]/g, '').replace(/\s*\((?:\d{3,4}p|4k|uhd|hd|sd)\)/gi, '').replace(/\s{2,}/g, ' ').trim();
+  return {...c, name: name || c.name, group: CAT_TR[g] || c.group};
+}
 function parseM3U(txt){
   const out = []; let cur = null;
   for (const raw of txt.split(/\r?\n/)) {
@@ -1131,17 +1184,22 @@ function parseM3U(txt){
       const at = k => (l.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
       const ci = l.lastIndexOf(',');
       cur = {name:ci >= 0 ? l.slice(ci + 1).trim() : 'Kanal', tvg_id:at('tvg-id'), logo:at('tvg-logo'), chno:at('tvg-chno'), group:(at('group-title').split(';')[0] || 'Diğer').trim(), opts:[]};
-    } else if (l.startsWith('#EXTVLCOPT') && cur) cur.opts.push(l);
+      const ua = at('http-user-agent'), rf = at('http-referrer');
+      if (ua) cur.opts.push('#EXTVLCOPT:http-user-agent=' + ua);
+      if (rf) cur.opts.push('#EXTVLCOPT:http-referrer=' + rf);
+    } else if (l.startsWith('#EXTVLCOPT') && cur) { if (!cur.opts.includes(l)) cur.opts.push(l); }
     else if (!l.startsWith('#') && cur) { cur.url = l; out.push(cur); cur = null; }
   }
   return out;
 }
 function renderImp(){
   const q = $('#iq').value.trim().toLocaleLowerCase('tr'), have = new Set(S.data.channels.map(c => c.url));
-  $('#ilist').innerHTML = imp.map((c, i) => {
+  const cl = $('#iClean').checked;
+  $('#ilist').innerHTML = imp.map((c0, i) => {
+    const c = cl ? cleanItem(c0) : c0;
     if (q && !c.name.toLocaleLowerCase('tr').includes(q)) return '';
     const d = have.has(c.url);
-    return `<label><input type="checkbox" class="ck" data-ii="${i}" ${c._s ? 'checked' : ''} ${d ? 'disabled' : ''}>${c.logo ? imgTag(c.logo) : '<span style="width:36px"></span>'}<span style="flex:1">${esc(c.name)}</span><span class="chip">${d ? 'Zaten var' : esc(c.group)}</span></label>`;
+    return `<label><input type="checkbox" class="ck" data-ii="${i}" ${c0._s ? 'checked' : ''} ${d ? 'disabled' : ''}>${c.logo ? imgTag(c.logo) : '<span style="width:36px"></span>'}<span style="flex:1">${esc(c.name)}${/\[geo-blocked\]/i.test(c0.name) ? ' <span class="chip" style="color:var(--warn);border-color:var(--warn)">Bölge kısıtlı</span>' : ''}</span><span class="chip">${d ? 'Zaten var' : esc(c.group)}</span></label>`;
   }).join('');
   impInfo();
 }
@@ -1165,13 +1223,15 @@ $('#iUrlGo').addEventListener('click', async () => {
 });
 $('#iTxtGo').addEventListener('click', () => { imp = parseM3U($('#iTxt').value); imp.forEach(c => c._s = true); renderImp(); });
 $('#iq').addEventListener('input', renderImp);
+$('#iClean').addEventListener('change', renderImp);
 $('#ilist').addEventListener('change', e => { const i = e.target.dataset.ii; if (i != null) { imp[i]._s = e.target.checked; impInfo(); } });
 $('#iAll').addEventListener('click', () => { $$('#ilist input:not(:disabled)').forEach(x => imp[x.dataset.ii]._s = true); renderImp(); });
 $('#iNone').addEventListener('click', () => { imp.forEach(c => c._s = false); renderImp(); });
 $('#iAdd').addEventListener('click', () => {
   const sel = imp.filter(c => c._s); if (!sel.length) return toast('Hiç kanal seçmedin.');
   const g = $('#iGrp').value;
-  change(() => sel.forEach(({_s, ...c}) => S.data.channels.push({...c, id:uid(), enabled:true, group:g || c.group})));
+  const cl = $('#iClean').checked;
+  change(() => sel.forEach(c0 => { const {_s, ...c} = cl ? cleanItem(c0) : c0; const grp = g || c.group || 'Diğer'; if (cl) addCat('live', grp); S.data.channels.push({...c, id:uid(), enabled:true, group:grp}); }));
   $('#dImp').close(); toast(`${sel.length} kanal eklendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4000);
 });
 
@@ -1366,7 +1426,9 @@ $('#uRows').addEventListener('click', async e => {
   if (a === 'uedit') openUser(u);
   if (a === 'ext') { const old = u.exp; u.exp = addMonths(u.exp || '', 1); if (await saveUsers(`${u.username}: süre uzatıldı`)) toast(`${u.username} için bitiş: ${trDate(u.exp)}`); else u.exp = old; }
   if (a === 'info') {
-    const t = `Sunucu: ${S.data.server || '(Xtream sunucu adresi)'}\nKullanıcı adı: ${u.username}\nŞifre: ${u.password}${u.exp ? '\nBitiş: ' + trDate(u.exp) : ''}`;
+    const srv = S.data.server || '(Xtream sunucu adresi)';
+    const m3u = `${srv}/get.php?username=${encodeURIComponent(u.username)}&password=${encodeURIComponent(u.password)}&type=m3u_plus&output=m3u8`;
+    const t = `Sunucu: ${srv}\nKullanıcı adı: ${u.username}\nŞifre: ${u.password}${u.exp ? '\nBitiş: ' + trDate(u.exp) : ''}\n\nM3U linki (Xtream girişi olmayan uygulamalar için):\n${m3u}`;
     try { await navigator.clipboard.writeText(t); toast(S.data.server ? 'Giriş bilgileri kopyalandı' : 'Kopyalandı. Sunucu adresini aşağıdan kaydetmeyi unutma.', 3500); } catch (err) { toast('Kopyalanamadı.'); }
   }
 });
@@ -1463,6 +1525,20 @@ $('#q').addEventListener('input', renderRows);
 $('#fg').addEventListener('change', renderRows);
 $('#fs').addEventListener('change', () => { renderStats(); renderRows(); });
 $('#addBtn').addEventListener('click', () => openEdit(null));
+$('#sortSel').addEventListener('change', () => {
+  const m = $('#sortSel').value; $('#sortSel').value = ''; if (!m) return;
+  const list = filtered(); if (list.length < 2) return;
+  const coll = new Intl.Collator('tr', {numeric:true, sensitivity:'base'});
+  let out = [...list];
+  if (m === 'az') out.sort((a, b) => coll.compare(a.name, b.name));
+  if (m === 'za') out.sort((a, b) => coll.compare(b.name, a.name));
+  if (m === 'rev') out.reverse();
+  if (m === 'cat') { const o = cats('live'); out = out.map((c, i) => [c, i]).sort((x, y) => o.indexOf(x[0].group) - o.indexOf(y[0].group) || x[1] - y[1]).map(p => p[0]); }
+  change(() => applyVisibleOrder(out.map(c => c.id)));
+  toast(isFiltered() ? `Görünen ${list.length} kanal sıralandı` : 'Tüm kanallar sıralandı');
+});
+if (ls.get('edyTvCompact') === '1') document.body.classList.add('compact');
+$('#compactBtn').addEventListener('click', () => { const on = document.body.classList.toggle('compact'); ls.set('edyTvCompact', on ? '1' : '0'); });
 $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
