@@ -329,6 +329,26 @@
       "category": "Aksiyon",
       "poster": "https://www.hdfilmcehennemi.nl/images/list/poster/the-furious@2x.webp",
       "desc": ""
+    },
+    {
+      "id": "d587l9sq",
+      "enabled": true,
+      "name": "Başkalarının Adına",
+      "url": "https://timur.filmbol.org/downloader-check.php?file=M7.proxies26.rar",
+      "year": "2026",
+      "category": "Aksiyon",
+      "poster": "https://www.filmbol.org/images/posters/w300/tt38973703.webp?v=1797095533",
+      "desc": ""
+    },
+    {
+      "id": "oqb11ymr",
+      "enabled": true,
+      "name": "The General Buster Keaton",
+      "url": "https://archive.org/details/The_General_Buster_Keaton",
+      "year": "1926",
+      "category": "Aksiyon",
+      "poster": "https://archive.org/download/The_General_Buster_Keaton/_General--front.jpg",
+      "desc": ""
     }
   ],
   "series": [
