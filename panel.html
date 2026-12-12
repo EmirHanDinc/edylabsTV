@@ -504,6 +504,10 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
       <div><label for="uDur">Süre</label><select id="uDur"><option value="0">Süresiz</option><option value="1">1 ay</option><option value="3">3 ay</option><option value="6">6 ay</option><option value="12">1 yıl</option><option value="c">Özel tarih</option><option value="keep" class="hide" id="uKeep">Mevcut bitiş tarihini koru</option></select></div>
       <div><label for="uExpD">Bitiş tarihi</label><input id="uExpD" type="date"></div>
     </div>
+    <div class="g2">
+      <div><label for="uMax">Bağlantı sayısı (cihaz)</label><select id="uMax"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select></div>
+      <div></div>
+    </div>
     <label>Paket</label>
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
       <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" class="ck" id="uLive" checked>Kanallar</label>
@@ -1344,7 +1348,7 @@ function renderUsers(){
     return `<div class="ur${u.enabled === false ? ' off' : ''}" data-u="${esc(u.username)}">
       <span class="un"><b>${esc(u.username)}</b><small>${esc(u.note || ' ')}</small></span>
       <span class="pw"><code data-pw>••••••••</code><button class="g sm" data-a="pshow" aria-label="Şifreyi göster">👁</button></span>
-      <span class="pk">${pk}</span>
+      <span class="pk">${pk}<span class="chip">${esc(u.max || 1)} cihaz</span></span>
       <span class="ex ${s === 'exp' ? 'bad' : s === 'soon' ? 'warn' : ''}">${exTxt}</span>
       <span class="swc"><label class="sw" title="Hesap açık"><input type="checkbox" data-a="utog" ${u.enabled === false ? '' : 'checked'} aria-label="Hesap açık"><span></span></label></span>
       <span class="acts">
@@ -1385,6 +1389,7 @@ function openUser(u){
   $('#uExpD').disabled = !(u && u.exp) && $('#uDur').value === '0';
   $('#uLive').checked = !u || u.live !== false; $('#uMovie').checked = !u || u.movie !== false; $('#uSeries').checked = !u || u.series !== false;
   $('#uNote').value = u ? (u.note || '') : '';
+  $('#uMax').value = String(u && u.max ? u.max : 1);
   $('#uDel').classList.toggle('hide', !u);
   $('#dUser').showModal(); (u ? $('#uNote') : $('#uName')).focus();
 }
@@ -1405,7 +1410,7 @@ $('#uSave').addEventListener('click', async () => {
   if (other) return toast('Bu kullanıcı adı zaten var.');
   if (!$('#uLive').checked && !$('#uMovie').checked && !$('#uSeries').checked) return toast('En az bir paket seç.');
   const exp = $('#uDur').value === '0' ? '' : $('#uExpD').value;
-  const v = {username:name, password:pass, exp, live:$('#uLive').checked, movie:$('#uMovie').checked, series:$('#uSeries').checked, note:$('#uNote').value.trim()};
+  const v = {username:name, password:pass, exp, live:$('#uLive').checked, movie:$('#uMovie').checked, series:$('#uSeries').checked, max:+$('#uMax').value, note:$('#uNote').value.trim()};
   const backup = clone(S.users);
   if (uEditing) Object.assign(uEditing, v); else S.users.push({...v, enabled:true, created:todayStr()});
   $('#uSave').disabled = true;
