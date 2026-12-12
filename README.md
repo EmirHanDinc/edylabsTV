@@ -49,11 +49,19 @@ Kişiye özel kullanıcı adı ve şifre, bitiş tarihi, paket seçimi (kanal/fi
 <tr>
 <td valign="top">
 
+### 📡 Yayın akışı, yedek adres, cihaz sınırı
+Her gün yayın akışı (EPG) otomatik indirilip kanallarla eşleştirilir. Kanallara yedek adres eklenebilir: ana adres düşünce sistem 3 saat içinde yedeğe geçer. D1 bağlıysa cihaz sınırı uygulanır ve panelde son görülme ile cihazlar görünür.
+
+</td>
+<td valign="top">
+
 ### 🔐 Güvenlik
 Panel girişi kendi şifrenle. Token ve kullanıcı listesi **AES-256** ile şifreli tutuluyor, bu yüzden repo public olsa da okunamaz.
 
 </td>
-<td valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 
 ### ⚡ Sunucusuz
 GitHub Pages, GitHub Actions ve Cloudflare Workers. Sunucu kiralaman, bakım yapman ya da ödeme yapman gerekmiyor.
@@ -206,7 +214,19 @@ Bundan sonra her cihazda sadece şifre sorulur. ✅
 2. Sayfanın altındaki **USERS_KEY → Kopyala**'ya bas ve değeri Cloudflare'e Secret olarak ekle.
 3. **Xtream sunucusu** alanına Worker adresini yaz ve kaydet.
 
-🎉 **Kurulum tamam!**
+🎉 **Temel kurulum tamam!**
+
+</details>
+
+<details open>
+<summary><h3>7️⃣ Cihaz sınırı ve son görülme (D1)</h3></summary>
+
+1. Cloudflare → **Storage & Databases → D1 → Create database** → ad: `edylabs-tv` → **Create**.
+2. Worker → **Settings → Bindings → Add → D1 database** → Variable name: **`DB`**, Database: `edylabs-tv` → **Deploy**.
+3. Kontrol: `/durum` sayfasında **cihaz_siniri: AÇIK** yazmalı.
+
+> [!NOTE]
+> Tablo ilk istekte otomatik oluşur. Bir cihaz son **180 dakika** içinde bağlandıysa aktif sayılır. Süreyi değiştirmek için Worker'a `DEVICE_WINDOW_MIN` değişkenini (dakika) ekleyebilirsin.
 
 </details>
 

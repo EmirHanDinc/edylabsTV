@@ -1,23 +1,43 @@
-"""channels.json'dan playlist dosyalarını üretir, linkleri kontrol edip status.json yazar.
+"""edylabs TV — playlist, link kontrolü ve EPG üretici.
+
+GitHub Actions tarafından çalıştırılır.
 
 Üretilen dosyalar:
-  playlist.m3u  -> kanallar + filmler + diziler
-  kanallar.m3u  -> sadece canlı kanallar
-  filmler.m3u   -> sadece filmler
-  diziler.m3u   -> sadece dizi bölümleri
+  playlist.m3u / kanallar.m3u / filmler.m3u / diziler.m3u
+  status.json   -> link kontrol sonuçları, kullanılan yedek adresler, EPG durumu
+  epg.xml.gz    -> sadece senin kanallarının yayın akışı (XMLTV)
+  epg_now.json  -> Xtream uygulamaları için kısa yayın akışı
+
+Ortam değişkenleri:
+  RUN_EPG=1     -> yayın akışını da güncelle
+  EPG_CACHE=dir -> indirilen EPG kaynaklarının saklanacağı klasör (Actions önbelleği)
 """
-import json
-import datetime
 import concurrent.futures as cf
+import datetime as dt
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import unicodedata
 import urllib.request
+import xml.etree.ElementTree as ET
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+DEFAULT_EPG_SOURCES = [
+    "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+    "https://streams.uzunmuhalefet.com/epg/tr.xml",
+]
+UTC = dt.timezone.utc
 
+
+# ------------------------------------------------------------------ veri
 
 def load():
     with open("channels.json", encoding="utf-8") as f:
         data = json.load(f)
-    if isinstance(data, list):  # eski format
+    if isinstance(data, list):
         data = {"channels": data}
     data.setdefault("epg", "")
     data.setdefault("categories", {})
@@ -26,25 +46,248 @@ def load():
     return data
 
 
-def ordered(items, order, key):
-    """Öğeleri kategori sırasına göre (kararlı) sıralar."""
-    idx = {c: i for i, c in enumerate(order or [])}
-    return sorted(items, key=lambda x: idx.get(x.get(key) or "Diğer", len(idx)))
+def load_status():
+    try:
+        with open("status.json", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
 
 
 def q(s):
     return str(s or "").replace('"', "'")
 
 
-def live_lines(data):
+def urls_of(c):
+    return [u for u in [c.get("url")] + list(c.get("backups") or []) if u]
+
+
+def ordered(items, order, key):
+    idx = {c: i for i, c in enumerate(order or [])}
+    return sorted(items, key=lambda x: idx.get(x.get(key) or "Diğer", len(idx)))
+
+
+# ------------------------------------------------------------------ link kontrolü
+
+def headers_for(item):
+    h = {"User-Agent": UA}
+    for o in item.get("opts", []):
+        if o.startswith("#EXTVLCOPT:http-referrer="):
+            h["Referer"] = o.split("=", 1)[1]
+        elif o.startswith("#EXTVLCOPT:http-user-agent="):
+            h["User-Agent"] = o.split("=", 1)[1]
+    return h
+
+
+def alive(url, headers):
+    try:
+        req = urllib.request.Request(url, headers={**headers, "Range": "bytes=0-511"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            r.read(512)
+            return r.status < 400
+    except Exception:
+        return False
+
+
+def check_item(item):
+    """(ana link çalışıyor mu, kullanılacak linkin sırası)"""
+    h = headers_for(item)
+    urls = urls_of(item)
+    for i, u in enumerate(urls):
+        if alive(u, h):
+            return (i == 0, i)
+    return (False, 0)
+
+
+# ------------------------------------------------------------------ EPG
+
+TR_MAP = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛ", "cgiosuaiuCGIOSUAIU")
+NAME_NOISE = re.compile(r"\b(hd|fhd|uhd|sd|4k|tv|televizyon|tr|turkiye|turkey)\b")
+
+
+def norm_id(s):
+    s = (s or "").split("@")[0].strip().lower()
+    return re.sub(r"[^a-z0-9.]", "", s.translate(TR_MAP))
+
+
+def norm_name(s):
+    s = unicodedata.normalize("NFKC", (s or "")).translate(TR_MAP).lower()
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    s = NAME_NOISE.sub(" ", s)
+    return re.sub(r"\s+", "", s)
+
+
+def parse_time(s):
+    # XMLTV: 20261213060000 +0300
+    m = re.match(r"(\d{14})\s*([+-]\d{4})?", (s or "").strip())
+    if not m:
+        return None
+    t = dt.datetime.strptime(m.group(1), "%Y%m%d%H%M%S")
+    off = m.group(2) or "+0000"
+    sign = 1 if off[0] == "+" else -1
+    delta = dt.timedelta(hours=int(off[1:3]), minutes=int(off[3:5])) * sign
+    return (t - delta).replace(tzinfo=UTC)
+
+
+def fetch_source(url, cache_dir):
+    """Kaynağı indirir (gün içinde önbellekten), XML baytlarını döndürür."""
+    path = None
+    if cache_dir:
+        os.makedirs(cache_dir, exist_ok=True)
+        key = hashlib.sha1((url + dt.date.today().isoformat()).encode()).hexdigest()[:16]
+        path = os.path.join(cache_dir, key)
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                raw = f.read()
+            return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        raw = r.read()
+    if path:
+        with open(path, "wb") as f:
+            f.write(raw)
+    return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+
+
+def read_xmltv(xml_bytes, t0, t1):
+    """{kaynak_kanal_id: {"names": [...], "icon": str, "progs": [...]}}"""
+    chans = {}
+    for _, el in ET.iterparse(io.BytesIO(xml_bytes), events=("end",)):
+        if el.tag == "channel":
+            cid = el.get("id") or ""
+            ch = chans.setdefault(cid, {"names": [], "icon": "", "progs": []})
+            ch["names"] += [d.text or "" for d in el.findall("display-name")]
+            ic = el.find("icon")
+            if ic is not None and not ch["icon"]:
+                ch["icon"] = ic.get("src") or ""
+            el.clear()
+        elif el.tag == "programme":
+            st, sp = parse_time(el.get("start")), parse_time(el.get("stop"))
+            if st and sp and sp > t0 and st < t1:
+                ch = chans.setdefault(el.get("channel") or "", {"names": [], "icon": "", "progs": []})
+                ch["progs"].append({
+                    "start": st, "stop": sp,
+                    "title": (el.findtext("title") or "").strip(),
+                    "desc": (el.findtext("desc") or "").strip(),
+                    "cat": (el.findtext("category") or "").strip(),
+                })
+            el.clear()
+    return chans
+
+
+def epg_id_for(c):
+    return c.get("tvg_id") or ("edy." + str(c.get("id", "")))
+
+
+def build_epg(data, prev_status):
+    sources = [s.strip() for s in (data.get("epg_sources") or []) if s and s.strip()]
+    if not sources and data.get("epg"):
+        sources = [data["epg"]]
+    if not sources:
+        sources = DEFAULT_EPG_SOURCES
+
+    now = dt.datetime.now(UTC)
+    day = now.replace(hour=0, minute=0, second=0, microsecond=0)   # gün içinde sabit pencere
+    t0, t1 = day - dt.timedelta(hours=6), day + dt.timedelta(days=3)
+
+    cache_dir = os.environ.get("EPG_CACHE")
+    src_info, parsed = [], []
+    for url in sources:
+        try:
+            chans = read_xmltv(fetch_source(url, cache_dir), t0, t1)
+            n_prog = sum(len(c["progs"]) for c in chans.values())
+            src_info.append({"url": url, "ok": True, "channels": len(chans), "programmes": n_prog})
+            parsed.append(chans)
+        except Exception as e:
+            src_info.append({"url": url, "ok": False, "error": str(e)[:200]})
+
+    channels = [c for c in data["channels"] if c.get("enabled", True)]
+    epg_map, out = {}, {}
+    for c in channels:
+        want_id, want_name = norm_id(c.get("tvg_id")), norm_name(c.get("name"))
+        found = None
+        for chans in parsed:                      # önce tvg-id, sonra isim; ilk kaynak önceliklidir
+            for sid, ch in chans.items():
+                if want_id and norm_id(sid) == want_id and ch["progs"]:
+                    found = ch
+                    break
+            if found:
+                break
+        if not found and want_name:
+            for chans in parsed:
+                for sid, ch in chans.items():
+                    if ch["progs"] and any(norm_name(n) == want_name for n in ch["names"] + [sid.split(".")[0]]):
+                        found = ch
+                        break
+                if found:
+                    break
+        if found:
+            eid = epg_id_for(c)
+            epg_map[c["id"]] = eid
+            if eid not in out:
+                out[eid] = (c, found)
+
+    # XMLTV çıktısı
+    tv = ET.Element("tv", {"generator-info-name": "edylabs TV"})
+    for eid, (c, ch) in out.items():
+        ce = ET.SubElement(tv, "channel", {"id": eid})
+        ET.SubElement(ce, "display-name").text = c.get("name", "")
+        if c.get("logo") or ch["icon"]:
+            ET.SubElement(ce, "icon", {"src": c.get("logo") or ch["icon"]})
+    fmt = lambda t: t.strftime("%Y%m%d%H%M%S +0000")
+    now_json = {}
+    n0, n1 = day - dt.timedelta(hours=3), day + dt.timedelta(hours=48)
+    for eid, (c, ch) in out.items():
+        progs = sorted(ch["progs"], key=lambda p: p["start"])
+        seen = set()
+        for p in progs:
+            if p["start"] in seen:
+                continue
+            seen.add(p["start"])
+            pe = ET.SubElement(tv, "programme", {"start": fmt(p["start"]), "stop": fmt(p["stop"]), "channel": eid})
+            ET.SubElement(pe, "title", {"lang": "tr"}).text = p["title"]
+            if p["desc"]:
+                ET.SubElement(pe, "desc", {"lang": "tr"}).text = p["desc"]
+            if p["cat"]:
+                ET.SubElement(pe, "category", {"lang": "tr"}).text = p["cat"]
+            if p["stop"] > n0 and p["start"] < n1:
+                now_json.setdefault(eid, []).append(
+                    [int(p["start"].timestamp()), int(p["stop"].timestamp()), p["title"], p["desc"][:240]])
+
+    xml_bytes = b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tv, encoding="utf-8")
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:   # mtime=0: içerik aynıysa dosya da aynı
+        gz.write(xml_bytes)
+    with open("epg.xml.gz", "wb") as f:
+        f.write(buf.getvalue())
+    with open("epg_now.json", "w", encoding="utf-8") as f:
+        json.dump(now_json, f, ensure_ascii=False, separators=(",", ":"))
+
+    return {
+        "updated": now.isoformat(timespec="seconds"),
+        "sources": src_info,
+        "matched": len(epg_map),
+        "total": len(channels),
+        "programmes": sum(len(v) for v in now_json.values()),
+        "map": epg_map,
+    }
+
+
+# ------------------------------------------------------------------ m3u
+
+def live_lines(data, active, epg_map):
     out = []
     chans = [c for c in data["channels"] if c.get("enabled", True) and c.get("url")]
     for c in ordered(chans, data["categories"].get("live"), "group"):
+        urls = urls_of(c)
+        url = urls[min(active.get(c.get("id"), 0), len(urls) - 1)]
         chno = ' tvg-chno="%s"' % q(c["chno"]) if c.get("chno") else ""
+        tvg = epg_map.get(c.get("id")) or c.get("tvg_id") or ""
         out.append('#EXTINF:-1 tvg-id="%s"%s tvg-logo="%s" group-title="%s",%s'
-                   % (q(c.get("tvg_id")), chno, q(c.get("logo")), q(c.get("group") or "Diğer"), c.get("name", "")))
+                   % (q(tvg), chno, q(c.get("logo")), q(c.get("group") or "Diğer"), c.get("name", "")))
         out.extend(c.get("opts", []))
-        out.append(c["url"])
+        out.append(url)
     return out
 
 
@@ -52,9 +295,7 @@ def movie_lines(data):
     out = []
     movies = [m for m in data["movies"] if m.get("enabled", True) and m.get("url")]
     for m in ordered(movies, data["categories"].get("movie"), "category"):
-        name = m.get("name", "")
-        if m.get("year"):
-            name += " (%s)" % m["year"]
+        name = m.get("name", "") + (" (%s)" % m["year"] if m.get("year") else "")
         out.append('#EXTINF:-1 tvg-id="" tvg-logo="%s" tvg-type="movie" group-title="Filmler | %s",%s'
                    % (q(m.get("poster")), q(m.get("category") or "Diğer"), name))
         out.extend(m.get("opts", []))
@@ -64,8 +305,7 @@ def movie_lines(data):
 
 def series_lines(data):
     out = []
-    shows = [s for s in data["series"] if s.get("enabled", True)]
-    for s in ordered(shows, data["categories"].get("series"), "category"):
+    for s in ordered([s for s in data["series"] if s.get("enabled", True)], data["categories"].get("series"), "category"):
         eps = sorted((e for e in s.get("episodes", []) if e.get("url")),
                      key=lambda e: (int(e.get("season") or 1), int(e.get("episode") or 0)))
         for e in eps:
@@ -84,46 +324,58 @@ def write(path, header, lines):
         f.write("\n".join([header] + lines) + "\n")
 
 
-def check(item):
-    headers = {"User-Agent": UA}
-    for o in item.get("opts", []):
-        if o.startswith("#EXTVLCOPT:http-referrer="):
-            headers["Referer"] = o.split("=", 1)[1]
-        elif o.startswith("#EXTVLCOPT:http-user-agent="):
-            headers["User-Agent"] = o.split("=", 1)[1]
-    try:
-        req = urllib.request.Request(item["url"], headers={**headers, "Range": "bytes=0-511"})
-        with urllib.request.urlopen(req, timeout=12) as r:
-            r.read(512)
-            return r.status < 400
-    except Exception:
-        return False
-
+# ------------------------------------------------------------------ ana akış
 
 def main():
     data = load()
-    header = '#EXTM3U url-tvg="%s"' % q(data["epg"]) if data.get("epg") else "#EXTM3U"
-    live, mov, ser = live_lines(data), movie_lines(data), series_lines(data)
+    prev = load_status()
+
+    # 1) link kontrolü (kanallar yedekleriyle, filmler tek link)
+    chans = [c for c in data["channels"] if c.get("enabled", True) and c.get("url") and c.get("id")]
+    movies = [m for m in data["movies"] if m.get("enabled", True) and m.get("url") and m.get("id")]
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        ch_res = dict(zip([c["id"] for c in chans], ex.map(check_item, chans)))
+        mv_res = dict(zip([m["id"] for m in movies], ex.map(lambda m: alive(m["url"], headers_for(m)), movies)))
+    results = {k: v[0] for k, v in ch_res.items()}
+    results.update(mv_res)
+    active = {k: v[1] for k, v in ch_res.items() if v[1] > 0}
+
+    # 2) EPG (günde bir kez ya da istendiğinde; aksi halde önceki eşleşmeler korunur)
+    epg = prev.get("epg") or {}
+    if os.environ.get("RUN_EPG") == "1" or not os.path.exists("epg.xml.gz"):
+        try:
+            epg = build_epg(data, prev)
+        except Exception as e:
+            epg = {**epg, "error": str(e)[:300]}
+    epg_map = epg.get("map") or {}
+
+    # 3) m3u dosyaları
+    pages = os.environ.get("PAGES_URL", "").rstrip("/")
+    tvg = (pages + "/epg.xml.gz") if (pages and os.path.exists("epg.xml.gz")) else data.get("epg", "")
+    header = '#EXTM3U url-tvg="%s"' % q(tvg) if tvg else "#EXTM3U"
+    live, mov, ser = live_lines(data, active, epg_map), movie_lines(data), series_lines(data)
     write("playlist.m3u", header, live + mov + ser)
     write("kanallar.m3u", header, live)
     write("filmler.m3u", "#EXTM3U", mov)
     write("diziler.m3u", "#EXTM3U", ser)
 
-    # Link kontrolü: kanallar ve filmler (dizi bölümleri çok sayıda olabileceği için kontrol edilmez)
-    targets = [x for x in data["channels"] + data["movies"] if x.get("enabled", True) and x.get("url") and x.get("id")]
-    with cf.ThreadPoolExecutor(max_workers=16) as ex:
-        results = dict(zip([x["id"] for x in targets], ex.map(check, targets)))
     status = {
-        "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "updated": dt.datetime.now(UTC).isoformat(timespec="seconds"),
         "results": results,
+        "active": active,
+        "epg": epg,
     }
     with open("status.json", "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
 
-    dead = [x["name"] for x in targets if not results.get(x["id"])]
     count = lambda ls: sum(1 for l in ls if l.startswith("#EXTINF"))
     print("Kanal: %d, film: %d, dizi bölümü: %d" % (count(live), count(mov), count(ser)))
-    print("Yanıt vermeyen: " + (", ".join(dead) or "yok"))
+    print("Ana linki çalışmayan: " + (", ".join(c["name"] for c in chans if not results.get(c["id"])) or "yok"))
+    print("Yedeğe geçen: " + (", ".join(c["name"] for c in chans if c["id"] in active) or "yok"))
+    if epg:
+        print("EPG: %s/%s kanal eşleşti, %s program" % (epg.get("matched"), epg.get("total"), epg.get("programmes")))
+        for s in epg.get("sources", []):
+            print("  - %s: %s" % (s["url"], "tamam (%s kanal)" % s.get("channels") if s.get("ok") else "HATA " + s.get("error", "")))
 
 
 if __name__ == "__main__":

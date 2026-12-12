@@ -328,8 +328,9 @@ aside .brand{padding:4px 8px 18px}
             <select id="uf" aria-label="Durum"><option value="">Tüm kullanıcılar</option><option value="act">Aktif</option><option value="soon">Yakında bitecek</option><option value="exp">Süresi dolan</option><option value="off">Kapalı</option></select>
             <button class="p" id="uAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kullanıcı ekle</button>
           </div>
+          <div class="vmsg hide" id="sessBanner" style="margin:0 2px 10px"></div>
           <div class="ul">
-            <div class="uh"><span>Kullanıcı</span><span>Şifre</span><span>Paket</span><span>Bitiş</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
+            <div class="uh"><span>Kullanıcı</span><span>Şifre</span><span>Paket</span><span>Bitiş · son görülme</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
             <div id="uRows"></div>
           </div>
           <p class="mute" style="font-size:13px;margin:10px 2px 16px">Kullanıcı değişiklikleri anında kaydedilir ve 1–2 dakika içinde sunucuda geçerli olur. Süresi dolan ya da kapatılan kullanıcı uygulamada "Üyelik süresi doldu" / "Hesap kapalı" uyarısı alır.</p>
@@ -379,9 +380,15 @@ aside .brand{padding:4px 8px 18px}
       <!-- AYARLAR -->
       <section id="pSt" class="hide">
         <div class="card">
-          <h3>EPG (yayın akışı)</h3>
-          <div class="mute" style="font-size:13.5px;margin-bottom:10px">İsteğe bağlı. Bir XMLTV adresi girersen playlist'e eklenir ve tvg-id'si eşleşen kanallarda yayın akışı görünür.</div>
-          <input id="epg" placeholder="https://.../epg.xml">
+          <h3>Yayın akışı (EPG)</h3>
+          <div class="mute" style="font-size:13.5px;margin-bottom:10px">Yayın akışı her gün 05:30'da aşağıdaki kaynaklardan indirilir, kanallarınla (önce tvg-id, sonra kanal adı) eşleştirilir ve uygulamalara verilir. Bir kanal ilk kaynakta yoksa sıradakine bakılır. Boş bırakırsan önerilen kaynaklar kullanılır.</div>
+          <label for="epgSrc">Kaynaklar (her satıra bir XMLTV adresi, .xml ya da .xml.gz)</label>
+          <textarea id="epgSrc" rows="3" placeholder="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz&#10;https://streams.uzunmuhalefet.com/epg/tr.xml"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button id="epgDef">Önerilen kaynakları yaz</button>
+            <button id="epgRun"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Yayın akışını şimdi güncelle</button>
+          </div>
+          <div id="epgStat" class="mute" style="font-size:13.5px;margin-top:12px"></div>
         </div>
         <div class="card">
           <h3>Panel şifresini değiştir</h3>
@@ -455,6 +462,7 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
         <div><label for="eTvg">tvg-id</label><input id="eTvg" placeholder="TRT1.tr"></div>
       </div>
     </div>
+    <div style="margin-bottom:12px"><label for="eBak">Yedek yayın adresleri (her satıra bir; ana adres çalışmazsa sırayla bunlar denenir)</label><textarea id="eBak" rows="2" placeholder="https://.../yedek.m3u8"></textarea></div>
     <div style="margin-bottom:12px"><label for="eOpts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="eOpts" rows="2"></textarea></div>
     <button id="eTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button>
     <div id="eVidBox" class="hide" style="margin-top:12px"><video id="eVid" controls playsinline muted></video><div class="vmsg" id="eVmsg"></div></div>
@@ -530,6 +538,11 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
       <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" class="ck" id="uSeries" checked>Diziler</label>
     </div>
     <div><label for="uNote">Not (sadece sen görürsün)</label><input id="uNote" placeholder="Örn. Annemin tableti"></div>
+    <div id="uDevBox" class="hide" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">Cihazlar</b><button class="sm d" id="uDevReset">Tüm cihazları sıfırla</button></div>
+      <div id="uDevList" style="margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div>
+      <div class="vmsg" id="uDevNote"></div>
+    </div>
   </div>
   <div class="df"><button class="d g" id="uDel" style="margin-right:auto">Kullanıcıyı sil</button><button data-close>Vazgeç</button><button class="p" id="uSave">Kaydet</button></div>
 </dialog>
@@ -600,7 +613,7 @@ const DEF_CATS = {
   movie:['Aksiyon','Komedi','Dram','Korku','Bilim Kurgu','Animasyon','Belgesel','Yerli'],
   series:['Yerli','Yabancı','Animasyon','Belgesel']
 };
-const emptyData = () => ({epg:'', server:'', categories:JSON.parse(JSON.stringify(DEF_CATS)), channels:[], movies:[], series:[]});
+const emptyData = () => ({epg:'', server:'', epg_sources:[], categories:JSON.parse(JSON.stringify(DEF_CATS)), channels:[], movies:[], series:[]});
 const S = {cfg:null, data:emptyData(), sha:null, saved:'', status:{results:{}}, hist:[], sel:new Set(), view:'ch', ctType:'live', lastRun:null, poll:null};
 
 /* ---------- yardımcılar ---------- */
@@ -719,7 +732,7 @@ $('#setupForm').addEventListener('submit', async e => {
 });
 
 /* ---------- uygulama ---------- */
-const FILES = [['Hepsi','playlist.m3u'],['Kanallar','kanallar.m3u'],['Filmler','filmler.m3u'],['Diziler','diziler.m3u']];
+const FILES = [['Hepsi','playlist.m3u'],['Kanallar','kanallar.m3u'],['Filmler','filmler.m3u'],['Diziler','diziler.m3u'],['Yayın akışı','epg.xml.gz']];
 async function enterApp(){
   show('#vApp');
   const {owner, repo, branch} = S.cfg;
@@ -737,7 +750,7 @@ async function enterApp(){
 function normalize(d){
   if (Array.isArray(d)) d = {channels:d};
   const out = emptyData();
-  out.epg = d.epg || ''; out.server = d.server || '';
+  out.epg = d.epg || ''; out.server = d.server || ''; out.epg_sources = Array.isArray(d.epg_sources) ? d.epg_sources : (d.epg ? [d.epg] : []);
   if (d.categories) ['live','movie','series'].forEach(t => { if (Array.isArray(d.categories[t])) out.categories[t] = d.categories[t]; });
   out.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
   out.movies = (d.movies || []).map(m => ({...m, id:m.id || uid(), enabled:m.enabled !== false, category:m.category || 'Diğer'}));
@@ -754,14 +767,14 @@ async function loadData(){
   S.status = {results:{}};
   if (s.ok) { try { S.status = await s.json(); } catch (e) {} }
   S.saved = JSON.stringify(S.data); S.hist = []; S.sel.clear();
-  $('#epg').value = S.data.epg;
+  $('#epgSrc').value = (S.data.epg_sources || []).join('\n');
   renderAll();
 }
 
 /* geçmiş */
 const isDirty = () => JSON.stringify(S.data) !== S.saved;
 function change(fn){ S.hist.push(JSON.stringify(S.data)); if (S.hist.length > 40) S.hist.shift(); fn(); renderAll(); }
-function undo(){ if (!S.hist.length) return; S.data = JSON.parse(S.hist.pop()); $('#epg').value = S.data.epg; renderAll(); toast('Geri alındı'); }
+function undo(){ if (!S.hist.length) return; S.data = JSON.parse(S.hist.pop()); $('#epgSrc').value = (S.data.epg_sources || []).join('\n'); renderAll(); toast('Geri alındı'); }
 function syncBar(){ const d = isDirty(); $('#chg').classList.toggle('hide', !d); $('#saveBtn').disabled = !d; $('#undoBtn').disabled = !S.hist.length; }
 
 /* ---------- kategoriler ---------- */
@@ -839,9 +852,9 @@ function renderRows(){
       <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
       <span class="num"><input class="pos" data-a="pos" value="${i + 1}" inputmode="numeric" aria-label="Sıra" title="Yeni sıra numarasını yaz, Enter'a bas"></span>
       <span class="lgc">${c.logo ? imgTag(c.logo, 'lg2') : '<span class="lg2"></span>'}</span>
-      <span class="nm" data-a="edit"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></span>
+      <span class="nm" data-a="edit"><b>${esc(c.name)}${((S.status.epg || {}).map || {})[c.id] ? ' <span class="chip" style="font-size:10.5px;padding:0 6px;vertical-align:1px" title="Yayın akışı var">EPG</span>' : ''}${(c.backups || []).length ? ` <span class="chip" style="font-size:10.5px;padding:0 6px;vertical-align:1px" title="${(c.backups || []).length} yedek adres">+${(c.backups || []).length}</span>` : ''}</b><small>${esc(c.url)}</small></span>
       <span class="grc"><select class="cat" data-a="cat" aria-label="Kategori">${catOpts('live', c.group)}</select></span>
-      <span class="sdc"><span class="sd ${st}"><i></i>${stT}</span></span>
+      <span class="sdc">${(S.status.active || {})[c.id] > 0 ? `<span class="sd" style="color:var(--warn)" title="Ana adres çalışmıyor, ${(S.status.active || {})[c.id]}. yedek adres kullanılıyor"><i style="background:var(--warn)"></i>Yedekte</span>` : `<span class="sd ${st}"><i></i>${stT}</span>`}</span>
       <span class="swc"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${c.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label></span>
       <span class="acts">
         <button class="g sm" data-a="play" title="Test et" aria-label="Test et">${ICON.play}</button>
@@ -903,6 +916,7 @@ function renderCats(){
   }).join('') : '<div class="emptyBox"><b>Kategori yok</b>Yukarıdan yeni kategori ekle.</div>';
 }
 function renderPl(){
+  renderEpgStat();
   const eps = S.data.series.filter(s => s.enabled).reduce((n, s) => n + (s.episodes || []).length, 0);
   $('#kOn').textContent = `${S.data.channels.filter(c => c.enabled).length} kanal, ${S.data.movies.filter(m => m.enabled).length} film, ${S.data.series.filter(s => s.enabled).length} dizi (${eps} bölüm)`;
   $('#kChk').textContent = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
@@ -1061,6 +1075,7 @@ function openEdit(c){
   $('#eTitle').textContent = c ? 'Kanalı düzenle' : 'Yeni kanal';
   $('#eName').value = v.name; $('#eCat').innerHTML = catOpts('live', v.group); $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
   $('#eTvg').value = v.tvg_id || ''; $('#eChno').value = v.chno || ''; $('#eOpts').value = (v.opts || []).join('\n');
+  $('#eBak').value = (v.backups || []).join('\n');
   $('#eDel').classList.toggle('hide', !c); $('#eVidBox').classList.add('hide');
   logoPrev(); $('#dEdit').showModal(); $('#eName').focus();
 }
@@ -1070,7 +1085,8 @@ $('#eSave').addEventListener('click', () => {
   if (!validUrl(url)) return toast('Yayın adresi http:// ya da https:// ile başlamalı.');
   const dupe = S.data.channels.find(c => c.url === url && c !== editing);
   const v = {name, url, group:$('#eCat').value === '__new' ? 'Diğer' : $('#eCat').value, logo:$('#eLogo').value.trim(), tvg_id:$('#eTvg').value.trim(),
-             chno:$('#eChno').value.replace(/\D/g, ''), opts:$('#eOpts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#'))};
+             chno:$('#eChno').value.replace(/\D/g, ''), opts:$('#eOpts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#')),
+             backups:$('#eBak').value.split('\n').map(s => s.trim()).filter(s => validUrl(s) && s !== url)};
   change(() => { if (editing) Object.assign(editing, v); else S.data.channels.push({id:uid(), enabled:true, ...v}); });
   $('#dEdit').close();
   if (dupe) toast(`Not: "${dupe.name}" aynı adresi kullanıyor.`, 3500);
@@ -1399,14 +1415,24 @@ async function refreshStatus(){
   if (s.ok) { try { S.status = await s.json(); renderAll(); toast('Link kontrol sonuçları güncellendi'); } catch (e) {} }
 }
 $('#runPill').addEventListener('click', checkRun);
-$('#runBtn').addEventListener('click', async () => {
-  const r = await gh('actions/workflows/build.yml/dispatches', {method:'POST', body:JSON.stringify({ref:S.cfg.branch})});
-  if (r.status === 204) { toast('Link kontrolü başlatıldı.'); setTimeout(checkRun, 4000); }
-  else toast('Başlatılamadı (' + r.status + '). Token\'ın Actions yazma izni var mı?', 4500);
-});
+async function dispatchRun(epg){
+  const r = await gh('actions/workflows/build.yml/dispatches', {method:'POST', body:JSON.stringify({ref:S.cfg.branch, inputs:{epg}})});
+  if (r.status === 204) { toast(epg === '1' ? 'Yayın akışı ve link kontrolü başlatıldı (2–4 dk).' : 'Link kontrolü başlatıldı.'); setTimeout(checkRun, 4000); }
+  else toast('Başlatılamadı (' + r.status + '). Token\'ın Actions yazma izni var mı? Workflow dosyası güncel mi?', 5000);
+}
+$('#runBtn').addEventListener('click', () => dispatchRun('0'));
 
 /* ---------- ayarlar ---------- */
-$('#epg').addEventListener('change', () => change(() => S.data.epg = $('#epg').value.trim()));
+const EPG_DEFAULTS = ['https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz', 'https://streams.uzunmuhalefet.com/epg/tr.xml'];
+$('#epgSrc').addEventListener('change', () => change(() => { S.data.epg_sources = $('#epgSrc').value.split('\n').map(x => x.trim()).filter(x => /^https?:\/\//i.test(x)); }));
+$('#epgDef').addEventListener('click', () => { $('#epgSrc').value = EPG_DEFAULTS.join('\n'); change(() => S.data.epg_sources = [...EPG_DEFAULTS]); toast('Önerilen kaynaklar yazıldı. Kaydet ve yayınla ile uygula.'); });
+$('#epgRun').addEventListener('click', () => dispatchRun('1'));
+function renderEpgStat(){
+  const e = (S.status || {}).epg;
+  if (!e || !e.updated) { $('#epgStat').innerHTML = 'Yayın akışı henüz hiç üretilmedi. Kaydet ve yayınla ya da "şimdi güncelle" ile ilk kez oluşur.'; return; }
+  const src = (e.sources || []).map(x => `<li>${x.ok ? '🟢' : '🔴'} <code style="overflow-wrap:anywhere">${esc(x.url)}</code> ${x.ok ? `· ${esc(x.channels)} kanal` : '· ' + esc(x.error || 'hata')}</li>`).join('');
+  $('#epgStat').innerHTML = `<b style="color:var(--ink)">${esc(e.matched)}/${esc(e.total)}</b> kanalın yayın akışı bulundu, ${esc(e.programmes)} program · son güncelleme ${esc(new Date(e.updated).toLocaleString('tr-TR'))}<ul style="margin:8px 0 0;padding-left:18px">${src}</ul>${e.matched < e.total ? '<div style="margin-top:6px">Eşleşmeyen kanallarda düzenleme ekranından tvg-id değerini kaynaktaki kimlikle aynı yapabilirsin.</div>' : ''}`;
+}
 async function reseal(cfg, pw){
   const a = await seal(cfg, pw);
   const w = await putFile(AUTH_FILE, JSON.stringify(a, null, 1) + '\n', 'Panel giriş bilgisi güncellendi', await getSha(AUTH_FILE, cfg), cfg);
@@ -1440,6 +1466,68 @@ $('#logoutBtn').addEventListener('click', async () => {
   ss.del(SS_SES); S.saved = JSON.stringify(S.data); location.reload();
 });
 $('#themeBtn').addEventListener('click', () => { const l = document.documentElement.classList.toggle('light'); ls.set(LS_THEME, l ? 'light' : 'dark'); });
+
+/* ---------- cihazlar ve son görülme (Worker yönetici API'si) ---------- */
+S.sess = null; S.sessErr = '';
+async function adminFetch(path, method = 'GET'){
+  const srv = (S.data.server || '').replace(/\/+$/, '');
+  if (!srv || !S.cfg.usersKey) throw new Error('no_server');
+  const ts = Math.floor(Date.now() / 1000);
+  const hk = await crypto.subtle.importKey('raw', unb64(S.cfg.usersKey), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+  const sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', hk, enc.encode('edy-admin:' + ts)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const r = await fetch(srv + path, {method, headers:{'X-Edy-Ts':String(ts), 'X-Edy-Sig':sig}, cache:'no-store'});
+  if (r.status === 401) throw new Error('auth');
+  if (r.status === 404) throw new Error('old');
+  return r.json();
+}
+async function loadSessions(silent){
+  try {
+    const j = await adminFetch('/admin/sessions');
+    if (j.error === 'no_db') { S.sess = null; S.sessErr = 'nodb'; } else { S.sess = j; S.sessErr = ''; }
+  } catch (e) { S.sess = null; S.sessErr = e.message; }
+  if (S.view === 'us') renderUsers();
+  if ($('#dUser').open && uEditing) renderDevices(uEditing);
+}
+const ago = t => { const d = Math.max(0, Math.floor(Date.now() / 1000) - t); return d < 90 ? 'az önce' : d < 3600 ? Math.round(d / 60) + ' dk önce' : d < 86400 ? Math.round(d / 3600) + ' sa önce' : Math.round(d / 86400) + ' gün önce'; };
+function sessOf(name){ return S.sess && S.sess.users ? S.sess.users[name] : null; }
+function sessLine(u){
+  if (S.sessErr === 'nodb') return '';
+  if (!S.sess) return '';
+  const x = sessOf(u.username);
+  if (!x) return '<small style="display:block">Hiç bağlanmadı</small>';
+  const act = x.devices.filter(d => d.active).length, max = u.max || 1;
+  return `<small style="display:block;color:${act >= max ? 'var(--warn)' : 'var(--mute)'}">Son: ${esc(ago(x.last_seen))} · ${act}/${max} cihaz aktif</small>`;
+}
+function sessBanner(){
+  const el = $('#sessBanner'); if (!el) return;
+  let t = '';
+  if (!S.data.server) t = 'Son görülme ve cihaz bilgisi için aşağıdaki "Xtream sunucusu" alanına Worker adresini kaydet.';
+  else if (S.sessErr === 'nodb') t = 'Cihaz sınırı ve son görülme kapalı: Cloudflare\'de bir D1 veritabanı oluşturup Worker\'a <b>DB</b> adıyla bağla (README → Cihaz sınırı).';
+  else if (S.sessErr === 'old') t = 'Worker eski sürümde. Son görülme ve cihaz bilgisi için yeni worker.js dosyasını Cloudflare\'e yükle.';
+  else if (S.sessErr === 'auth') t = 'Worker yönetici isteğini reddetti: Cloudflare\'deki USERS_KEY, aşağıdaki değerle aynı olmalı.';
+  else if (S.sessErr) t = 'Sunucuya ulaşılamadı: ' + esc(S.sessErr);
+  else if (S.sess) t = `Cihaz sınırı açık. Bir cihaz son ${esc(S.sess.window_min)} dakika içinde bağlandıysa aktif sayılır.`;
+  el.innerHTML = t; el.classList.toggle('hide', !t);
+}
+function renderDevices(u){
+  const box = $('#uDevBox');
+  const x = sessOf(u.username);
+  if (!S.sess) { box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  $('#uDevList').innerHTML = x && x.devices.length ? x.devices.map(d => `<div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)">
+      <span class="sd ${d.active ? 'ok' : ''}"><i></i></span>
+      <span style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(d.app)}</b><small style="display:block;color:var(--mute)">${esc(d.ip)} · ilk ${esc(new Date(d.first_seen * 1000).toLocaleDateString('tr-TR'))} · son ${esc(ago(d.last_seen))}</small></span>
+      <button class="g sm d" data-dev="${esc(d.device)}" title="Bu cihazı sıfırla">${ICON.del}</button></div>`).join('')
+    : '<div class="mute" style="padding:12px;font-size:13.5px">Bu kullanıcı henüz hiçbir cihazdan bağlanmadı.</div>';
+  $('#uDevNote').textContent = `Yeşil noktalı cihazlar aktif sayılır (son ${S.sess.window_min} dk). Sıfırlanan cihaz yeniden bağlanabilir, böylece yeni bir cihaza yer açılır.`;
+}
+async function resetDevices(user, dev){
+  try { await adminFetch(`/admin/reset?user=${encodeURIComponent(user)}${dev ? '&device=' + encodeURIComponent(dev) : ''}`, 'POST'); toast(dev ? 'Cihaz sıfırlandı' : 'Tüm cihazlar sıfırlandı'); await loadSessions(); }
+  catch (e) { toast('Sıfırlanamadı: ' + e.message); }
+}
+$('#uDevList').addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if (b && uEditing) resetDevices(uEditing.username, b.dataset.dev); });
+$('#uDevReset').addEventListener('click', async () => { if (uEditing && await confirmBox('Tüm cihazlar sıfırlansın mı?', `${uEditing.username} kullanıcısının kayıtlı cihazları silinir. Açık yayınlar devam eder; yeni bağlantılar sınır içinde yeniden sayılır.`, 'Sıfırla')) resetDevices(uEditing.username); });
+setInterval(() => { if (S.view === 'us' && S.cfg && S.cfg.usersKey && S.data.server && !document.hidden) loadSessions(true); }, 60000);
 
 /* ---------- kullanıcılar ---------- */
 const USERS_FILE = 'users.enc.json';
@@ -1484,6 +1572,7 @@ async function saveUsers(msg = 'Kullanıcılar güncellendi'){
 }
 function renderUsers(){
   $('#nUs').textContent = S.users.length;
+  sessBanner();
   const ready = !!(S.cfg && S.cfg.usersKey);
   $('#usSetup').classList.toggle('hide', ready); $('#usMain').classList.toggle('hide', !ready);
   if (!ready) return;
@@ -1497,7 +1586,7 @@ function renderUsers(){
   if (!list.length) { $('#uRows').innerHTML = '<div class="emptyBox"><b>Sonuç yok</b>Filtreyi temizlemeyi dene.</div>'; return; }
   $('#uRows').innerHTML = list.map(u => {
     const s = uState(u), d = u.exp ? daysLeft(u.exp) : null;
-    const exTxt = !u.exp ? '<b>Süresiz</b><small>Bitiş tarihi yok</small>' : `<b>${esc(trDate(u.exp))}</b><small>${d < 0 ? `${-d} gün önce doldu` : d === 0 ? 'Bugün bitiyor' : `${d} gün kaldı`}</small>`;
+    const exTxt = (!u.exp ? '<b>Süresiz</b><small>Bitiş tarihi yok</small>' : `<b>${esc(trDate(u.exp))}</b><small>${d < 0 ? `${-d} gün önce doldu` : d === 0 ? 'Bugün bitiyor' : `${d} gün kaldı`}</small>`) + sessLine(u);
     const pk = [['live','Kanal'],['movie','Film'],['series','Dizi']].map(([k, n]) => `<span class="chip ${u[k] === false ? 'no' : 'on'}">${n}</span>`).join('');
     return `<div class="ur${u.enabled === false ? ' off' : ''}" data-u="${esc(u.username)}">
       <span class="un"><b>${esc(u.username)}</b><small>${esc(u.note || ' ')}</small></span>
@@ -1547,6 +1636,7 @@ function openUser(u){
   $('#uNote').value = u ? (u.note || '') : '';
   $('#uMax').value = String(u && u.max ? u.max : 1);
   $('#uDel').classList.toggle('hide', !u);
+  if (u) renderDevices(u); else $('#uDevBox').classList.add('hide');
   $('#dUser').showModal(); (u ? $('#uNote') : $('#uName')).focus();
 }
 $('#uDur').addEventListener('change', () => {
@@ -1610,7 +1700,7 @@ function go(v){
   $('#side').classList.remove('open');
   if (v === 'pl') checkRun();
   if (v === 'ct') renderCats();
-  if (v === 'us') renderUsers();
+  if (v === 'us') { renderUsers(); if (S.cfg.usersKey && S.data.server) loadSessions(); }
 }
 $$('.nav[data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 $('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('open'));
