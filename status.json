@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T23:52:51+00:00",
+ "updated": "2026-12-12T23:55:29+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -57,7 +57,7 @@
   "upao22w4": true,
   "n34t0e0f": false,
   "vbidu69b": true,
-  "c219flh4": false,
+  "c219flh4": true,
   "llktz883": false,
   "gl69bz96": false,
   "y4u55x3i": true,
@@ -74,11 +74,12 @@
   "lt6s4dk3": true,
   "et3jmh5j": true,
   "07wc9end": true,
-  "pjpi8grj": true
+  "pjpi8grj": true,
+  "a6nifjw2": true
  },
  "active": {},
  "epg": {
-  "updated": "2026-12-12T23:52:51+00:00",
+  "updated": "2026-12-12T23:55:28+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
