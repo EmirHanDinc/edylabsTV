@@ -22,7 +22,7 @@ jobs:
       - run: |
           git config user.name "playlist-bot"
           git config user.email "playlist-bot@users.noreply.github.com"
-          git add playlist.m3u status.json
+          git add playlist.m3u kanallar.m3u filmler.m3u diziler.m3u status.json
           git diff --cached --quiet || git commit -m "playlist güncellendi"
           git pull --rebase
           git push
