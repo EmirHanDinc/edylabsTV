@@ -967,6 +967,17 @@
       "category": "Aksiyon",
       "poster": "https://archive.org/download/The_General_Buster_Keaton/_General--front.jpg",
       "desc": ""
+    },
+    {
+      "id": "lt6s4dk3",
+      "enabled": true,
+      "name": "Charlie Chaplin Festival",
+      "year": "1938",
+      "category": "Komedi",
+      "url": "https://archive.org/download/charlie_chaplin_film_fest/charlie_chaplin_film_fest.mp4",
+      "poster": "https://archive.org/services/img/charlie_chaplin_film_fest",
+      "desc": "Four Chaplin shorts from 1917: The Adventurer, The Cure, Easy Street and The Immigrant, presented with music and sound effects. You can find more information regarding this film on its IMDb page.",
+      "src": "archive:charlie_chaplin_film_fest"
     }
   ],
   "series": [
