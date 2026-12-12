@@ -43,8 +43,14 @@ def main():
     lines = ['#EXTM3U url-tvg="%s"' % esc(data["epg"]) if data.get("epg") else "#EXTM3U"]
     for c in active:
         lines.append(
-            '#EXTINF:-1 tvg-id="%s" tvg-logo="%s" group-title="%s",%s'
-            % (esc(c.get("tvg_id")), esc(c.get("logo")), esc(c.get("group") or "Diğer"), c.get("name", ""))
+            '#EXTINF:-1 tvg-id="%s"%s tvg-logo="%s" group-title="%s",%s'
+            % (
+                esc(c.get("tvg_id")),
+                ' tvg-chno="%s"' % esc(c["chno"]) if c.get("chno") else "",
+                esc(c.get("logo")),
+                esc(c.get("group") or "Diğer"),
+                c.get("name", ""),
+            )
         )
         lines.extend(c.get("opts", []))
         lines.append(c["url"])

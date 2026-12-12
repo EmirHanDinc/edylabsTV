@@ -3,383 +3,941 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kanal Paneli</title>
+<meta name="robots" content="noindex">
+<title>edylabs TV Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1115);--card:light-dark(#fff,#181b21);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#646b76,#9aa2ad);--line:light-dark(#e2e5ea,#2a2f38);--acc:#e30a17;--ok:#1f9d55;--bad:#d64545}
+:root{color-scheme:dark;--bg:#0c0e12;--side:#111419;--card:#161a20;--card2:#1c2129;--ink:#eef0f4;--mute:#8d96a3;--line:#262c35;--acc:#e30a17;--acc2:#ff3b47;--ok:#22c55e;--warn:#f5a524;--bad:#ef4444;--r:12px}
+:root.light{color-scheme:light;--bg:#f3f4f7;--side:#fff;--card:#fff;--card2:#f6f7f9;--ink:#12151a;--mute:#5f6773;--line:#e3e6eb}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;font-size:16px}
+input,select,textarea{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%;font-size:16px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:40px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:8px 14px;min-height:38px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+button:hover{border-color:#3a414d}
 button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-button.s{padding:6px 10px;min-height:34px}
-button:disabled{opacity:.5;cursor:default}
-header{background:var(--acc);color:#fff;padding:18px 20px}
-header .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-h1{margin:0;font-size:26px;line-height:1.1;flex:1}
-.w{max-width:1240px;margin:0 auto}
-main{padding:18px 16px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mute{color:var(--mute);font-size:13px}
-.url{display:flex;gap:8px;align-items:center;margin-top:6px}
-.url code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;font-size:13px}
-#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14161a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90vw}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr.off td{opacity:.45}
-.logo{width:40px;height:28px;object-fit:contain;border-radius:4px;background:var(--bg)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
-.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 8px;white-space:nowrap}
-.acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.name{font-weight:600}
-.surl{font-size:12px;color:var(--mute);overflow-wrap:anywhere;max-width:420px}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(640px,94vw);max-height:90vh}
-dialog::backdrop{background:#0008}
-dialog .h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-dialog .h b{font-size:17px}
-dialog .b{padding:16px;overflow:auto;max-height:70vh}
-dialog .f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
-video{width:100%;background:#000;border-radius:8px;aspect-ratio:16/9}
-.ilist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}
-.ilist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;margin:0;cursor:pointer}
-.ilist input{width:auto}
-.dirty{background:#fff3;border-radius:20px;padding:3px 10px;font-size:13px}
-@media(max-width:700px){.hide-s{display:none}.surl{max-width:180px}}
+button.p:hover{background:var(--acc2)}
+button.g{background:transparent;border-color:transparent}
+button.g:hover{background:var(--card2)}
+button.d{color:var(--bad)}
+button.sm{padding:5px 10px;min-height:32px;font-size:13.5px}
+button:disabled{opacity:.45;cursor:default}
+svg.i{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-size:12.5px;color:var(--mute);margin:0 0 5px;font-weight:500}
+.mute{color:var(--mute)}
+.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <h1>Kanal Paneli</h1>
-  <span id="dirty" class="dirty" hidden>Kaydedilmemiş değişiklik var</span>
-  <button id="saveBtn" class="s" style="background:#fff;color:#e30a17;font-weight:700;border:0" disabled>Kaydet ve yayınla</button>
-</div></header>
 
-<main class="w">
-  <section class="card" id="setup">
-    <div class="row" style="justify-content:space-between">
-      <b>GitHub bağlantısı</b>
-      <span class="mute" id="connInfo">Bağlı değil</span>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <div><label for="owner">Kullanıcı adı</label><input id="owner" placeholder="ornek: edylabs"></div>
-      <div><label for="repo">Repo</label><input id="repo" placeholder="kanallarim"></div>
-      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
-      <div><label for="token">Erişim token'ı</label><input id="token" type="password" placeholder="github_pat_..."></div>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="p" id="connBtn">Bağlan ve yükle</button>
-      <button id="forgetBtn">Token'ı bu tarayıcıdan sil</button>
-      <span class="mute">Token sadece bu tarayıcıda saklanır, hiçbir yere gönderilmez (GitHub hariç).</span>
-    </div>
-  </section>
+<!-- ============ GİRİŞ / KURULUM ============ -->
+<style>
+.auth{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 20% -10%,#e30a1733,transparent 60%),var(--bg)}
+.abox{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 30px 80px #0007}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand .lg{width:34px;height:34px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:#fff}
+.abox h2{font-size:24px;line-height:1.15;margin:22px 0 6px}
+.abox p{margin:0 0 18px;color:var(--mute)}
+.fld{margin-bottom:12px}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin:4px 0 8px}
+.abox button.p{width:100%;justify-content:center;min-height:44px;font-size:15px}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.5}
+</style>
+<section class="auth hide" id="vLogin">
+  <form class="abox" id="loginForm" autocomplete="on">
+    <div class="brand"><span class="lg"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span>edylabs TV</div>
+    <h2>Panele giriş</h2>
+    <p id="loginRepo">Kanal yönetim paneli</p>
+    <input type="text" name="username" autocomplete="username" value="edylabs-tv-panel" hidden>
+    <div class="fld"><label for="lpw">Şifre</label><input id="lpw" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="lerr"></div>
+    <button class="p" type="submit" id="lbtn">Giriş yap</button>
+    <div class="note">Şifreni unutursan "Yeniden kur" ile token'ı tekrar girip yeni şifre belirleyebilirsin. <button type="button" class="g sm" id="resetLink" style="padding:0 4px;min-height:0;color:var(--acc2)">Yeniden kur</button></div>
+  </form>
+</section>
 
-  <section class="card" id="links" hidden>
-    <b>Oynatıcıya gireceğin adres</b>
-    <div class="url"><code id="pagesUrl"></code><button class="s" data-copy="pagesUrl">Kopyala</button></div>
-    <div class="url"><code id="rawUrl"></code><button class="s" data-copy="rawUrl">Kopyala</button></div>
-    <p class="mute" style="margin:8px 0 0">Üstteki GitHub Pages adresi (Pages açıksa), alttaki raw adres. Kaydettikten sonra liste yaklaşık 1–2 dakikada güncellenir.</p>
-    <div class="grid" style="margin-top:12px">
-      <div><label for="epg">EPG (yayın akışı) adresi, isteğe bağlı</label><input id="epg" placeholder="https://.../epg.xml"></div>
+<section class="auth hide" id="vSetup">
+  <form class="abox" id="setupForm" autocomplete="off">
+    <div class="brand"><span class="lg"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span>edylabs TV</div>
+    <h2>İlk kurulum</h2>
+    <p>GitHub bilgilerini bir kez gir ve panel şifreni belirle. Bundan sonra girişte sadece şifre sorulacak.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fld"><label for="sOwner">GitHub kullanıcı adı</label><input id="sOwner" required></div>
+      <div class="fld"><label for="sRepo">Repo</label><input id="sRepo" required></div>
     </div>
-  </section>
+    <div class="fld"><label for="sBranch">Branch</label><input id="sBranch" value="main" required></div>
+    <div class="fld"><label for="sToken">Erişim token'ı</label><input id="sToken" type="password" placeholder="github_pat_..." required></div>
+    <div class="fld"><label for="sPw">Panel şifren (en az 10 karakter)</label><input id="sPw" type="password" autocomplete="new-password" minlength="10" required></div>
+    <div class="fld"><label for="sPw2">Şifre tekrar</label><input id="sPw2" type="password" autocomplete="new-password" required></div>
+    <div class="err" id="serr"></div>
+    <button class="p" type="submit" id="sbtn">Kur ve giriş yap</button>
+    <div class="note">Token, şifrenle AES-256 ile şifrelenip repoya <b>panel-auth.json</b> olarak kaydedilir. Şifren hiçbir yere gönderilmez. Repo public olduğu için tahmin edilmesi zor, uzun bir şifre seç.</div>
+  </form>
+</section>
 
-  <section class="card" id="listCard" hidden>
-    <div class="row" style="justify-content:space-between">
-      <div class="row">
-        <button class="p" id="addBtn">+ Kanal ekle</button>
-        <button id="importBtn">iptv-org'dan içe aktar</button>
-        <button id="pasteBtn">M3U yapıştır</button>
+<!-- ============ UYGULAMA ============ -->
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside .brand{padding:4px 8px 18px}
+.nav{width:100%;justify-content:flex-start;background:transparent;border-color:transparent;color:var(--mute);font-weight:500}
+.nav.on{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.nav .cnt{margin-left:auto;font-size:12px;color:var(--mute)}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.repoTag{font-size:12px;color:var(--mute);padding:0 8px 6px;overflow-wrap:anywhere}
+.main{padding:20px 26px 90px;max-width:1240px;width:100%}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:28px;line-height:1.1;margin:0;flex:1;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 12px;font-size:13px;color:var(--mute)}
+.pill .dt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill.run .dt{background:var(--warn);animation:pulse 1s infinite}
+.pill.ok .dt{background:var(--ok)}.pill.bad .dt{background:var(--bad)}
+@keyframes pulse{50%{opacity:.3}}
+.savebar{display:flex;gap:8px;align-items:center}
+.chg{font-size:13px;color:var(--warn)}
+.mobtop{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{display:none;position:fixed;inset:0 auto 0 0;width:260px;z-index:20;box-shadow:20px 0 60px #0008}aside.open{display:flex}.mobtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);position:sticky;top:0;z-index:10}.main{padding:16px 14px 90px}.top h1{font-size:23px}}
+</style>
+<div class="app hide" id="vApp">
+  <aside id="side">
+    <div class="brand"><span class="lg"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span>edylabs TV</div>
+    <button class="nav on" data-v="ch"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Kanallar<span class="cnt" id="nCh">0</span></button>
+    <button class="nav" data-v="gr"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>Gruplar<span class="cnt" id="nGr">0</span></button>
+    <button class="nav" data-v="pl"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Playlist linki</button>
+    <button class="nav" data-v="st"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
+    <div class="sfoot">
+      <div class="repoTag" id="repoTag"></div>
+      <button class="nav" id="themeBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Açık / koyu tema</button>
+      <button class="nav" id="logoutBtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Çıkış yap</button>
+    </div>
+  </aside>
+
+  <div>
+    <div class="mobtop"><button class="g" id="menuBtn" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>edylabs TV</b></div>
+    <main class="main">
+      <div class="top">
+        <h1 id="title">Kanallar</h1>
+        <span class="pill" id="runPill" title="GitHub Actions durumu"><span class="dt"></span><span id="runTxt">Durum bilinmiyor</span></span>
+        <div class="savebar">
+          <span class="chg hide" id="chg">Kaydedilmemiş değişiklik</span>
+          <button class="g" id="undoBtn" disabled title="Geri al (Ctrl+Z)"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Geri al</button>
+          <button class="p" id="saveBtn" disabled title="Ctrl+S"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Kaydet ve yayınla</button>
+        </div>
       </div>
-      <div class="row">
-        <button id="runBtn">Link kontrolünü şimdi çalıştır</button>
-        <button id="reloadBtn">Yenile</button>
-      </div>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <input id="q" placeholder="Kanal ara" style="flex:2;min-width:160px">
-      <select id="gf" style="flex:1;min-width:140px"></select>
-    </div>
-    <p class="mute" id="statusInfo" style="margin:10px 0 0"></p>
-    <div style="overflow-x:auto;margin-top:8px">
-      <table>
-        <thead><tr><th></th><th></th><th>Kanal</th><th class="hide-s">Grup</th><th>Açık</th><th style="text-align:right">İşlem</th></tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-    </div>
-    <p class="mute" id="empty" hidden>Henüz kanal yok. "iptv-org'dan içe aktar" ile Türk kanallarını hızlıca ekleyebilirsin.</p>
-  </section>
-</main>
 
-<dialog id="edit">
-  <div class="h"><b id="editTitle">Kanal</b><button class="s" data-close>Kapat</button></div>
-  <div class="b">
-    <div class="grid">
-      <div><label for="e_name">Kanal adı</label><input id="e_name"></div>
-      <div><label for="e_group">Grup</label><input id="e_group" list="groups" placeholder="Ulusal"></div>
-    </div>
-    <div style="margin-top:10px"><label for="e_url">Yayın adresi (.m3u8)</label><input id="e_url" placeholder="https://..."></div>
-    <div class="grid" style="margin-top:10px">
-      <div><label for="e_logo">Logo adresi</label><input id="e_logo"></div>
-      <div><label for="e_tvg">tvg-id (EPG eşleşmesi)</label><input id="e_tvg" placeholder="TRT1.tr"></div>
-    </div>
-    <div style="margin-top:10px"><label for="e_opts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="e_opts" rows="2"></textarea></div>
-    <datalist id="groups"></datalist>
+      <!-- KANALLAR -->
+      <style>
+      .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+      .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;text-align:left;display:block;min-height:0}
+      .stat b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+      .stat span{font-size:13px;color:var(--mute)}
+      .stat.on{border-color:var(--acc)}
+      .stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}
+      @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:24px}}
+      .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+      .tools .srch{flex:1 1 220px;position:relative}
+      .tools .srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute)}
+      .tools .srch input{padding-left:36px}
+      .tools select{flex:0 1 180px}
+      .bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--acc);border-radius:var(--r);padding:8px 10px;margin-bottom:12px}
+      .bulk select{width:auto;padding:6px 10px;font-size:14px}
+      .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+      .lh,.ch{display:grid;grid-template-columns:22px 22px 44px 52px minmax(0,1fr) 140px 64px 52px 150px;gap:10px;align-items:center;padding:8px 12px}
+      .lh{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);font-weight:500}
+      .ch{border-bottom:1px solid var(--line);background:var(--card)}
+      .ch:last-child{border-bottom:0}
+      .ch:hover{background:var(--card2)}
+      .ch.off .nm,.ch.off .lg2{opacity:.4}
+      .ch.sel{background:#e30a1712}
+      .drag{cursor:grab;color:var(--mute);display:grid;place-items:center;height:32px}
+      .drag.dis{cursor:default;opacity:.25}
+      .num{font-size:13px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+      .lg2{width:48px;height:32px;object-fit:contain;border-radius:6px;background:var(--card2);display:block}
+      .nm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .nm small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .chip{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:inline-block}
+      .sd{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+      .sd i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+      .sd.ok i{background:var(--ok)}.sd.bad i{background:var(--bad)}
+      .sw{position:relative;width:40px;height:22px;flex:none}
+      .sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+      .sw span{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:.15s}
+      .sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+      .sw input:checked+span{background:var(--ok)}
+      .sw input:checked+span::after{transform:translateX(18px)}
+      .sw input:focus-visible+span{outline:2px solid var(--acc)}
+      .acts{display:flex;gap:4px;justify-content:flex-end}
+      .ck{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;padding:0}
+      .ghost{opacity:.4;background:var(--card2)}
+      .emptyBox{padding:40px 20px;text-align:center;color:var(--mute)}
+      .emptyBox b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+      @media(max-width:900px){.lh{display:none}.ch{grid-template-columns:22px 22px 48px minmax(0,1fr) 44px;grid-template-areas:"d c l n s" ". . . g a";row-gap:6px}.ch .drag{grid-area:d}.ch .ckc{grid-area:c}.ch .num,.ch .sdc{display:none}.ch .lgc{grid-area:l}.ch .nm{grid-area:n}.ch .grc{grid-area:g}.ch .swc{grid-area:s}.ch .acts{grid-area:a}}
+      </style>
+      <section id="pCh">
+        <div class="stats">
+          <button class="stat" data-st=""><b id="sAll">0</b><span>Toplam kanal</span></button>
+          <button class="stat" data-st="on"><b id="sOn">0</b><span>Playlist'te</span></button>
+          <button class="stat ok" data-st="ok"><b id="sOk">0</b><span>Son kontrolde çalışan</span></button>
+          <button class="stat bad" data-st="bad"><b id="sBad">0</b><span>Yanıt vermeyen</span></button>
+        </div>
+        <div class="tools">
+          <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Kanal ara"></div>
+          <select id="fg" aria-label="Grup"></select>
+          <select id="fs" aria-label="Durum">
+            <option value="">Tüm durumlar</option><option value="on">Playlist'te</option><option value="offl">Kapalı</option><option value="ok">Çalışan</option><option value="bad">Yanıt vermeyen</option><option value="none">Kontrol edilmemiş</option>
+          </select>
+          <button class="p" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kanal ekle</button>
+          <button id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>İçe aktar</button>
+          <button id="expBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V9m0 0-4 4m4-4 4 4M4 3h16"/></svg>M3U indir</button>
+        </div>
+        <div class="bulk hide" id="bulk">
+          <b id="bulkN">0 seçili</b>
+          <button class="sm" data-b="on">Aç</button>
+          <button class="sm" data-b="off">Kapat</button>
+          <select id="bulkG" aria-label="Gruba taşı"></select>
+          <button class="sm d" data-b="del">Sil</button>
+          <button class="sm g" data-b="clr">Seçimi kaldır</button>
+        </div>
+        <div class="list">
+          <div class="lh"><span></span><input type="checkbox" class="ck" id="ckAll" aria-label="Tümünü seç"><span>No</span><span>Logo</span><span>Kanal</span><span>Grup</span><span>Durum</span><span>Açık</span><span style="text-align:right">İşlem</span></div>
+          <div id="rows"></div>
+        </div>
+        <p class="mute" id="hint" style="font-size:13px;margin:10px 2px 0"></p>
+      </section>
+
+      <!-- GRUPLAR -->
+      <style>
+      .grl{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+      .gr{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 90px auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+      .gr:last-child{border-bottom:0}
+      .gr input{padding:7px 10px}
+      @media(max-width:600px){.gr{grid-template-columns:24px minmax(0,1fr) auto}.gr .gc,.gr .go{display:none}}
+      </style>
+      <section id="pGr" class="hide">
+        <p class="mute" style="margin:0 0 12px">Grupların sırası playlist'teki sırayı belirler. Grup adını değiştirince içindeki tüm kanallar güncellenir.</p>
+        <div class="grl" id="grl"></div>
+      </section>
+
+      <!-- PLAYLIST -->
+      <style>
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+      .card h3{margin:0 0 4px;font-size:16px}
+      .lnk{display:flex;gap:8px;align-items:center;margin-top:10px}
+      .lnk code{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
+      .kv{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px;font-size:14px;margin-top:10px}
+      .kv dt{color:var(--mute)}.kv dd{margin:0}
+      </style>
+      <section id="pPl" class="hide">
+        <div class="card">
+          <h3>Oynatıcıya gireceğin adres</h3>
+          <div class="mute" style="font-size:13.5px">VLC, TiviMate, Kodi, IPTV Smarters ya da kendi uygulamana bu adresi bir kez gir. Kaydettiğin her değişiklik birkaç dakika içinde buraya yansır.</div>
+          <div class="lnk"><code id="uPages"></code><button data-copy="uPages">Kopyala</button></div>
+          <div class="lnk"><code id="uRaw"></code><button data-copy="uRaw">Kopyala</button></div>
+          <div class="mute" style="font-size:12.5px;margin-top:8px">Üstteki GitHub Pages adresi. Alttaki raw adres, Pages gecikirse ya da açılmazsa yedek olarak kullanılır.</div>
+        </div>
+        <div class="card">
+          <h3>Durum</h3>
+          <dl class="kv">
+            <dt>Son yayın işlemi</dt><dd id="kRun">-</dd>
+            <dt>Son link kontrolü</dt><dd id="kChk">-</dd>
+            <dt>Playlist'teki kanal</dt><dd id="kOn">-</dd>
+          </dl>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button id="runBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Link kontrolünü şimdi çalıştır</button>
+            <a id="actLink" href="#" target="_blank" rel="noopener" style="align-self:center;color:var(--acc2);font-size:14px">GitHub Actions sayfasını aç</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- AYARLAR -->
+      <section id="pSt" class="hide">
+        <div class="card">
+          <h3>EPG (yayın akışı)</h3>
+          <div class="mute" style="font-size:13.5px;margin-bottom:10px">İsteğe bağlı. Bir XMLTV adresi girersen playlist'e eklenir ve tvg-id'si eşleşen kanallarda yayın akışı görünür.</div>
+          <input id="epg" placeholder="https://.../epg.xml">
+        </div>
+        <div class="card">
+          <h3>Panel şifresini değiştir</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px">
+            <div><label for="np1">Yeni şifre</label><input id="np1" type="password" autocomplete="new-password"></div>
+            <div><label for="np2">Yeni şifre tekrar</label><input id="np2" type="password" autocomplete="new-password"></div>
+          </div>
+          <button id="pwBtn" style="margin-top:12px">Şifreyi değiştir</button>
+        </div>
+        <div class="card">
+          <h3>Token'ı yenile</h3>
+          <div class="mute" style="font-size:13.5px;margin-bottom:10px">GitHub token'ının süresi dolduğunda GitHub'dan yeni bir token oluştur ve buraya yapıştır. Panel şifren değişmez.</div>
+          <input id="ntok" type="password" placeholder="github_pat_...">
+          <button id="tokBtn" style="margin-top:12px">Token'ı güncelle</button>
+        </div>
+        <div class="card">
+          <h3>Bu cihaz</h3>
+          <div class="mute" style="font-size:13.5px;margin-bottom:10px">Bu tarayıcıda saklanan şifreli giriş kopyasını siler. Panel ve repo etkilenmez.</div>
+          <button class="d" id="forgetBtn">Bu cihazdaki bilgileri sil</button>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="f"><button data-close>Vazgeç</button><button class="p" id="e_save">Tamam</button></div>
+</div>
+
+<!-- ============ DİYALOGLAR ============ -->
+<style>
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0;width:min(640px,94vw);max-height:92vh}
+dialog::backdrop{background:#000a}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh b{font-size:17px}
+.db{padding:18px;overflow:auto;max-height:68vh}
+.df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.lprev{display:flex;gap:12px;align-items:center}
+.lprev img{width:64px;height:44px;object-fit:contain;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:block}
+.vmsg{font-size:13px;color:var(--mute);margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button.on{border-color:var(--acc);color:var(--ink)}
+.ilist{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.ilist label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;margin:0;cursor:pointer}
+.ilist label:last-child{border-bottom:0}
+.ilist input{width:auto}
+.ilist img{width:36px;height:24px;object-fit:contain}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#20252d;color:#fff;border:1px solid #333a45;padding:11px 16px;border-radius:12px;display:none;z-index:99;max-width:92vw;box-shadow:0 10px 40px #0008;font-size:14px}
+</style>
+<dialog id="dEdit">
+  <div class="dh"><b id="eTitle">Kanal</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="g2">
+      <div><label for="eName">Kanal adı</label><input id="eName"></div>
+      <div><label for="eGroup">Grup</label><input id="eGroup" list="dlG"></div>
+    </div>
+    <div style="margin-bottom:12px"><label for="eUrl">Yayın adresi (.m3u8)</label><input id="eUrl" placeholder="https://..."></div>
+    <div class="g2">
+      <div><label for="eLogo">Logo adresi</label><div class="lprev"><img id="eLogoP" alt=""><input id="eLogo"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label for="eChno">Kanal no</label><input id="eChno" inputmode="numeric" placeholder="1"></div>
+        <div><label for="eTvg">tvg-id</label><input id="eTvg" placeholder="TRT1.tr"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px"><label for="eOpts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="eOpts" rows="2"></textarea></div>
+    <button id="eTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button>
+    <div id="eVidBox" class="hide" style="margin-top:12px"><video id="eVid" controls playsinline muted></video><div class="vmsg" id="eVmsg"></div></div>
+    <datalist id="dlG"></datalist>
+  </div>
+  <div class="df"><button class="d g" id="eDel" style="margin-right:auto">Kanalı sil</button><button data-close>Vazgeç</button><button class="p" id="eSave">Tamam</button></div>
 </dialog>
 
-<dialog id="play">
-  <div class="h"><b id="playTitle">Test</b><button class="s" data-close>Kapat</button></div>
-  <div class="b">
-    <video id="vid" controls playsinline></video>
-    <p class="mute" id="playMsg" style="margin:8px 0 0"></p>
-  </div>
+<dialog id="dPlay">
+  <div class="dh"><b id="pTitle">Test</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db"><video id="pVid" controls playsinline></video><div class="vmsg" id="pMsg"></div></div>
 </dialog>
 
-<dialog id="imp">
-  <div class="h"><b id="impTitle">İçe aktar</b><button class="s" data-close>Kapat</button></div>
-  <div class="b">
-    <div id="pasteBox" hidden><label for="pasteTxt">M3U içeriğini yapıştır</label><textarea id="pasteTxt" rows="6" placeholder="#EXTM3U&#10;#EXTINF:-1 ...,Kanal&#10;https://..."></textarea><button class="s" id="parseBtn" style="margin-top:8px">Oku</button></div>
-    <div class="row" style="margin-top:10px"><input id="iq" placeholder="Listede ara" style="flex:1"><button class="s" id="iall">Görünenleri seç</button><button class="s" id="inone">Temizle</button></div>
-    <p class="mute" id="iinfo" style="margin:8px 0 0"></p>
+<dialog id="dImp">
+  <div class="dh"><b>İçe aktar</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="tabs"><button class="sm on" data-it="org">iptv-org Türkiye</button><button class="sm" data-it="url">M3U adresinden</button><button class="sm" data-it="txt">M3U yapıştır</button></div>
+    <div id="iUrlBox" class="hide" style="display:flex;gap:8px"><input id="iUrl" placeholder="https://.../liste.m3u"><button id="iUrlGo">Oku</button></div>
+    <div id="iTxtBox" class="hide"><textarea id="iTxt" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1 ...,Kanal&#10;https://..."></textarea><button class="sm" id="iTxtGo" style="margin-top:8px">Oku</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="iq" placeholder="Listede ara" style="flex:1 1 200px"><button class="sm" id="iAll">Görünenleri seç</button><button class="sm" id="iNone">Temizle</button></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><label for="iGrp" style="margin:0">Eklenen kanalların grubu</label><select id="iGrp" style="width:auto;flex:1 1 160px"></select></div>
+    <div class="vmsg" id="iInfo"></div>
     <div class="ilist" id="ilist"></div>
   </div>
-  <div class="f"><button data-close>Vazgeç</button><button class="p" id="iadd">Seçilenleri ekle</button></div>
+  <div class="df"><button data-close>Vazgeç</button><button class="p" id="iAdd">Seçilenleri ekle</button></div>
 </dialog>
 
-<div id="msg"></div>
+<dialog id="dConfirm" style="width:min(420px,92vw)">
+  <div class="db"><b id="cTitle" style="font-size:17px;display:block;margin-bottom:6px"></b><div id="cText" class="mute"></div></div>
+  <div class="df"><button id="cNo">Vazgeç</button><button class="p" id="cYes">Evet</button></div>
+</dialog>
+
+<div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY = 'm3uPanelCfg';
-let cfg = {owner:'', repo:'', branch:'main', token:''};
-try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-let data = {epg:'', channels:[]}, sha = null, status = {results:{}}, dirty = false, editIdx = -1, impItems = [], hls = null;
+const LS_AUTH = 'edyTvAuth', SS_SES = 'edyTvSession', LS_THEME = 'edyTvTheme', AUTH_FILE = 'panel-auth.json';
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 
-const toast = (t, ms = 2600) => { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', ms); };
+const S = {cfg:null, data:{epg:'', channels:[]}, sha:null, saved:'', status:{results:{}}, hist:[], sel:new Set(), view:'ch', lastRun:null, poll:null};
+
+/* ---------- yardımcılar ---------- */
+function toast(t, ms = 2800){ const m = $('#toast'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', ms); }
 const uid = () => Math.random().toString(36).slice(2, 10);
-const setDirty = v => { dirty = v; $('#dirty').hidden = !v; $('#saveBtn').disabled = !v; };
-
-// ---------- GitHub API ----------
-async function gh(path, opt = {}) {
-  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
-    ...opt,
-    headers: {'Authorization': `Bearer ${cfg.token}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {})}
+function confirmBox(title, text, yes = 'Evet'){
+  return new Promise(res => {
+    $('#cTitle').textContent = title; $('#cText').textContent = text; $('#cYes').textContent = yes;
+    const d = $('#dConfirm'); d.showModal();
+    const done = v => { d.close(); $('#cYes').onclick = $('#cNo').onclick = null; res(v); };
+    $('#cYes').onclick = () => done(true); $('#cNo').onclick = () => done(false);
+    d.onclose = () => res(false);
   });
-  return r;
 }
-const b64enc = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(o); };
-const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const b64 = u8 => { let o = ''; for (let i = 0; i < u8.length; i += 0x8000) o += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(o); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+const enc = new TextEncoder(), dec = new TextDecoder();
 
-async function loadAll() {
-  $('#connInfo').textContent = 'Yükleniyor…';
-  const r = await gh(`contents/channels.json?ref=${encodeURIComponent(cfg.branch)}`);
-  if (r.status === 401) throw new Error('Token geçersiz.');
-  if (r.status === 404) {
-    const rr = await gh('');
-    if (rr.status === 404) throw new Error('Repo bulunamadı ya da token bu repoya erişemiyor.');
-    data = {epg:'', channels:[]}; sha = null;
-  } else if (!r.ok) throw new Error('GitHub hatası: ' + r.status);
-  else {
-    const j = await r.json(); sha = j.sha;
-    let d = JSON.parse(b64dec(j.content));
-    if (Array.isArray(d)) d = {epg:'', channels:d};
-    d.channels = (d.channels || []).map(c => ({id: c.id || uid(), enabled: c.enabled !== false, opts: c.opts || [], ...c}));
-    data = d;
-  }
-  status = {results:{}};
-  const s = await gh(`contents/status.json?ref=${encodeURIComponent(cfg.branch)}`, {headers:{Accept:'application/vnd.github.raw+json'}});
-  if (s.ok) { try { status = await s.json(); } catch (e) {} }
-  $('#epg').value = data.epg || '';
-  $('#connInfo').textContent = `${cfg.owner}/${cfg.repo} bağlı`;
-  $('#pagesUrl').textContent = `https://${cfg.owner.toLowerCase()}.github.io/${cfg.repo}/playlist.m3u`;
-  $('#rawUrl').textContent = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/playlist.m3u`;
-  $('#links').hidden = $('#listCard').hidden = false;
-  setDirty(false); render();
+/* ---------- şifreleme ---------- */
+const ITER = 600000;
+async function keyFrom(pw, salt, iter = ITER){
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function seal(cfg, pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFrom(pw, salt), enc.encode(JSON.stringify({token: cfg.token})));
+  return {v:1, owner:cfg.owner, repo:cfg.repo, branch:cfg.branch, iter:ITER, salt:b64(salt), iv:b64(iv), data:b64(new Uint8Array(ct))};
+}
+async function unseal(a, pw){
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(a.iv)}, await keyFrom(pw, unb64(a.salt), a.iter || ITER), unb64(a.data));
+  return {owner:a.owner, repo:a.repo, branch:a.branch, token: JSON.parse(dec.decode(pt)).token};
 }
 
-async function save() {
-  $('#saveBtn').disabled = true;
-  data.epg = $('#epg').value.trim();
-  const body = {message: 'Panelden kanal listesi güncellendi', content: b64enc(JSON.stringify(data, null, 2) + '\n'), branch: cfg.branch};
+/* ---------- GitHub ---------- */
+function gh(path, opt = {}, cfg = S.cfg){
+  return fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}${path ? '/' + path : ''}`, {
+    ...opt, cache:'no-store',
+    headers:{'Authorization':`Bearer ${cfg.token}`, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(opt.headers || {})}
+  });
+}
+async function getSha(path, cfg = S.cfg){
+  const r = await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`, {}, cfg);
+  return r.ok ? (await r.json()).sha : null;
+}
+async function putFile(path, text, msg, sha, cfg = S.cfg){
+  const body = {message:msg, content:b64(enc.encode(text)), branch:cfg.branch};
   if (sha) body.sha = sha;
-  const r = await gh('contents/channels.json', {method:'PUT', body: JSON.stringify(body)});
-  if (r.status === 409) { toast('Repo başka yerden değişmiş. Yenile’ye basıp tekrar dene.', 4000); $('#saveBtn').disabled = false; return; }
-  if (!r.ok) { toast('Kaydedilemedi: ' + r.status + ' (token’ın Contents yazma izni var mı?)', 5000); $('#saveBtn').disabled = false; return; }
-  sha = (await r.json()).content.sha;
-  setDirty(false);
-  toast('Kaydedildi. Playlist 1–2 dakika içinde güncellenecek.', 4000);
+  return gh(`contents/${path}`, {method:'PUT', body:JSON.stringify(body)}, cfg);
 }
 
-// ---------- Liste ----------
-function render() {
-  const groups = [...new Set(data.channels.map(c => c.group || 'Diğer'))].sort((a, b) => a.localeCompare(b, 'tr'));
-  const gsel = $('#gf'), cur = gsel.value;
-  gsel.innerHTML = '<option value="">Tüm gruplar</option>' + groups.map(g => `<option${g === cur ? ' selected' : ''}>${esc(g)}</option>`).join('');
-  $('#groups').innerHTML = groups.map(g => `<option value="${esc(g)}">`).join('');
-  const q = $('#q').value.trim().toLocaleLowerCase('tr'), gf = gsel.value;
-  const res = status.results || {};
-  $('#tb').innerHTML = data.channels.map((c, i) => {
-    if (gf && (c.group || 'Diğer') !== gf) return '';
-    if (q && !(c.name || '').toLocaleLowerCase('tr').includes(q)) return '';
-    const st = c.id in res ? (res[c.id] ? 'ok' : 'bad') : '';
-    const tip = st === 'ok' ? 'Son kontrolde yanıt verdi' : st === 'bad' ? 'Son kontrolde yanıt vermedi' : 'Henüz kontrol edilmedi';
-    return `<tr class="${c.enabled ? '' : 'off'}">
-      <td title="${tip}"><span class="dot ${st}"></span></td>
-      <td>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}</td>
-      <td><div class="name">${esc(c.name)}</div><div class="surl">${esc(c.url)}</div></td>
-      <td class="hide-s"><span class="tag">${esc(c.group || 'Diğer')}</span></td>
-      <td><input type="checkbox" data-a="tog" data-i="${i}" ${c.enabled ? 'checked' : ''} aria-label="Açık" style="width:20px;height:20px"></td>
-      <td><div class="acts">
-        <button class="s" data-a="up" data-i="${i}" title="Yukarı" aria-label="Yukarı">↑</button>
-        <button class="s" data-a="down" data-i="${i}" title="Aşağı" aria-label="Aşağı">↓</button>
-        <button class="s" data-a="play" data-i="${i}">Test</button>
-        <button class="s" data-a="edit" data-i="${i}">Düzenle</button>
-        <button class="s" data-a="del" data-i="${i}" style="color:var(--bad)">Sil</button>
-      </div></td></tr>`;
-  }).join('');
-  $('#empty').hidden = data.channels.length > 0;
-  const n = data.channels.length, on = data.channels.filter(c => c.enabled).length;
-  const bad = data.channels.filter(c => c.enabled && res[c.id] === false).length;
-  const when = status.updated ? new Date(status.updated).toLocaleString('tr-TR') : 'hiç';
-  $('#statusInfo').textContent = `${n} kanal, ${on} tanesi listede. Son link kontrolü: ${when}${bad ? `, ${bad} kanal yanıt vermedi` : ''}. Türkiye dışından erişilemeyen yayınlar kontrolde kırmızı görünebilir ama sende çalışır.`;
+/* ---------- açılış ---------- */
+function show(id){ ['#vLogin','#vSetup','#vApp'].forEach(v => $(v).classList.toggle('hide', v !== id)); }
+async function readAuth(){
+  try { const r = await fetch(AUTH_FILE + '?t=' + Date.now(), {cache:'no-store'}); if (r.ok) { const a = await r.json(); if (a && a.data) { ls.set(LS_AUTH, JSON.stringify(a)); return a; } } } catch (e) {}
+  try { const a = JSON.parse(ls.get(LS_AUTH) || 'null'); if (a && a.data) return a; } catch (e) {}
+  return null;
+}
+async function boot(){
+  if (ls.get(LS_THEME) === 'light') document.documentElement.classList.add('light');
+  try { const s = JSON.parse(ss.get(SS_SES) || 'null'); if (s && s.token) { S.cfg = s; return enterApp(); } } catch (e) {}
+  const a = await readAuth();
+  if (a) { S.auth = a; $('#loginRepo').textContent = `${a.owner}/${a.repo} kanal yönetimi`; show('#vLogin'); $('#lpw').focus(); }
+  else { show('#vSetup'); $('#sOwner').focus(); }
 }
 
-$('#tb').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const i = +b.dataset.i, a = b.dataset.a, ch = data.channels;
-  if (a === 'tog') { ch[i].enabled = b.checked; setDirty(true); render(); return; }
-  if (a === 'up' && i > 0) { [ch[i - 1], ch[i]] = [ch[i], ch[i - 1]]; setDirty(true); render(); }
-  if (a === 'down' && i < ch.length - 1) { [ch[i + 1], ch[i]] = [ch[i], ch[i + 1]]; setDirty(true); render(); }
-  if (a === 'edit') openEdit(i);
-  if (a === 'play') openPlay(ch[i]);
-  if (a === 'del') {
-    if (b.dataset.sure) { ch.splice(i, 1); setDirty(true); render(); }
-    else { b.dataset.sure = 1; b.textContent = 'Emin misin?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Sil'; } }, 3000); }
+/* giriş */
+let fails = 0, lockUntil = 0;
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (Date.now() < lockUntil) { $('#lerr').textContent = `Çok fazla hatalı deneme. ${Math.ceil((lockUntil - Date.now()) / 1000)} sn bekle.`; return; }
+  $('#lbtn').disabled = true; $('#lbtn').textContent = 'Kontrol ediliyor…'; $('#lerr').textContent = '';
+  try {
+    S.cfg = await unseal(S.auth, $('#lpw').value);
+    ss.set(SS_SES, JSON.stringify(S.cfg)); fails = 0; $('#lpw').value = '';
+    await enterApp();
+  } catch (err) {
+    fails++; if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; }
+    $('#lerr').textContent = 'Şifre yanlış.';
+  }
+  $('#lbtn').disabled = false; $('#lbtn').textContent = 'Giriş yap';
+});
+$('#resetLink').addEventListener('click', () => { if (S.auth) { $('#sOwner').value = S.auth.owner; $('#sRepo').value = S.auth.repo; $('#sBranch').value = S.auth.branch; } show('#vSetup'); $('#sToken').focus(); });
+
+/* kurulum */
+$('#setupForm').addEventListener('submit', async e => {
+  e.preventDefault(); const er = $('#serr'); er.textContent = '';
+  const cfg = {owner:$('#sOwner').value.trim(), repo:$('#sRepo').value.trim(), branch:$('#sBranch').value.trim() || 'main', token:$('#sToken').value.trim()};
+  const p1 = $('#sPw').value, p2 = $('#sPw2').value;
+  if (p1.length < 10) { er.textContent = 'Şifre en az 10 karakter olmalı.'; return; }
+  if (p1 !== p2) { er.textContent = 'Şifreler aynı değil.'; return; }
+  $('#sbtn').disabled = true; $('#sbtn').textContent = 'GitHub kontrol ediliyor…';
+  try {
+    const r = await gh('', {}, cfg);
+    if (r.status === 401) throw new Error('Token geçersiz ya da süresi dolmuş.');
+    if (r.status === 404) throw new Error('Repo bulunamadı ya da token bu repoya erişemiyor. Kullanıcı adı ve repo adını kontrol et.');
+    if (!r.ok) throw new Error('GitHub hatası: ' + r.status);
+    const j = await r.json();
+    if (j.permissions && !j.permissions.push) throw new Error('Token\'ın bu repoya yazma izni yok (Contents: Read and write).');
+    cfg.owner = j.owner.login; cfg.repo = j.name;
+    $('#sbtn').textContent = 'Şifreleniyor…';
+    const a = await seal(cfg, p1);
+    const w = await putFile(AUTH_FILE, JSON.stringify(a, null, 1) + '\n', 'Panel giriş bilgisi güncellendi', await getSha(AUTH_FILE, cfg), cfg);
+    if (!w.ok) throw new Error('panel-auth.json kaydedilemedi (' + w.status + ').');
+    ls.set(LS_AUTH, JSON.stringify(a)); S.auth = a; S.cfg = cfg; ss.set(SS_SES, JSON.stringify(cfg));
+    $('#sToken').value = $('#sPw').value = $('#sPw2').value = '';
+    await enterApp(); toast('Kurulum tamam. Bundan sonra sadece şifrenle giriş yapacaksın.', 4000);
+  } catch (err) { er.textContent = err.message; }
+  $('#sbtn').disabled = false; $('#sbtn').textContent = 'Kur ve giriş yap';
+});
+
+/* ---------- uygulama ---------- */
+async function enterApp(){
+  show('#vApp');
+  const {owner, repo, branch} = S.cfg;
+  $('#repoTag').textContent = `${owner}/${repo} · ${branch}`;
+  $('#uPages').textContent = `https://${owner.toLowerCase()}.github.io/${repo}/playlist.m3u`;
+  $('#uRaw').textContent = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/playlist.m3u`;
+  $('#actLink').href = `https://github.com/${owner}/${repo}/actions`;
+  try { await loadData(); } catch (e) {
+    if (e.auth) { ss.del(SS_SES); toast(e.message, 6000); const a = await readAuth(); if (a) { S.auth = a; show('#vLogin'); } else show('#vSetup'); return; }
+    toast(e.message, 5000);
+  }
+  checkRun();
+}
+async function loadData(){
+  const r = await gh(`contents/channels.json?ref=${encodeURIComponent(S.cfg.branch)}`);
+  if (r.status === 401) { const e = new Error('Token geçersiz ya da süresi dolmuş. Ayarlar\'dan ya da "Yeniden kur" ile yeni token gir.'); e.auth = true; throw e; }
+  if (r.status === 404) { S.data = {epg:'', channels:[]}; S.sha = null; }
+  else if (!r.ok) throw new Error('Kanal listesi okunamadı (' + r.status + ').');
+  else {
+    const j = await r.json(); S.sha = j.sha;
+    let d = JSON.parse(dec.decode(unb64(j.content)));
+    if (Array.isArray(d)) d = {epg:'', channels:d};
+    d.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
+    S.data = {epg:d.epg || '', channels:d.channels};
+  }
+  const s = await gh(`contents/status.json?ref=${encodeURIComponent(S.cfg.branch)}`, {headers:{Accept:'application/vnd.github.raw+json'}});
+  S.status = {results:{}};
+  if (s.ok) { try { S.status = await s.json(); } catch (e) {} }
+  S.saved = JSON.stringify(S.data); S.hist = []; S.sel.clear();
+  $('#epg').value = S.data.epg;
+  renderAll();
+}
+
+/* durum ve geçmiş */
+const isDirty = () => JSON.stringify(S.data) !== S.saved;
+function change(fn){ S.hist.push(JSON.stringify(S.data)); if (S.hist.length > 40) S.hist.shift(); fn(); renderAll(); }
+function undo(){ if (!S.hist.length) return; S.data = JSON.parse(S.hist.pop()); $('#epg').value = S.data.epg; renderAll(); toast('Geri alındı'); }
+function syncBar(){ const d = isDirty(); $('#chg').classList.toggle('hide', !d); $('#saveBtn').disabled = !d; $('#undoBtn').disabled = !S.hist.length; }
+
+/* ---------- render ---------- */
+const groupsOf = () => { const o = []; S.data.channels.forEach(c => { if (!o.includes(c.group)) o.push(c.group); }); return o; };
+const stOf = c => { const r = S.status.results || {}; return c.id in r ? (r[c.id] ? 'ok' : 'bad') : 'none'; };
+function filtered(){
+  const q = $('#q').value.trim().toLocaleLowerCase('tr'), g = $('#fg').value, st = $('#fs').value;
+  return S.data.channels.filter(c => {
+    if (g && c.group !== g) return false;
+    if (q && !((c.name || '').toLocaleLowerCase('tr').includes(q) || (c.url || '').toLowerCase().includes(q))) return false;
+    if (st === 'on' && !c.enabled) return false;
+    if (st === 'offl' && c.enabled) return false;
+    if (['ok','bad','none'].includes(st) && stOf(c) !== st) return false;
+    return true;
+  });
+}
+const isFiltered = () => !!($('#q').value.trim() || $('#fg').value || $('#fs').value);
+
+function renderAll(){ renderStats(); renderFilters(); renderRows(); renderGroups(); renderPl(); syncBar(); }
+function renderStats(){
+  const ch = S.data.channels;
+  $('#sAll').textContent = ch.length; $('#sOn').textContent = ch.filter(c => c.enabled).length;
+  $('#sOk').textContent = ch.filter(c => c.enabled && stOf(c) === 'ok').length;
+  $('#sBad').textContent = ch.filter(c => c.enabled && stOf(c) === 'bad').length;
+  $('#nCh').textContent = ch.length; $('#nGr').textContent = groupsOf().length;
+  $$('.stat').forEach(b => b.classList.toggle('on', b.dataset.st === $('#fs').value && b.dataset.st !== ''));
+}
+function renderFilters(){
+  const gs = groupsOf(), cur = $('#fg').value;
+  $('#fg').innerHTML = '<option value="">Tüm gruplar</option>' + gs.map(g => `<option${g === cur ? ' selected' : ''}>${esc(g)}</option>`).join('');
+  $('#dlG').innerHTML = gs.map(g => `<option value="${esc(g)}">`).join('');
+  const opts = gs.map(g => `<option>${esc(g)}</option>`).join('');
+  $('#bulkG').innerHTML = '<option value="">Gruba taşı…</option>' + opts + '<option value="__new">+ Yeni grup</option>';
+  const ig = $('#iGrp').value;
+  $('#iGrp').innerHTML = '<option value="">Kaynaktaki grubu kullan</option>' + gs.map(g => `<option${g === ig ? ' selected' : ''}>${esc(g)}</option>`).join('') + (gs.includes('Ulusal') ? '' : '<option value="Ulusal">Ulusal</option>');
+}
+const ICON = {
+  play:'<svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>',
+  edit:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  dup:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  grip:'<svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>'
+};
+function renderRows(){
+  const list = filtered(), f = isFiltered(), all = S.data.channels;
+  if (!all.length) {
+    $('#rows').innerHTML = `<div class="emptyBox"><b>Henüz kanal yok</b>"İçe aktar" ile iptv-org'daki Türk kanallarını seçebilir ya da "Kanal ekle" ile elle ekleyebilirsin.</div>`;
+  } else if (!list.length) {
+    $('#rows').innerHTML = `<div class="emptyBox"><b>Sonuç yok</b>Filtreleri temizlemeyi dene.</div>`;
+  } else {
+    $('#rows').innerHTML = list.map(c => {
+      const i = all.indexOf(c), st = stOf(c), num = c.chno || (i + 1);
+      const stT = st === 'ok' ? 'Çalışıyor' : st === 'bad' ? 'Yanıt yok' : '—';
+      return `<div class="ch${c.enabled ? '' : ' off'}${S.sel.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}">
+        <span class="drag${f ? ' dis' : ''}" title="${f ? 'Sıralamak için filtreleri temizle' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
+        <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
+        <span class="num">${esc(num)}</span>
+        <span class="lgc">${c.logo ? `<img class="lg2" src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="lg2"></span>'}</span>
+        <span class="nm"><b>${esc(c.name)}</b><small>${esc(c.url)}</small></span>
+        <span class="grc"><span class="chip">${esc(c.group)}</span></span>
+        <span class="sdc"><span class="sd ${st}"><i></i>${stT}</span></span>
+        <span class="swc"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${c.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label></span>
+        <span class="acts">
+          <button class="g sm" data-a="play" title="Test et" aria-label="Test et">${ICON.play}</button>
+          <button class="g sm" data-a="dup" title="Kopyala" aria-label="Kopyala">${ICON.dup}</button>
+          <button class="g sm" data-a="edit" title="Düzenle" aria-label="Düzenle">${ICON.edit}</button>
+        </span></div>`;
+    }).join('');
+  }
+  sortable.option('disabled', f);
+  const vis = list.map(c => c.id);
+  $('#ckAll').checked = vis.length > 0 && vis.every(id => S.sel.has(id));
+  $('#bulk').classList.toggle('hide', !S.sel.size);
+  $('#bulkN').textContent = S.sel.size + ' kanal seçili';
+  const when = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
+  $('#hint').textContent = `Son link kontrolü: ${when}. Kontrol GitHub'ın yurt dışındaki sunucularından yapılır; Türkiye'ye kısıtlı yayınlar "yanıt yok" görünüp sende çalışabilir.`;
+}
+function renderGroups(){
+  const gs = groupsOf();
+  $('#grl').innerHTML = gs.length ? gs.map((g, i) => {
+    const n = S.data.channels.filter(c => c.group === g), on = n.filter(c => c.enabled).length;
+    return `<div class="gr" data-g="${esc(g)}">
+      <span class="num">${i + 1}</span>
+      <input value="${esc(g)}" data-a="ren" aria-label="Grup adı">
+      <span class="gc mute" style="font-size:13px">${n.length} kanal</span>
+      <span class="go mute" style="font-size:13px">${on} açık</span>
+      <span class="acts">
+        <button class="g sm" data-a="gup" ${i === 0 ? 'disabled' : ''} aria-label="Yukarı">↑</button>
+        <button class="g sm" data-a="gdn" ${i === gs.length - 1 ? 'disabled' : ''} aria-label="Aşağı">↓</button>
+        <button class="g sm" data-a="gon">Hepsini aç</button>
+        <button class="g sm" data-a="goff">Kapat</button>
+      </span></div>`;
+  }).join('') : '<div class="emptyBox"><b>Grup yok</b>Kanal ekledikçe gruplar burada görünür.</div>';
+}
+function renderPl(){
+  $('#kOn').textContent = S.data.channels.filter(c => c.enabled).length + ' kanal';
+  $('#kChk').textContent = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
+}
+
+/* sürükle-bırak */
+const sortable = Sortable.create($('#rows'), {
+  handle:'.drag', animation:150, ghostClass:'ghost',
+  onEnd(ev){
+    if (ev.oldIndex === ev.newIndex) return;
+    change(() => { const a = S.data.channels; const [m] = a.splice(ev.oldIndex, 1); a.splice(ev.newIndex, 0, m); });
   }
 });
 
-// ---------- Düzenle ----------
-function openEdit(i) {
-  editIdx = i;
-  const c = i >= 0 ? data.channels[i] : {name:'', group:'Ulusal', url:'', logo:'', tvg_id:'', opts:[]};
-  $('#editTitle').textContent = i >= 0 ? 'Kanalı düzenle' : 'Yeni kanal';
-  $('#e_name').value = c.name || ''; $('#e_group').value = c.group || ''; $('#e_url').value = c.url || '';
-  $('#e_logo').value = c.logo || ''; $('#e_tvg').value = c.tvg_id || ''; $('#e_opts').value = (c.opts || []).join('\n');
-  $('#edit').showModal(); $('#e_name').focus();
+/* satır olayları */
+const byId = id => S.data.channels.find(c => c.id === id);
+$('#rows').addEventListener('click', e => {
+  const row = e.target.closest('.ch'); if (!row) return;
+  const c = byId(row.dataset.id), a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'play') openPlay(c);
+  else if (a === 'edit') openEdit(c);
+  else if (a === 'dup') change(() => { const i = S.data.channels.indexOf(c); S.data.channels.splice(i + 1, 0, {...c, id:uid(), name:c.name + ' (kopya)', opts:[...c.opts]}); });
+  else if (!a && !e.target.closest('button,input,label,.drag')) openEdit(c);
+});
+$('#rows').addEventListener('change', e => {
+  const row = e.target.closest('.ch'); if (!row) return;
+  const c = byId(row.dataset.id), a = e.target.dataset.a;
+  if (a === 'tog') change(() => c.enabled = e.target.checked);
+  if (a === 'sel') { e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id); renderRows(); }
+});
+$('#ckAll').addEventListener('change', e => { filtered().forEach(c => e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id)); renderRows(); });
+
+/* toplu işlem */
+$('#bulk').addEventListener('click', async e => {
+  const b = e.target.closest('[data-b]')?.dataset.b; if (!b) return;
+  const sel = S.data.channels.filter(c => S.sel.has(c.id));
+  if (b === 'on') change(() => sel.forEach(c => c.enabled = true));
+  if (b === 'off') change(() => sel.forEach(c => c.enabled = false));
+  if (b === 'clr') { S.sel.clear(); renderRows(); }
+  if (b === 'del' && await confirmBox(`${sel.length} kanal silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil')) {
+    change(() => { S.data.channels = S.data.channels.filter(c => !S.sel.has(c.id)); S.sel.clear(); });
+  }
+});
+$('#bulkG').addEventListener('change', e => {
+  let g = e.target.value; e.target.value = ''; if (!g) return;
+  if (g === '__new') { openNewGroup(); return; }
+  const sel = S.data.channels.filter(c => S.sel.has(c.id));
+  change(() => sel.forEach(c => c.group = g)); toast(`${sel.length} kanal "${g}" grubuna taşındı`);
+});
+function openNewGroup(){
+  $('#cTitle').textContent = 'Yeni grup adı';
+  $('#cText').innerHTML = '<input id="ngName" placeholder="Örn. Haber" style="margin-top:8px">';
+  $('#cYes').textContent = 'Taşı';
+  const d = $('#dConfirm'); d.showModal(); setTimeout(() => $('#ngName').focus(), 30);
+  $('#cNo').onclick = () => d.close();
+  $('#cYes').onclick = () => {
+    const g = $('#ngName').value.trim(); d.close(); if (!g) return;
+    const sel = S.data.channels.filter(c => S.sel.has(c.id)); change(() => sel.forEach(c => c.group = g));
+  };
 }
-$('#e_save').addEventListener('click', () => {
-  const name = $('#e_name').value.trim(), url = $('#e_url').value.trim();
-  if (!name || !url) { toast('Kanal adı ve yayın adresi gerekli.'); return; }
-  const v = {name, url, group: $('#e_group').value.trim() || 'Diğer', logo: $('#e_logo').value.trim(), tvg_id: $('#e_tvg').value.trim(),
-             opts: $('#e_opts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#'))};
-  if (editIdx >= 0) Object.assign(data.channels[editIdx], v);
-  else data.channels.push({id: uid(), enabled: true, ...v});
-  $('#edit').close(); setDirty(true); render();
+
+/* gruplar */
+$('#grl').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a, row = e.target.closest('.gr'); if (!a || !row) return;
+  const g = row.dataset.g, gs = groupsOf(), i = gs.indexOf(g);
+  const reorder = order => change(() => { S.data.channels.sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group)); });
+  if (a === 'gup' && i > 0) { [gs[i - 1], gs[i]] = [gs[i], gs[i - 1]]; reorder(gs); }
+  if (a === 'gdn' && i < gs.length - 1) { [gs[i + 1], gs[i]] = [gs[i], gs[i + 1]]; reorder(gs); }
+  if (a === 'gon') change(() => S.data.channels.forEach(c => { if (c.group === g) c.enabled = true; }));
+  if (a === 'goff') change(() => S.data.channels.forEach(c => { if (c.group === g) c.enabled = false; }));
+});
+$('#grl').addEventListener('change', e => {
+  if (e.target.dataset.a !== 'ren') return;
+  const old = e.target.closest('.gr').dataset.g, nu = e.target.value.trim();
+  if (!nu || nu === old) { e.target.value = old; return; }
+  change(() => S.data.channels.forEach(c => { if (c.group === old) c.group = nu; }));
+  toast(`"${old}" grubu "${nu}" oldu`);
 });
 
-// ---------- Test oynatma ----------
-function openPlay(c) {
-  $('#playTitle').textContent = c.name; $('#playMsg').textContent = 'Yükleniyor…';
-  const v = $('#vid');
-  if (hls) { hls.destroy(); hls = null; }
-  $('#play').showModal();
-  const fail = () => { $('#playMsg').textContent = 'Tarayıcıda açılmadı. Bu her zaman ölü link demek değil: bazı yayınlar tarayıcı erişimini (CORS) engeller ama VLC ve IPTV uygulamalarında çalışır.'; };
-  if (window.Hls && Hls.isSupported()) {
-    hls = new Hls(); hls.loadSource(c.url); hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => { $('#playMsg').textContent = 'Yayın açıldı.'; v.play().catch(() => {}); });
-    hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
-  } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
-    v.src = c.url; v.onloadedmetadata = () => { $('#playMsg').textContent = 'Yayın açıldı.'; v.play().catch(() => {}); }; v.onerror = fail;
-  } else fail();
+/* ---------- düzenleme ---------- */
+let editing = null, eHls = null;
+function openEdit(c){
+  editing = c || null;
+  const v = c || {name:'', group:$('#fg').value || 'Ulusal', url:'', logo:'', tvg_id:'', chno:'', opts:[]};
+  $('#eTitle').textContent = c ? 'Kanalı düzenle' : 'Yeni kanal';
+  $('#eName').value = v.name; $('#eGroup').value = v.group; $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
+  $('#eTvg').value = v.tvg_id || ''; $('#eChno').value = v.chno || ''; $('#eOpts').value = (v.opts || []).join('\n');
+  $('#eDel').classList.toggle('hide', !c); $('#eVidBox').classList.add('hide');
+  logoPrev(); $('#dEdit').showModal(); $('#eName').focus();
 }
-$('#play').addEventListener('close', () => { const v = $('#vid'); v.pause(); if (hls) { hls.destroy(); hls = null; } v.removeAttribute('src'); v.load(); });
+function logoPrev(){ const u = $('#eLogo').value.trim(), im = $('#eLogoP'); im.style.visibility = u ? 'visible' : 'hidden'; if (u) { im.src = u; im.onerror = () => im.style.visibility = 'hidden'; } }
+$('#eLogo').addEventListener('input', logoPrev);
+$('#eSave').addEventListener('click', () => {
+  const name = $('#eName').value.trim(), url = $('#eUrl').value.trim();
+  if (!name || !url) { toast('Kanal adı ve yayın adresi gerekli.'); return; }
+  if (!/^https?:\/\//i.test(url)) { toast('Yayın adresi http:// ya da https:// ile başlamalı.'); return; }
+  const dupe = S.data.channels.find(c => c.url === url && c !== editing);
+  const v = {name, url, group:$('#eGroup').value.trim() || 'Diğer', logo:$('#eLogo').value.trim(), tvg_id:$('#eTvg').value.trim(),
+             chno:$('#eChno').value.replace(/\D/g, ''), opts:$('#eOpts').value.split('\n').map(s => s.trim()).filter(s => s.startsWith('#'))};
+  change(() => { if (editing) Object.assign(editing, v); else S.data.channels.push({id:uid(), enabled:true, ...v}); });
+  $('#dEdit').close();
+  if (dupe) toast(`Not: "${dupe.name}" aynı adresi kullanıyor.`, 3500);
+});
+$('#eDel').addEventListener('click', async () => {
+  const c = editing; $('#dEdit').close();
+  if (await confirmBox(`"${c.name}" silinsin mi?`, 'Kaydetmeden önce "Geri al" ile geri getirebilirsin.', 'Sil')) change(() => { S.data.channels = S.data.channels.filter(x => x !== c); S.sel.delete(c.id); });
+});
+$('#eTest').addEventListener('click', () => {
+  const u = $('#eUrl').value.trim(); if (!u) return;
+  $('#eVidBox').classList.remove('hide'); eHls = playInto($('#eVid'), u, $('#eVmsg'), eHls);
+});
+$('#dEdit').addEventListener('close', () => { eHls = stopVid($('#eVid'), eHls); });
 
-// ---------- İçe aktarma ----------
-function parseM3U(txt) {
+/* ---------- oynatma ---------- */
+function playInto(v, url, msg, old){
+  stopVid(v, old); msg.textContent = 'Yükleniyor…';
+  const fail = () => msg.textContent = 'Tarayıcıda açılmadı. Bu her zaman ölü link demek değil: bazı yayınlar tarayıcı erişimini (CORS) engeller ama VLC ve IPTV uygulamalarında çalışır.';
+  const ok = () => { msg.textContent = 'Yayın açıldı.'; v.play().catch(() => {}); };
+  if (window.Hls && Hls.isSupported()) {
+    const h = new Hls(); h.loadSource(url); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED, ok); h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
+    return h;
+  }
+  if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; v.onloadedmetadata = ok; v.onerror = fail; return null; }
+  fail(); return null;
+}
+function stopVid(v, h){ v.pause(); if (h) h.destroy(); v.removeAttribute('src'); v.load(); return null; }
+let pHls = null;
+function openPlay(c){ $('#pTitle').textContent = c.name; $('#dPlay').showModal(); pHls = playInto($('#pVid'), c.url, $('#pMsg'), pHls); }
+$('#dPlay').addEventListener('close', () => { pHls = stopVid($('#pVid'), pHls); });
+
+/* ---------- içe aktarma ---------- */
+let imp = [], impTab = 'org';
+function parseM3U(txt){
   const out = []; let cur = null;
   for (const raw of txt.split(/\r?\n/)) {
     const l = raw.trim(); if (!l) continue;
     if (l.startsWith('#EXTINF')) {
-      const attr = k => (l.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
+      const at = k => (l.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
       const ci = l.lastIndexOf(',');
-      cur = {name: ci >= 0 ? l.slice(ci + 1).trim() : 'Kanal', tvg_id: attr('tvg-id'), logo: attr('tvg-logo'), group: attr('group-title').split(';')[0] || 'Diğer', opts: []};
+      cur = {name:ci >= 0 ? l.slice(ci + 1).trim() : 'Kanal', tvg_id:at('tvg-id'), logo:at('tvg-logo'), chno:at('tvg-chno'), group:(at('group-title').split(';')[0] || 'Diğer').trim(), opts:[]};
     } else if (l.startsWith('#EXTVLCOPT') && cur) cur.opts.push(l);
     else if (!l.startsWith('#') && cur) { cur.url = l; out.push(cur); cur = null; }
   }
   return out;
 }
-function renderImp() {
-  const q = $('#iq').value.trim().toLocaleLowerCase('tr');
-  const have = new Set(data.channels.map(c => c.url));
-  $('#ilist').innerHTML = impItems.map((c, i) => {
+function renderImp(){
+  const q = $('#iq').value.trim().toLocaleLowerCase('tr'), have = new Set(S.data.channels.map(c => c.url));
+  $('#ilist').innerHTML = imp.map((c, i) => {
     if (q && !c.name.toLocaleLowerCase('tr').includes(q)) return '';
-    const dup = have.has(c.url);
-    return `<label><input type="checkbox" data-ii="${i}" ${c._sel ? 'checked' : ''} ${dup ? 'disabled' : ''}><span style="flex:1">${esc(c.name)}</span><span class="tag">${dup ? 'Zaten var' : esc(c.group)}</span></label>`;
+    const d = have.has(c.url);
+    return `<label><input type="checkbox" class="ck" data-ii="${i}" ${c._s ? 'checked' : ''} ${d ? 'disabled' : ''}>${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span style="width:36px"></span>'}<span style="flex:1">${esc(c.name)}</span><span class="chip">${d ? 'Zaten var' : esc(c.group)}</span></label>`;
   }).join('');
-  $('#iinfo').textContent = `${impItems.length} kanal bulundu, ${impItems.filter(c => c._sel).length} seçili.`;
+  impInfo();
 }
-$('#ilist').addEventListener('change', e => { const i = e.target.dataset.ii; if (i != null) { impItems[i]._sel = e.target.checked; $('#iinfo').textContent = `${impItems.length} kanal bulundu, ${impItems.filter(c => c._sel).length} seçili.`; } });
+const impInfo = () => $('#iInfo').textContent = imp.length ? `${imp.length} kanal bulundu, ${imp.filter(c => c._s).length} seçili.` : '';
+async function loadOrg(){
+  imp = []; renderImp(); $('#iInfo').textContent = 'iptv-org listesi indiriliyor…';
+  try { const r = await fetch('https://iptv-org.github.io/iptv/countries/tr.m3u'); imp = parseM3U(await r.text()); renderImp(); }
+  catch (e) { $('#iInfo').textContent = 'Liste indirilemedi: ' + e.message; }
+}
+function setImpTab(t){
+  impTab = t; $$('[data-it]').forEach(b => b.classList.toggle('on', b.dataset.it === t));
+  $('#iUrlBox').classList.toggle('hide', t !== 'url'); $('#iTxtBox').classList.toggle('hide', t !== 'txt');
+  imp = []; renderImp();
+  if (t === 'org') loadOrg();
+}
+$$('[data-it]').forEach(b => b.addEventListener('click', () => setImpTab(b.dataset.it)));
+$('#impBtn').addEventListener('click', () => { $('#iq').value = ''; $('#dImp').showModal(); setImpTab('org'); });
+$('#iUrlGo').addEventListener('click', async () => {
+  const u = $('#iUrl').value.trim(); if (!u) return; $('#iInfo').textContent = 'Okunuyor…';
+  try { const r = await fetch(u); imp = parseM3U(await r.text()); renderImp(); if (!imp.length) $('#iInfo').textContent = 'Bu adreste kanal bulunamadı.'; }
+  catch (e) { $('#iInfo').textContent = 'Adres okunamadı. Sunucu tarayıcı erişimine izin vermiyor olabilir; içeriği "M3U yapıştır" sekmesine yapıştırmayı dene.'; }
+});
+$('#iTxtGo').addEventListener('click', () => { imp = parseM3U($('#iTxt').value); imp.forEach(c => c._s = true); renderImp(); });
 $('#iq').addEventListener('input', renderImp);
-$('#iall').addEventListener('click', () => { $('#ilist').querySelectorAll('input:not(:disabled)').forEach(x => impItems[x.dataset.ii]._sel = true); renderImp(); });
-$('#inone').addEventListener('click', () => { impItems.forEach(c => c._sel = false); renderImp(); });
-$('#iadd').addEventListener('click', () => {
-  const sel = impItems.filter(c => c._sel); if (!sel.length) { toast('Hiç kanal seçmedin.'); return; }
-  sel.forEach(({_sel, ...c}) => data.channels.push({id: uid(), enabled: true, ...c}));
-  $('#imp').close(); setDirty(true); render(); toast(sel.length + ' kanal eklendi. Kaydetmeyi unutma.');
+$('#ilist').addEventListener('change', e => { const i = e.target.dataset.ii; if (i != null) { imp[i]._s = e.target.checked; impInfo(); } });
+$('#iAll').addEventListener('click', () => { $$('#ilist input:not(:disabled)').forEach(x => imp[x.dataset.ii]._s = true); renderImp(); });
+$('#iNone').addEventListener('click', () => { imp.forEach(c => c._s = false); renderImp(); });
+$('#iAdd').addEventListener('click', () => {
+  const sel = imp.filter(c => c._s); if (!sel.length) { toast('Hiç kanal seçmedin.'); return; }
+  const g = $('#iGrp').value;
+  change(() => sel.forEach(({_s, ...c}) => S.data.channels.push({...c, id:uid(), enabled:true, group:g || c.group})));
+  $('#dImp').close(); toast(`${sel.length} kanal eklendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4000);
 });
-$('#importBtn').addEventListener('click', async () => {
-  $('#impTitle').textContent = "iptv-org Türkiye listesi"; $('#pasteBox').hidden = true; impItems = []; $('#iq').value = ''; renderImp();
-  $('#iinfo').textContent = 'Liste indiriliyor…'; $('#imp').showModal();
-  try {
-    const r = await fetch('https://iptv-org.github.io/iptv/countries/tr.m3u');
-    impItems = parseM3U(await r.text()); renderImp();
-  } catch (e) { $('#iinfo').textContent = 'Liste indirilemedi: ' + e.message; }
-});
-$('#pasteBtn').addEventListener('click', () => {
-  $('#impTitle').textContent = 'M3U yapıştır'; $('#pasteBox').hidden = false; $('#pasteTxt').value = ''; impItems = []; $('#iq').value = ''; renderImp();
-  $('#imp').showModal(); $('#pasteTxt').focus();
-});
-$('#parseBtn').addEventListener('click', () => { impItems = parseM3U($('#pasteTxt').value); impItems.forEach(c => c._sel = true); renderImp(); });
 
-// ---------- Genel ----------
-document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+/* ---------- dışa aktarma ---------- */
+function buildM3U(){
+  const q = s => String(s || '').replace(/"/g, "'");
+  const L = [S.data.epg ? `#EXTM3U url-tvg="${q(S.data.epg)}"` : '#EXTM3U'];
+  S.data.channels.filter(c => c.enabled && c.url).forEach(c => {
+    L.push(`#EXTINF:-1 tvg-id="${q(c.tvg_id)}"${c.chno ? ` tvg-chno="${q(c.chno)}"` : ''} tvg-logo="${q(c.logo)}" group-title="${q(c.group)}",${c.name}`);
+    (c.opts || []).forEach(o => L.push(o)); L.push(c.url);
+  });
+  return L.join('\n') + '\n';
+}
+$('#expBtn').addEventListener('click', () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buildM3U()], {type:'audio/x-mpegurl'}));
+  a.download = 'playlist.m3u'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+/* ---------- kaydet ---------- */
+async function save(){
+  if (!isDirty()) return;
+  $('#saveBtn').disabled = true; $('#saveBtn').lastChild.textContent = 'Kaydediliyor…';
+  try {
+    const r = await putFile('channels.json', JSON.stringify(S.data, null, 2) + '\n', 'Panelden kanal listesi güncellendi', S.sha);
+    if (r.status === 409 || r.status === 422) {
+      S.sha = await getSha('channels.json');
+      const r2 = await putFile('channels.json', JSON.stringify(S.data, null, 2) + '\n', 'Panelden kanal listesi güncellendi', S.sha);
+      if (!r2.ok) throw new Error('Kaydedilemedi (' + r2.status + ').');
+      S.sha = (await r2.json()).content.sha;
+    } else if (r.status === 401) throw new Error('Token geçersiz ya da süresi dolmuş. Ayarlar → Token\'ı yenile.');
+    else if (!r.ok) throw new Error('Kaydedilemedi (' + r.status + '). Token\'ın Contents yazma izni var mı?');
+    else S.sha = (await r.json()).content.sha;
+    S.saved = JSON.stringify(S.data); S.hist = [];
+    toast('Kaydedildi. Playlist birkaç dakika içinde güncellenecek.', 3500);
+    setTimeout(checkRun, 4000);
+  } catch (e) { toast(e.message, 5000); }
+  $('#saveBtn').lastChild.textContent = 'Kaydet ve yayınla'; syncBar();
+}
+$('#saveBtn').addEventListener('click', save);
+$('#undoBtn').addEventListener('click', undo);
+
+/* ---------- Actions durumu ---------- */
+async function checkRun(){
+  clearTimeout(S.poll);
+  try {
+    const r = await gh(`actions/runs?per_page=1&branch=${encodeURIComponent(S.cfg.branch)}`);
+    if (!r.ok) throw 0;
+    const run = (await r.json()).workflow_runs?.[0];
+    const p = $('#runPill'); p.className = 'pill';
+    if (!run) { $('#runTxt').textContent = 'Henüz yayın işlemi yok'; $('#kRun').textContent = 'Henüz yok'; return; }
+    const t = new Date(run.updated_at).toLocaleString('tr-TR');
+    if (run.status !== 'completed') {
+      p.classList.add('run'); $('#runTxt').textContent = 'Playlist hazırlanıyor…'; $('#kRun').textContent = 'Çalışıyor (' + t + ')';
+      S.poll = setTimeout(checkRun, 7000);
+    } else if (run.conclusion === 'success') {
+      p.classList.add('ok'); $('#runTxt').textContent = 'Playlist güncel'; $('#kRun').textContent = 'Başarılı, ' + t;
+      if (S.lastRun && S.lastRun !== run.id) refreshStatus();
+    } else {
+      p.classList.add('bad'); $('#runTxt').textContent = 'Son işlem hata verdi'; $('#kRun').innerHTML = `Hata, ${esc(t)} · <a href="${esc(run.html_url)}" target="_blank" rel="noopener" style="color:var(--acc2)">ayrıntı</a>`;
+    }
+    S.lastRun = run.id;
+  } catch (e) { $('#runTxt').textContent = 'Durum alınamadı'; }
+}
+async function refreshStatus(){
+  const s = await gh(`contents/status.json?ref=${encodeURIComponent(S.cfg.branch)}`, {headers:{Accept:'application/vnd.github.raw+json'}});
+  if (s.ok) { try { S.status = await s.json(); renderAll(); toast('Link kontrol sonuçları güncellendi'); } catch (e) {} }
+}
+$('#runPill').addEventListener('click', checkRun);
+$('#runBtn').addEventListener('click', async () => {
+  const r = await gh('actions/workflows/build.yml/dispatches', {method:'POST', body:JSON.stringify({ref:S.cfg.branch})});
+  if (r.status === 204) { toast('Link kontrolü başlatıldı.'); setTimeout(checkRun, 4000); }
+  else toast('Başlatılamadı (' + r.status + '). Token\'ın Actions yazma izni var mı?', 4500);
+});
+
+/* ---------- ayarlar ---------- */
+$('#epg').addEventListener('change', () => change(() => S.data.epg = $('#epg').value.trim()));
+async function reseal(cfg, pw){
+  const a = await seal(cfg, pw);
+  const w = await putFile(AUTH_FILE, JSON.stringify(a, null, 1) + '\n', 'Panel giriş bilgisi güncellendi', await getSha(AUTH_FILE, cfg), cfg);
+  if (!w.ok) throw new Error('Kaydedilemedi (' + w.status + ').');
+  ls.set(LS_AUTH, JSON.stringify(a)); S.auth = a;
+}
+$('#pwBtn').addEventListener('click', async () => {
+  const p1 = $('#np1').value, p2 = $('#np2').value;
+  if (p1.length < 10) return toast('Şifre en az 10 karakter olmalı.');
+  if (p1 !== p2) return toast('Şifreler aynı değil.');
+  try { await reseal(S.cfg, p1); $('#np1').value = $('#np2').value = ''; toast('Şifre değişti. Diğer cihazlarda birkaç dakika içinde geçerli olur.', 4000); }
+  catch (e) { toast(e.message, 4000); }
+});
+$('#tokBtn').addEventListener('click', async () => {
+  const t = $('#ntok').value.trim(); if (!t) return;
+  const cfg = {...S.cfg, token:t};
+  const r = await gh('', {}, cfg);
+  if (!r.ok) return toast('Bu token repoya erişemiyor (' + r.status + ').', 4000);
+  const pw = await askPw(); if (!pw) return;
+  try { await unseal(S.auth, pw); } catch (e) { return toast('Panel şifresi yanlış.'); }
+  try { await reseal(cfg, pw); S.cfg = cfg; ss.set(SS_SES, JSON.stringify(cfg)); $('#ntok').value = ''; toast('Token güncellendi.'); }
+  catch (e) { toast(e.message, 4000); }
+});
+function askPw(){
+  return new Promise(res => {
+    $('#cTitle').textContent = 'Panel şifren'; $('#cText').innerHTML = '<input id="apw" type="password" style="margin-top:8px" autocomplete="current-password">';
+    $('#cYes').textContent = 'Onayla'; const d = $('#dConfirm'); d.showModal(); setTimeout(() => $('#apw').focus(), 30);
+    let v = null; $('#cYes').onclick = () => { v = $('#apw').value; d.close(); }; $('#cNo').onclick = () => d.close();
+    d.onclose = () => res(v);
+  });
+}
+$('#forgetBtn').addEventListener('click', async () => {
+  if (!await confirmBox('Bu cihazdaki bilgiler silinsin mi?', 'Çıkış yapılır. Tekrar girişte şifre sorulur.', 'Sil')) return;
+  ls.del(LS_AUTH); ss.del(SS_SES); location.reload();
+});
+$('#logoutBtn').addEventListener('click', async () => {
+  if (isDirty() && !await confirmBox('Kaydedilmemiş değişiklikler var', 'Çıkış yaparsan kaybolacaklar.', 'Yine de çık')) return;
+  ss.del(SS_SES); S.data = {epg:'', channels:[]}; S.saved = JSON.stringify(S.data); location.reload();
+});
+$('#themeBtn').addEventListener('click', () => { const l = document.documentElement.classList.toggle('light'); ls.set(LS_THEME, l ? 'light' : 'dark'); });
+
+/* ---------- gezinme ---------- */
+const TITLES = {ch:'Kanallar', gr:'Gruplar', pl:'Playlist linki', st:'Ayarlar'}, PANES = {ch:'#pCh', gr:'#pGr', pl:'#pPl', st:'#pSt'};
+function go(v){
+  S.view = v; $('#title').textContent = TITLES[v];
+  Object.entries(PANES).forEach(([k, p]) => $(p).classList.toggle('hide', k !== v));
+  $$('.nav[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#side').classList.remove('open');
+  if (v === 'pl') checkRun();
+}
+$$('.nav[data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+$('#menuBtn').addEventListener('click', () => $('#side').classList.toggle('open'));
+$$('.stat').forEach(b => b.addEventListener('click', () => { $('#fs').value = $('#fs').value === b.dataset.st ? '' : b.dataset.st; renderStats(); renderRows(); }));
+$('#q').addEventListener('input', renderRows);
+$('#fg').addEventListener('change', renderRows);
+$('#fs').addEventListener('change', () => { renderStats(); renderRows(); });
+$('#addBtn').addEventListener('click', () => openEdit(null));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); toast('Kopyalandı'); } catch (e) { toast('Kopyalanamadı, elle seç.'); }
 }));
-$('#q').addEventListener('input', render);
-$('#gf').addEventListener('change', render);
-$('#epg').addEventListener('input', () => setDirty(true));
-$('#addBtn').addEventListener('click', () => openEdit(-1));
-$('#saveBtn').addEventListener('click', save);
-$('#reloadBtn').addEventListener('click', () => { if (dirty && !$('#reloadBtn').dataset.sure) { $('#reloadBtn').dataset.sure = 1; $('#reloadBtn').textContent = 'Değişiklikler gidecek, tekrar bas'; return; } delete $('#reloadBtn').dataset.sure; $('#reloadBtn').textContent = 'Yenile'; loadAll().catch(e => toast(e.message, 4000)); });
-$('#runBtn').addEventListener('click', async () => {
-  const r = await gh('actions/workflows/build.yml/dispatches', {method:'POST', body: JSON.stringify({ref: cfg.branch})});
-  toast(r.status === 204 ? 'Kontrol başlatıldı. 1–2 dakika sonra Yenile’ye bas.' : 'Başlatılamadı (' + r.status + '). Token’ın Actions yazma izni var mı?', 4500);
+document.addEventListener('keydown', e => {
+  if ($('#vApp').classList.contains('hide') || document.querySelector('dialog[open]')) return;
+  const k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey;
+  if (mod && k === 's') { e.preventDefault(); save(); }
+  else if (mod && k === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+  else if (k === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); go('ch'); $('#q').focus(); }
 });
-$('#connBtn').addEventListener('click', () => {
-  cfg = {owner: $('#owner').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main', token: $('#token').value.trim()};
-  if (!cfg.owner || !cfg.repo || !cfg.token) { toast('Kullanıcı adı, repo ve token gerekli.'); return; }
-  try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
-  loadAll().catch(e => { $('#connInfo').textContent = 'Bağlanamadı'; toast(e.message, 4500); });
-});
-$('#forgetBtn').addEventListener('click', () => { cfg.token = ''; $('#token').value = ''; try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} toast('Token silindi.'); });
-window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (S.cfg && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
-$('#owner').value = cfg.owner; $('#repo').value = cfg.repo; $('#branch').value = cfg.branch; $('#token').value = cfg.token;
-if (cfg.owner && cfg.repo && cfg.token) loadAll().catch(e => { $('#connInfo').textContent = 'Bağlanamadı'; toast(e.message, 4500); });
+boot();
 }
 </script>
 </body>
