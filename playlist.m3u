@@ -67,3 +67,5 @@ https://corestream.siteyaptim.live/trt-spor/index.m3u8
 https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
 #EXTINF:-1 tvg-id="TRTTurk.tr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" group-title="Undefined",TRT Turk (720p)
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://www.hdfilmcehennemi.nl/images/list/poster/the-odyssey@2x.webp" tvg-type="movie" group-title="Filmler | Aksiyon",The Odyssey (2026)
+https://www.hdfilmcehennemi.nl/images/list/poster/the-odyssey@2x.webp
