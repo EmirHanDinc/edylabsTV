@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:28:48+00:00",
+ "updated": "2026-12-13T16:23:40+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -8,7 +8,7 @@
   "15xr75nj": true,
   "0vwi2utq": true,
   "7iicgt4o": true,
-  "ca91clk9": true,
+  "ca91clk9": false,
   "kvcmdt68": true,
   "jj9hcutw": false,
   "iuzsea1n": false,
@@ -48,7 +48,7 @@
   "capbgwhp": {
    "ok": true,
    "code": "ok",
-   "ms": 16548,
+   "ms": 12796,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -57,7 +57,7 @@
   "wu9ppho6": {
    "ok": true,
    "code": "ok",
-   "ms": 11502,
+   "ms": 14609,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -66,7 +66,7 @@
   "bnaqos9v": {
    "ok": true,
    "code": "ok",
-   "ms": 7149,
+   "ms": 7609,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -75,7 +75,7 @@
   "onx4npv8": {
    "ok": true,
    "code": "ok",
-   "ms": 11454,
+   "ms": 12872,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -84,14 +84,14 @@
   "15xr75nj": {
    "ok": true,
    "code": "ok",
-   "ms": 20876,
+   "ms": 21404,
    "index": 0,
    "primary": "ok"
   },
   "0vwi2utq": {
    "ok": true,
    "code": "ok",
-   "ms": 11615,
+   "ms": 12388,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -100,24 +100,24 @@
   "7iicgt4o": {
    "ok": true,
    "code": "ok",
-   "ms": 7141,
+   "ms": 7593,
    "res": "1080p",
    "variants": 1,
    "index": 0,
    "primary": "ok"
   },
   "ca91clk9": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10502,
+   "ok": false,
+   "code": "frozen",
+   "ms": 10934,
    "variants": 5,
    "index": 0,
-   "primary": "ok"
+   "primary": "frozen"
   },
   "kvcmdt68": {
    "ok": true,
    "code": "ok",
-   "ms": 10191,
+   "ms": 10703,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -126,7 +126,7 @@
   "jj9hcutw": {
    "ok": false,
    "code": "timeout",
-   "ms": 11323,
+   "ms": 11782,
    "res": "720p",
    "variants": 3,
    "detail": "The read operation timed out",
@@ -136,7 +136,7 @@
   "iuzsea1n": {
    "ok": false,
    "code": "segment_400",
-   "ms": 1470,
+   "ms": 2606,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -145,7 +145,7 @@
   "pu9fhsyl": {
    "ok": true,
    "code": "ok",
-   "ms": 11819,
+   "ms": 12696,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -154,21 +154,21 @@
   "coil5zgs": {
    "ok": true,
    "code": "ok",
-   "ms": 19143,
+   "ms": 14521,
    "index": 0,
    "primary": "ok"
   },
   "6g6d7vzq": {
    "ok": true,
    "code": "ok",
-   "ms": 10324,
+   "ms": 12162,
    "index": 0,
    "primary": "ok"
   },
   "u6wtt00b": {
    "ok": false,
    "code": "segment_400",
-   "ms": 1242,
+   "ms": 2358,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -177,7 +177,7 @@
   "n1o2abkq": {
    "ok": true,
    "code": "ok",
-   "ms": 8263,
+   "ms": 8833,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -186,7 +186,7 @@
   "u1pd95xo": {
    "ok": true,
    "code": "ok",
-   "ms": 8738,
+   "ms": 9218,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -195,7 +195,7 @@
   "xkivkug2": {
    "ok": true,
    "code": "ok",
-   "ms": 8727,
+   "ms": 7583,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -204,7 +204,7 @@
   "t8xt8bh2": {
    "ok": true,
    "code": "ok",
-   "ms": 7499,
+   "ms": 8012,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -213,7 +213,7 @@
   "uly1zdso": {
    "ok": true,
    "code": "ok",
-   "ms": 8500,
+   "ms": 8527,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -222,7 +222,7 @@
   "vqv261ac": {
    "ok": true,
    "code": "ok",
-   "ms": 8449,
+   "ms": 9759,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -231,14 +231,14 @@
   "anmo33fs": {
    "ok": false,
    "code": "http_403",
-   "ms": 241,
+   "ms": 30,
    "index": 0,
    "primary": "http_403"
   },
   "u621r1eu": {
    "ok": true,
    "code": "ok",
-   "ms": 12398,
+   "ms": 13746,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -247,21 +247,21 @@
   "3z0kafzp": {
    "ok": false,
    "code": "http_401",
-   "ms": 391,
+   "ms": 651,
    "index": 0,
    "primary": "http_401"
   },
   "681c4b4e": {
    "ok": false,
    "code": "http_401",
-   "ms": 347,
+   "ms": 492,
    "index": 0,
    "primary": "http_401"
   },
   "fpejo47n": {
    "ok": true,
    "code": "ok",
-   "ms": 10573,
+   "ms": 11733,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -270,14 +270,14 @@
   "0vtz362b": {
    "ok": false,
    "code": "http_401",
-   "ms": 377,
+   "ms": 492,
    "index": 0,
    "primary": "http_401"
   },
   "qqxehu41": {
    "ok": true,
    "code": "ok",
-   "ms": 10169,
+   "ms": 10462,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -286,7 +286,7 @@
   "77utny0s": {
    "ok": false,
    "code": "segment_401",
-   "ms": 1129,
+   "ms": 1480,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -295,7 +295,7 @@
   "93m7764j": {
    "ok": true,
    "code": "ok",
-   "ms": 11147,
+   "ms": 12340,
    "res": "720p",
    "variants": 3,
    "index": 0,
@@ -304,21 +304,21 @@
   "upao22w4": {
    "ok": true,
    "code": "ok",
-   "ms": 10008,
+   "ms": 10242,
    "index": 0,
    "primary": "ok"
   },
   "gl69bz96": {
    "ok": false,
    "code": "http_403",
-   "ms": 86,
+   "ms": 38,
    "index": 0,
    "primary": "http_403"
   },
   "y4u55x3i": {
    "ok": true,
    "code": "ok",
-   "ms": 7925,
+   "ms": 11008,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -327,35 +327,26 @@
   "86eaxv4p": {
    "ok": false,
    "code": "http_403",
-   "ms": 100,
+   "ms": 72,
    "index": 0,
    "primary": "http_403"
   },
   "a9v6cubc": {
    "ok": false,
    "code": "http_429",
-   "ms": 80,
+   "ms": 41,
    "index": 0,
    "primary": "http_429"
   },
   "8t8g9g53": {
    "ok": false,
    "code": "http_429",
-   "ms": 50,
+   "ms": 42,
    "index": 0,
    "primary": "http_429"
   }
  },
- "found": {
-  "jj9hcutw": {
-   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8",
-   "opts": [],
-   "name": "NOW (720p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": null,
-   "at": "2026-12-13T14:28:48+00:00"
-  }
- },
+ "found": {},
  "link_sources": [
   {
    "url": "https://iptv-org.github.io/iptv/countries/tr.m3u",
@@ -369,7 +360,7 @@
   }
  ],
  "epg": {
-  "updated": "2026-12-13T14:28:48+00:00",
+  "updated": "2026-12-13T16:23:40+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
