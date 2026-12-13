@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T20:28:48+00:00",
+ "updated": "2026-12-13T20:43:51+00:00",
  "results": {
-  "capbgwhp": true,
+  "capbgwhp": false,
   "wu9ppho6": true,
   "bnaqos9v": true,
   "onx4npv8": true,
@@ -9,7 +9,7 @@
   "0vwi2utq": true,
   "7iicgt4o": true,
   "ca91clk9": true,
-  "kvcmdt68": true,
+  "kvcmdt68": false,
   "jj9hcutw": false,
   "iuzsea1n": true,
   "pu9fhsyl": true,
@@ -28,7 +28,7 @@
   "681c4b4e": false,
   "fpejo47n": true,
   "0vtz362b": false,
-  "qqxehu41": false,
+  "qqxehu41": true,
   "77utny0s": false,
   "93m7764j": true,
   "upao22w4": true,
@@ -47,18 +47,18 @@
  "active": {},
  "details": {
   "capbgwhp": {
-   "ok": true,
-   "code": "ok",
-   "ms": 12697,
+   "ok": false,
+   "code": "frozen",
+   "ms": 12917,
    "res": "1080p",
    "variants": 4,
    "index": 0,
-   "primary": "ok"
+   "primary": "frozen"
   },
   "wu9ppho6": {
    "ok": true,
    "code": "ok",
-   "ms": 11788,
+   "ms": 12327,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -67,7 +67,7 @@
   "bnaqos9v": {
    "ok": true,
    "code": "ok",
-   "ms": 7425,
+   "ms": 7584,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -76,7 +76,7 @@
   "onx4npv8": {
    "ok": true,
    "code": "ok",
-   "ms": 11858,
+   "ms": 13151,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -85,14 +85,14 @@
   "15xr75nj": {
    "ok": true,
    "code": "ok",
-   "ms": 20677,
+   "ms": 27816,
    "index": 0,
    "primary": "ok"
   },
   "0vwi2utq": {
    "ok": true,
    "code": "ok",
-   "ms": 13315,
+   "ms": 12437,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -101,7 +101,7 @@
   "7iicgt4o": {
    "ok": true,
    "code": "ok",
-   "ms": 7349,
+   "ms": 7549,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -110,24 +110,24 @@
   "ca91clk9": {
    "ok": true,
    "code": "ok",
-   "ms": 10733,
+   "ms": 11813,
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
   "kvcmdt68": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10493,
+   "ok": false,
+   "code": "frozen",
+   "ms": 10887,
    "res": "1080p",
    "variants": 1,
    "index": 0,
-   "primary": "ok"
+   "primary": "frozen"
   },
   "jj9hcutw": {
    "ok": false,
    "code": "timeout",
-   "ms": 11433,
+   "ms": 12372,
    "res": "720p",
    "variants": 3,
    "detail": "The read operation timed out",
@@ -137,7 +137,7 @@
   "iuzsea1n": {
    "ok": true,
    "code": "ok",
-   "ms": 9201,
+   "ms": 10205,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -146,7 +146,7 @@
   "pu9fhsyl": {
    "ok": true,
    "code": "ok",
-   "ms": 12510,
+   "ms": 12909,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -155,21 +155,21 @@
   "coil5zgs": {
    "ok": true,
    "code": "ok",
-   "ms": 11482,
+   "ms": 14430,
    "index": 0,
    "primary": "ok"
   },
   "6g6d7vzq": {
    "ok": true,
    "code": "ok",
-   "ms": 10274,
+   "ms": 10951,
    "index": 0,
    "primary": "ok"
   },
   "u6wtt00b": {
    "ok": false,
    "code": "segment_400",
-   "ms": 1707,
+   "ms": 1886,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -178,7 +178,7 @@
   "n1o2abkq": {
    "ok": true,
    "code": "ok",
-   "ms": 8493,
+   "ms": 8360,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -187,7 +187,7 @@
   "u1pd95xo": {
    "ok": true,
    "code": "ok",
-   "ms": 8625,
+   "ms": 9486,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -196,7 +196,7 @@
   "xkivkug2": {
    "ok": true,
    "code": "ok",
-   "ms": 8379,
+   "ms": 9361,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -205,7 +205,7 @@
   "t8xt8bh2": {
    "ok": true,
    "code": "ok",
-   "ms": 8542,
+   "ms": 8192,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -214,7 +214,7 @@
   "uly1zdso": {
    "ok": true,
    "code": "ok",
-   "ms": 8597,
+   "ms": 10574,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -223,7 +223,7 @@
   "vqv261ac": {
    "ok": true,
    "code": "ok",
-   "ms": 8950,
+   "ms": 8189,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -232,14 +232,14 @@
   "anmo33fs": {
    "ok": false,
    "code": "http_403",
-   "ms": 367,
+   "ms": 134,
    "index": 0,
    "primary": "http_403"
   },
   "u621r1eu": {
    "ok": true,
    "code": "ok",
-   "ms": 11847,
+   "ms": 12613,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -248,21 +248,21 @@
   "3z0kafzp": {
    "ok": false,
    "code": "http_401",
-   "ms": 483,
+   "ms": 647,
    "index": 0,
    "primary": "http_401"
   },
   "681c4b4e": {
    "ok": false,
    "code": "http_401",
-   "ms": 489,
+   "ms": 607,
    "index": 0,
    "primary": "http_401"
   },
   "fpejo47n": {
    "ok": true,
    "code": "ok",
-   "ms": 10401,
+   "ms": 12129,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -271,30 +271,32 @@
   "0vtz362b": {
    "ok": false,
    "code": "http_401",
-   "ms": 529,
+   "ms": 591,
    "index": 0,
    "primary": "http_401"
   },
   "qqxehu41": {
-   "ok": false,
-   "code": "timeout",
-   "ms": 14459,
-   "detail": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+   "ok": true,
+   "code": "ok",
+   "ms": 11154,
+   "res": "1080p",
+   "variants": 4,
    "index": 0,
-   "primary": "timeout"
+   "primary": "ok"
   },
   "77utny0s": {
    "ok": false,
-   "code": "timeout",
-   "ms": 10462,
-   "detail": "The read operation timed out",
+   "code": "segment_401",
+   "ms": 1852,
+   "res": "1080p",
+   "variants": 4,
    "index": 0,
-   "primary": "timeout"
+   "primary": "segment_401"
   },
   "93m7764j": {
    "ok": true,
    "code": "ok",
-   "ms": 12395,
+   "ms": 12894,
    "res": "720p",
    "variants": 3,
    "index": 0,
@@ -303,21 +305,21 @@
   "upao22w4": {
    "ok": true,
    "code": "ok",
-   "ms": 9951,
+   "ms": 10380,
    "index": 0,
    "primary": "ok"
   },
   "gl69bz96": {
    "ok": false,
    "code": "http_403",
-   "ms": 295,
+   "ms": 267,
    "index": 0,
    "primary": "http_403"
   },
   "y4u55x3i": {
    "ok": true,
    "code": "ok",
-   "ms": 7956,
+   "ms": 10918,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -326,33 +328,42 @@
   "86eaxv4p": {
    "ok": false,
    "code": "http_403",
-   "ms": 185,
+   "ms": 217,
    "index": 0,
    "primary": "http_403"
   },
   "a9v6cubc": {
    "ok": false,
    "code": "http_429",
-   "ms": 89,
+   "ms": 60,
    "index": 0,
    "primary": "http_429"
   },
   "8t8g9g53": {
    "ok": false,
    "code": "http_429",
-   "ms": 41,
+   "ms": 50,
    "index": 0,
    "primary": "http_429"
   },
   "vi5vxsuy": {
    "ok": false,
    "code": "http_429",
-   "ms": 52,
+   "ms": 45,
    "index": 0,
    "primary": "http_429"
   }
  },
- "found": {},
+ "found": {
+  "jj9hcutw": {
+   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8",
+   "opts": [],
+   "name": "NOW (720p)",
+   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
+   "res": null,
+   "at": "2026-12-13T20:43:50+00:00"
+  }
+ },
  "link_sources": [
   {
    "url": "https://iptv-org.github.io/iptv/countries/tr.m3u",
@@ -366,7 +377,7 @@
   }
  ],
  "epg": {
-  "updated": "2026-12-13T20:28:48+00:00",
+  "updated": "2026-12-13T20:43:50+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
