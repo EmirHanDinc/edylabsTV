@@ -50,7 +50,7 @@ Kişiye özel kullanıcı adı ve şifre, bitiş tarihi, paket seçimi (kanal/fi
 <td valign="top">
 
 ### 📡 Yayın akışı, yedek adres, cihaz sınırı
-Her gün yayın akışı (EPG) otomatik indirilip kanallarla eşleştirilir. Kanallara yedek adres eklenebilir: ana adres düşünce sistem 3 saat içinde yedeğe geçer. D1 bağlıysa cihaz sınırı uygulanır ve panelde son görülme ile cihazlar görünür.
+Her gün yayın akışı (EPG) otomatik indirilip kanallarla eşleştirilir. Kanallara yedek adres eklenebilir: ana adres düşünce sistem 3 saat içinde yedeğe geçer. Hiçbir adresi çalışmayan kanal için kaynak listelerde çalışan link otomatik aranır. D1 bağlıysa cihaz sınırı uygulanır ve panelde son görülme ile cihazlar görünür.
 
 </td>
 <td valign="top">
@@ -258,6 +258,7 @@ Bundan sonra her cihazda sadece şifre sorulur. ✅
 | Sırala | Satırı soldaki ⠿ tutamaçtan sürükle |
 | Toplu işlem | Satırları seç → Aç / Kapat / Kategoriye taşı / Sil |
 | Test | ▶ butonu yayını panelin içinde açar |
+| Link bul | Çalışmayan kanalı kaynak listelerde (iptv-org vb.) arar, adayları test eder; çalışanı ana adres ya da yedek yapar. Tarama sonrası, toplu seçimde ya da kanal düzenleme ekranında |
 | Yayınları tara | Kanalları gerçek izleyici gibi açar: liste, kalite, görüntü verisi ve yayının ilerleyip ilerlemediği kontrol edilir. Seçili kanal varsa sadece onlar, yoksa görünenler taranır |
 
 </details>

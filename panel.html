@@ -229,6 +229,7 @@ aside .brand{padding:4px 8px 18px}
           <button class="sm" id="scanStop">Durdur</button>
           <button class="sm hide" id="scanSelBad">Sorunluları seç</button>
           <button class="sm hide" id="scanOffBad">Sorunluları kapat</button>
+          <button class="sm p hide" id="scanFind">Sorunlulara link bul</button>
           <button class="sm g hide" id="scanClose" aria-label="Kapat">✕</button>
         </div>
         <div class="bulk hide" id="bulk">
@@ -238,6 +239,7 @@ aside .brand{padding:4px 8px 18px}
           <button class="sm" data-b="top">⤒ Başa taşı</button>
           <button class="sm" data-b="bottom">⤓ Sona taşı</button>
           <select id="bulkG" aria-label="Kategoriye taşı"></select>
+          <button class="sm" data-b="find">Link bul</button>
           <button class="sm d" data-b="del">Sil</button>
           <button class="sm g" data-b="clr">Seçimi kaldır</button>
         </div>
@@ -409,6 +411,13 @@ aside .brand{padding:4px 8px 18px}
           <div id="epgStat" class="mute" style="font-size:13.5px;margin-top:12px"></div>
         </div>
         <div class="card">
+          <h3>Link kaynakları</h3>
+          <div class="mute" style="font-size:13.5px;margin-bottom:10px">Bir kanalın hiçbir adresi çalışmazsa sistem bu M3U listelerinde aynı kanalı (tvg-id ya da ad ile) arar, bulduğu linkleri test eder ve çalışanı kullanır. Boş bırakırsan iptv-org'un Türkiye ve Türkçe listeleri kullanılır.</div>
+          <label for="lnkSrc">Kaynak listeler (her satıra bir M3U adresi)</label>
+          <textarea id="lnkSrc" rows="3" placeholder="https://iptv-org.github.io/iptv/countries/tr.m3u&#10;https://iptv-org.github.io/iptv/languages/tur.m3u"></textarea>
+          <div id="lnkStat" class="mute" style="font-size:13.5px;margin-top:10px"></div>
+        </div>
+        <div class="card">
           <h3>Panel şifresini değiştir</h3>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px">
             <div><label for="np1">Yeni şifre</label><input id="np1" type="password" autocomplete="new-password"></div>
@@ -482,7 +491,7 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     </div>
     <div style="margin-bottom:12px"><label for="eBak">Yedek yayın adresleri (her satıra bir; ana adres çalışmazsa sırayla bunlar denenir)</label><textarea id="eBak" rows="2" placeholder="https://.../yedek.m3u8"></textarea></div>
     <div style="margin-bottom:12px"><label for="eOpts">Ek satırlar (#EXTVLCOPT:http-referrer=... gibi, her satıra bir tane)</label><textarea id="eOpts" rows="2"></textarea></div>
-    <button id="eTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="eTest"><svg class="i" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></svg>Bu adresi test et</button><button id="eFind"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Çalışan link bul</button></div>
     <div id="eVidBox" class="hide" style="margin-top:12px"><video id="eVid" controls playsinline muted></video><div class="vmsg" id="eVmsg"></div></div>
   </div>
   <div class="df"><button class="d g" id="eDel" style="margin-right:auto">Kanalı sil</button><button data-close>Vazgeç</button><button class="p" id="eSave">Tamam</button></div>
@@ -595,6 +604,20 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
     <div id="fixList"></div>
   </div>
   <div class="df"><button data-close>Vazgeç</button><button class="p" id="fixGo">Seçilenleri uygula</button></div>
+</dialog>
+
+<dialog id="dFind" class="wide">
+  <div class="dh"><b id="fTitle">Çalışan link bul</b><button class="g sm" data-close aria-label="Kapat">✕</button></div>
+  <div class="db">
+    <div class="vmsg" id="fInfo" style="margin:0 0 10px"></div>
+    <div id="fList"></div>
+  </div>
+  <div class="df" style="align-items:center">
+    <label for="fMode" style="margin:0 6px 0 0">Seçilen link</label>
+    <select id="fMode" style="width:auto"><option value="primary">ana adres olsun (eskisi yedeğe geçsin)</option><option value="backup">yedek adres olarak eklensin</option></select>
+    <span style="flex:1"></span>
+    <button data-close>Kapat</button><button class="p" id="fApply" disabled>Seçilenleri uygula</button>
+  </div>
 </dialog>
 
 <dialog id="dPlay">
@@ -777,7 +800,7 @@ async function enterApp(){
 function normalize(d){
   if (Array.isArray(d)) d = {channels:d};
   const out = emptyData();
-  out.epg = d.epg || ''; out.server = d.server || ''; out.epg_sources = Array.isArray(d.epg_sources) ? d.epg_sources : (d.epg ? [d.epg] : []);
+  out.epg = d.epg || ''; out.server = d.server || ''; out.epg_sources = Array.isArray(d.epg_sources) ? d.epg_sources : (d.epg ? [d.epg] : []); out.link_sources = Array.isArray(d.link_sources) ? d.link_sources : [];
   if (d.categories) ['live','movie','series'].forEach(t => { if (Array.isArray(d.categories[t])) out.categories[t] = d.categories[t]; });
   out.channels = (d.channels || []).map(c => ({...c, id:c.id || uid(), enabled:c.enabled !== false, opts:c.opts || [], group:c.group || 'Diğer'}));
   out.movies = (d.movies || []).map(m => ({...m, id:m.id || uid(), enabled:m.enabled !== false, category:m.category || 'Diğer'}));
@@ -795,6 +818,7 @@ async function loadData(){
   if (s.ok) { try { S.status = await s.json(); } catch (e) {} }
   S.saved = JSON.stringify(S.data); S.hist = []; S.sel.clear();
   $('#epgSrc').value = (S.data.epg_sources || []).join('\n');
+  $('#lnkSrc').value = (S.data.link_sources || []).join('\n');
   renderAll();
 }
 
@@ -860,7 +884,8 @@ function scanHelp(code){
 function effOf(c){
   const sc = (S.scan.r || {})[c.id], autoAt = S.status.updated ? Date.parse(S.status.updated) : 0;
   if (sc && sc.at > autoAt) return {...sc, src:'scan'};
-  const res = S.status.results || {}, det = (S.status.details || {})[c.id];
+  const res = S.status.results || {}, det = (S.status.details || {})[c.id], fnd = (S.status.found || {})[c.id];
+  if (fnd && fnd.url) return {ok:true, code:'ok', res:fnd.res, found:fnd, index:0, primary: det && det.code, at:autoAt, src:'auto'};
   if (!(c.id in res) && !det) return sc ? {...sc, src:'scan'} : null;
   const idx = (S.status.active || {})[c.id] || (det && det.index) || 0;
   return {ok: !!res[c.id] || idx > 0, code: det ? det.code : (res[c.id] ? 'ok' : 'error'), res: det && det.res, ms: det && det.ms, index: idx, primary: det && det.primary, at: autoAt, src:'auto'};
@@ -873,6 +898,7 @@ function statusCell(c){
   if (!e) return '<span class="sd"><i></i>—</span>';
   const when = e.at ? new Date(e.at).toLocaleString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
   const src = e.src === 'scan' ? 'Canlı tarama' : 'Otomatik kontrol';
+  if (e.found) return `<span class="sd" style="color:var(--warn)" title="Kendi adreslerinin hiçbiri çalışmıyor (${esc(scanLabel(e.primary))}). Kaynak listelerde bulunan çalışan bir link otomatik olarak kullanılıyor. Kalıcı yapmak için kanalı düzenle → Çalışan link bul."><i style="background:var(--warn)"></i><span>Bulundu${e.res ? ' <small>' + esc(e.res) + '</small>' : ''}</span></span>`;
   if (e.ok && e.index > 0) return `<span class="sd" style="color:var(--warn)" title="Ana adres: ${esc(scanLabel(e.primary))}. ${e.index}. yedek adres kullanılıyor. ${src}, ${esc(when)}"><i style="background:var(--warn)"></i><span>Yedekte${e.res ? ' <small>' + esc(e.res) + '</small>' : ''}</span></span>`;
   const tip = `${scanHelp(e.code)}${e.ms ? ' Süre: ' + (e.ms / 1000).toFixed(1) + ' sn.' : ''} ${src}, ${when}`;
   return `<span class="sd ${e.ok ? 'ok' : 'bad'}" title="${esc(tip)}"><i></i><span>${esc(scanLabel(e.ok ? 'ok' : e.code))}${e.ok && e.res ? ' <small>' + esc(e.res) + '</small>' : ''}</span></span>`;
@@ -988,7 +1014,7 @@ function renderCats(){
   }).join('') : '<div class="emptyBox"><b>Kategori yok</b>Yukarıdan yeni kategori ekle.</div>';
 }
 function renderPl(){
-  renderEpgStat();
+  renderEpgStat(); renderLnkStat();
   const eps = S.data.series.filter(s => s.enabled).reduce((n, s) => n + (s.episodes || []).length, 0);
   $('#kOn').textContent = `${S.data.channels.filter(c => c.enabled).length} kanal, ${S.data.movies.filter(m => m.enabled).length} film, ${S.data.series.filter(s => s.enabled).length} dizi (${eps} bölüm)`;
   $('#kChk').textContent = S.status.updated ? new Date(S.status.updated).toLocaleString('tr-TR') : 'henüz yapılmadı';
@@ -1050,6 +1076,7 @@ $('#bulk').addEventListener('click', async e => {
   if (b === 'on') change(() => sel.forEach(c => c.enabled = true));
   if (b === 'off') change(() => sel.forEach(c => c.enabled = false));
   if (b === 'clr') { S.sel.clear(); renderRows(); }
+  if (b === 'find') { if (sel.length) openFinder(sel); return; }
   if (b === 'top' || b === 'bottom') {
     change(() => { const rest = S.data.channels.filter(c => !S.sel.has(c.id)); S.data.channels = b === 'top' ? [...sel, ...rest] : [...rest, ...sel]; });
     toast(`${sel.length} kanal ${b === 'top' ? 'başa' : 'sona'} taşındı`);
@@ -1146,7 +1173,7 @@ function openEdit(c){
   const v = c || {name:'', group:$('#fg').value || cats('live')[0] || 'Ulusal', url:'', logo:'', tvg_id:'', chno:'', opts:[]};
   $('#eTitle').textContent = c ? 'Kanalı düzenle' : 'Yeni kanal';
   const ef = c ? effOf(c) : null;
-  $('#eLast').innerHTML = ef ? `Son kontrol: <b style="color:var(${ef.ok ? '--ok' : '--bad'})">${esc(scanLabel(ef.ok ? 'ok' : ef.code))}</b>${ef.res ? ' · ' + esc(ef.res) : ''}${ef.index > 0 ? ' · ' + ef.index + '. yedek adresten' : ''} · ${esc(scanHelp(ef.ok ? 'ok' : ef.code))}` : '';
+  $('#eLast').innerHTML = ef && ef.found ? `Son kontrol: <b style="color:var(--warn)">Kendi adresleri çalışmıyor</b> · otomatik bulunan link kullanılıyor${ef.res ? ' (' + esc(ef.res) + ')' : ''}. "Çalışan link bul" ile kalıcı yapabilirsin.` : ef ? `Son kontrol: <b style="color:var(${ef.ok ? '--ok' : '--bad'})">${esc(scanLabel(ef.ok ? 'ok' : ef.code))}</b>${ef.res ? ' · ' + esc(ef.res) : ''}${ef.index > 0 ? ' · ' + ef.index + '. yedek adresten' : ''} · ${esc(scanHelp(ef.ok ? 'ok' : ef.code))}` : '';
   $('#eName').value = v.name; $('#eCat').innerHTML = catOpts('live', v.group); $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
   $('#eTvg').value = v.tvg_id || ''; $('#eChno').value = v.chno || ''; $('#eOpts').value = (v.opts || []).join('\n');
   $('#eBak').value = (v.backups || []).join('\n');
@@ -1428,7 +1455,7 @@ async function runScan(){
   if (!list.length) return toast('Taranacak kanal yok.');
   scanStop = false; scanBad = [];
   const bar = $('#scanBar'); bar.classList.remove('hide', 'done');
-  ['#scanSelBad', '#scanOffBad', '#scanClose'].forEach(x => $(x).classList.add('hide')); $('#scanStop').classList.remove('hide');
+  ['#scanSelBad', '#scanOffBad', '#scanFind', '#scanClose'].forEach(x => $(x).classList.add('hide')); $('#scanStop').classList.remove('hide');
   $('#scanTitle').textContent = `${list.length} kanal taranıyor`;
   let done = 0, ok = 0, where = '';
   const upd = () => { $('#scanFill').style.width = (done / list.length * 100) + '%'; $('#scanTxt').textContent = `${done}/${list.length} · ${ok} yayında · ${scanBad.length} sorunlu${where}`; };
@@ -1458,7 +1485,7 @@ async function runScan(){
   saveScan(); renderStats(); renderRows();
   bar.classList.add('done'); $('#scanStop').classList.add('hide'); $('#scanClose').classList.remove('hide');
   $('#scanTitle').textContent = scanStop ? 'Tarama durduruldu' : 'Tarama bitti';
-  if (scanBad.length) { $('#scanSelBad').classList.remove('hide'); $('#scanOffBad').classList.remove('hide'); }
+  if (scanBad.length) { $('#scanSelBad').classList.remove('hide'); $('#scanOffBad').classList.remove('hide'); $('#scanFind').classList.remove('hide'); }
   toast(`${done} kanal tarandı: ${ok} yayında, ${scanBad.length} sorunlu.`, 4500);
 }
 $('#scanBtn').addEventListener('click', runScan);
@@ -1471,6 +1498,125 @@ $('#scanOffBad').addEventListener('click', async () => {
   if (!await confirmBox(`${bad.length} sorunlu kanal kapatılsın mı?`, 'Kanallar silinmez, sadece playlist\'ten çıkar. Sonra tekrar açabilirsin.', 'Kapat')) return;
   change(() => bad.forEach(c => c.enabled = false)); toast('Kapatıldı. Yayınlamak için "Kaydet ve yayınla"ya bas.', 4000);
 });
+
+/* ---------- çalışan link bulucu ---------- */
+const LINK_DEFAULTS = ['https://iptv-org.github.io/iptv/countries/tr.m3u', 'https://iptv-org.github.io/iptv/languages/tur.m3u'];
+const TRM = {'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u','Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ş':'S','Ü':'U','Â':'A','Î':'I','Û':'U'};
+const trAscii = x => String(x || '').replace(/[çğıöşüâîûÇĞİÖŞÜÂÎÛ]/g, ch => TRM[ch]);
+const normId = x => trAscii(String(x || '').split('@')[0].trim()).toLowerCase().replace(/[^a-z0-9.]/g, '');
+const normName = x => trAscii(String(x || '').normalize('NFKC')).toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(hd|fhd|uhd|sd|4k|tv|televizyon|tr|turkiye|turkey)\b/g, ' ').replace(/\s+/g, '');
+const FIND = {pool:null, rows:[], stop:false};
+async function loadPool(){
+  if (FIND.pool) return FIND.pool;
+  const srcs = (S.data.link_sources || []).length ? S.data.link_sources : LINK_DEFAULTS;
+  const pool = [];
+  for (const u of srcs) {
+    try { const t = await (await fetch(u)).text(); parseM3U(t).forEach(it => pool.push({...it, src:u})); }
+    catch (e) { toast('Kaynak okunamadı: ' + u, 4000); }
+  }
+  FIND.pool = pool; return pool;
+}
+function candidatesFor(c, pool, limit = 6){
+  const wid = normId(c.tvg_id), wn = normName(c.name), own = new Set([c.url, ...(c.backups || [])].filter(Boolean).map(u => u.trim().toLowerCase()));
+  const seen = new Set(), out = [];
+  for (const pass of [1, 2]) for (const it of pool) {
+    const u = (it.url || '').trim(), k = u.toLowerCase();
+    if (!u || own.has(k) || seen.has(k)) continue;
+    if ((pass === 1 && wid && normId(it.tvg_id) === wid) || (pass === 2 && wn && normName(it.name) === wn)) { seen.add(k); out.push({url:u, name:it.name, src:it.src, opts:it.opts || [], st:'wait'}); }
+  }
+  return out.slice(0, limit);
+}
+const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return u; } };
+function renderFind(){
+  const picked = FIND.rows.filter(r => r.pick != null).length;
+  $('#fApply').disabled = !picked; $('#fApply').textContent = picked ? `Seçilenleri uygula (${picked})` : 'Seçilenleri uygula';
+  $('#fList').innerHTML = FIND.rows.map((r, ri) => {
+    const head = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:14px 0 6px"><b style="font-size:15px">${esc(r.c.name)}</b><span class="mute" style="font-size:12.5px">${r.cands.length ? r.cands.length + ' aday' : 'kaynaklarda bulunamadı'}</span></div>`;
+    if (!r.cands.length) return head + '<div class="mute" style="font-size:13px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px">Bu kanal kaynak listelerde yok. Ayarlar → Link kaynakları bölümüne başka bir M3U listesi ekleyebilir ya da linki elle girebilirsin.</div>';
+    return head + '<div style="border:1px solid var(--line);border-radius:10px;overflow:hidden">' + r.cands.map((k, ki) => {
+      const st = k.st === 'wait' ? '<span class="sd"><i></i>Sırada</span>' : k.st === 'checking' ? '<span class="sd"><span class="spin"></span>Test ediliyor…</span>' : k.st === 'skip' ? '<span class="sd"><i></i>Test edilmedi</span>'
+        : `<span class="sd ${k.r.ok ? 'ok' : 'bad'}"><i></i><span>${esc(scanLabel(k.r.ok ? 'ok' : k.r.code))}${k.r.res ? ' <small>' + esc(k.r.res) + '</small>' : ''}</span></span>`;
+      return `<label style="display:grid;grid-template-columns:22px minmax(0,1fr) 130px auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);margin:0;color:var(--ink);cursor:pointer">
+        <input type="radio" name="fp${ri}" data-r="${ri}" data-k="${ki}" ${r.pick === ki ? 'checked' : ''} style="width:auto;accent-color:var(--acc)">
+        <span style="min-width:0"><b style="font-size:13.5px">${esc(k.name || '')}${k.auto ? ' <span class="chip">otomatik bulunan</span>' : ''}</b><small style="display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(k.url)}">${esc(hostOf(k.url))} · ${esc(k.url)}</small></span>
+        <span>${st}</span>
+        <span style="display:flex;gap:4px"><button type="button" class="g sm" data-t="${ri}:${ki}" title="Test et">Test</button><button type="button" class="g sm" data-pl="${ri}:${ki}" aria-label="Oynat">${ICON.play}</button></span></label>`;
+    }).join('') + '</div>';
+  }).join('');
+}
+async function testCand(r, k){
+  k.st = 'checking'; renderFind();
+  try { const res = await adminFetch('/admin/check', 'POST', {url:k.url, opts:k.opts}); k.r = {ok:res.ok, code:(res.best || {}).code, res:(res.best || {}).res, ms:(res.best || {}).ms}; }
+  catch (e) { k.r = {ok:false, code: e.message === 'old' ? 'error' : 'error'}; if (e.message === 'old' || e.message === 'auth') { FIND.stop = true; toast(e.message === 'old' ? 'Worker eski sürümde. Yeni worker.js dosyasını yükle.' : 'Worker isteği reddetti (USERS_KEY).', 5000); } }
+  k.st = 'done';
+  if (k.r.ok && r.pick == null) r.pick = r.cands.indexOf(k);
+  renderFind();
+}
+async function openFinder(chs){
+  if (!S.data.server || !S.cfg.usersKey) { toast('Linkler Cloudflare Worker üzerinden test edilir. Önce Kullanıcılar sayfasında Xtream sunucu adresini kaydet.', 6000); return; }
+  FIND.stop = false;
+  $('#fTitle').textContent = chs.length === 1 ? `${chs[0].name} için çalışan link bul` : `${chs.length} kanal için çalışan link bul`;
+  $('#fList').innerHTML = ''; $('#fInfo').textContent = 'Kaynak listeler okunuyor…'; $('#fApply').disabled = true;
+  if (!$('#dFind').open) $('#dFind').showModal();
+  const pool = await loadPool();
+  FIND.rows = chs.map(c => {
+    const cands = candidatesFor(c, pool);
+    const fnd = (S.status.found || {})[c.id];
+    if (fnd && fnd.url && !cands.some(k => k.url === fnd.url)) cands.unshift({url:fnd.url, name:fnd.name || c.name, src:fnd.src, opts:fnd.opts || [], st:'wait', auto:true});
+    return {c, cands, pick:null};
+  });
+  const total = FIND.rows.reduce((n, r) => n + r.cands.length, 0);
+  $('#fInfo').textContent = `${pool.length} kayıtlık kaynak listede ${total} aday bulundu. Adaylar sırayla test ediliyor; bir kanal için çalışan link bulununca o kanalın diğer adayları atlanır (istersen "Test" ile tek tek deneyebilirsin).`;
+  renderFind();
+  const queue = FIND.rows.filter(r => r.cands.length);
+  const worker = async () => {
+    while (queue.length && !FIND.stop && $('#dFind').open) {
+      const r = queue.shift();
+      for (const k of r.cands) {
+        if (FIND.stop || !$('#dFind').open) break;
+        if (r.pick != null) { if (k.st === 'wait') k.st = 'skip'; continue; }
+        await testCand(r, k);
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  const okN = FIND.rows.filter(r => r.pick != null).length;
+  $('#fInfo').textContent = `Bitti: ${FIND.rows.length} kanalın ${okN} tanesi için çalışan link bulundu. Seçimleri kontrol edip "Seçilenleri uygula"ya bas.`;
+  renderFind();
+}
+$('#fList').addEventListener('change', e => { const x = e.target; if (x.dataset.r != null) { FIND.rows[+x.dataset.r].pick = +x.dataset.k; renderFind(); } });
+$('#fList').addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'), pl = e.target.closest('[data-pl]');
+  if (t) { e.preventDefault(); const [ri, ki] = t.dataset.t.split(':').map(Number); testCand(FIND.rows[ri], FIND.rows[ri].cands[ki]); }
+  if (pl) { e.preventDefault(); const [ri, ki] = pl.dataset.pl.split(':').map(Number); openPlay(FIND.rows[ri].c.name, FIND.rows[ri].cands[ki].url); }
+});
+$('#dFind').addEventListener('close', () => { FIND.stop = true; });
+$('#fApply').addEventListener('click', () => {
+  const mode = $('#fMode').value, rows = FIND.rows.filter(r => r.pick != null);
+  change(() => rows.forEach(r => {
+    const c = r.c, k = r.cands[r.pick];
+    if (mode === 'primary') {
+      const old = [c.url, ...(c.backups || [])].filter(u => u && u !== k.url);
+      c.backups = old; c.url = k.url; if ((k.opts || []).length) c.opts = k.opts;
+      S.scan.r[c.id] = {ok:true, code:'ok', res:k.r && k.r.res, ms:k.r && k.r.ms, index:0, at:Date.now()};
+    } else {
+      c.backups = [...(c.backups || []).filter(u => u !== k.url), k.url];
+    }
+  }));
+  saveScan(); $('#dFind').close();
+  toast(`${rows.length} kanal güncellendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4500);
+});
+$('#scanFind').addEventListener('click', () => { const chs = S.data.channels.filter(c => scanBad.includes(c.id)); if (chs.length) openFinder(chs); });
+$('#eFind').addEventListener('click', () => { if (editing) { const c = editing; $('#dEdit').close(); openFinder([c]); } else toast('Önce kanalı kaydet.'); });
+
+/* link kaynakları ayarı */
+$('#lnkSrc').addEventListener('change', () => { change(() => { S.data.link_sources = $('#lnkSrc').value.split('\n').map(x => x.trim()).filter(x => /^https?:\/\//i.test(x)); }); FIND.pool = null; });
+function renderLnkStat(){
+  const L = S.status.link_sources || [], F = S.status.found || {};
+  const n = Object.keys(F).length;
+  $('#lnkStat').innerHTML = (L.length ? `Son otomatik arama: ${L.map(x => `${x.ok ? '🟢' : '🔴'} ${esc(hostOf(x.url))}${x.ok ? ' (' + esc(x.count) + ' kayıt)' : ''}`).join(' · ')}<br>` : '') +
+    (n ? `<b style="color:var(--warn)">${n} kanal</b> şu an otomatik bulunan linkle yayında. Kalıcı yapmak için Kanallar'da bu kanalları seçip "Link bul"a bas.` : 'Şu an otomatik bulunan linkle yayında olan kanal yok.');
+}
 
 /* ---------- liste bakımı ---------- */
 function fixPlan(){

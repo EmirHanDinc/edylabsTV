@@ -29,6 +29,10 @@ DEFAULT_EPG_SOURCES = [
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://streams.uzunmuhalefet.com/epg/tr.xml",
 ]
+DEFAULT_LINK_SOURCES = [
+    "https://iptv-org.github.io/iptv/countries/tr.m3u",
+    "https://iptv-org.github.io/iptv/languages/tur.m3u",
+]
 UTC = dt.timezone.utc
 
 
@@ -392,19 +396,91 @@ def build_epg(data, prev_status):
     }
 
 
+# ------------------------------------------------------------------ çalışmayan kanallar için link bulma
+
+def parse_m3u(text):
+    out, cur = [], None
+    for raw in text.splitlines():
+        l = raw.strip()
+        if not l:
+            continue
+        if l.startswith("#EXTINF"):
+            at = lambda k: (re.search(k + r'="([^"]*)"', l) or [None, ""])[1]
+            name = l.rsplit(",", 1)[-1].strip() if "," in l else ""
+            cur = {"name": name, "tvg_id": at("tvg-id"), "opts": []}
+            ua, rf = at("http-user-agent"), at("http-referrer")
+            if ua:
+                cur["opts"].append("#EXTVLCOPT:http-user-agent=" + ua)
+            if rf:
+                cur["opts"].append("#EXTVLCOPT:http-referrer=" + rf)
+        elif l.startswith("#EXTVLCOPT") and cur is not None:
+            if l not in cur["opts"]:
+                cur["opts"].append(l)
+        elif not l.startswith("#") and cur is not None:
+            cur["url"] = l
+            out.append(cur)
+            cur = None
+    return out
+
+
+def load_link_pool(data, cache_dir):
+    sources = [x.strip() for x in (data.get("link_sources") or []) if x and x.strip()] or DEFAULT_LINK_SOURCES
+    pool, info = [], []
+    for url in sources:
+        try:
+            raw = fetch_source(url, cache_dir)
+            items = parse_m3u(raw.decode("utf-8", "ignore"))
+            for it in items:
+                it["src"] = url
+            pool += items
+            info.append({"url": url, "ok": True, "count": len(items)})
+        except Exception as e:
+            info.append({"url": url, "ok": False, "error": str(e)[:200]})
+    return pool, info
+
+
+def candidates_for(c, pool, limit=6):
+    want_id, want_name = norm_id(c.get("tvg_id")), norm_name(c.get("name"))
+    own = {u.strip().lower() for u in urls_of(c)}
+    seen, out = set(), []
+    for pass_ in (1, 2):
+        for it in pool:
+            u = (it.get("url") or "").strip()
+            if not u or u.lower() in own or u.lower() in seen:
+                continue
+            hit = (pass_ == 1 and want_id and norm_id(it.get("tvg_id")) == want_id) or \
+                  (pass_ == 2 and want_name and norm_name(it.get("name")) == want_name)
+            if hit:
+                seen.add(u.lower())
+                out.append(it)
+    return out[:limit]
+
+
+def find_working(c, pool):
+    for it in candidates_for(c, pool):
+        r = deep_check(it["url"], headers_for(it))
+        if r["ok"]:
+            return {"url": it["url"], "opts": it.get("opts", []), "name": it.get("name"), "src": it.get("src"),
+                    "res": r.get("res"), "at": dt.datetime.now(UTC).isoformat(timespec="seconds")}
+    return None
+
+
 # ------------------------------------------------------------------ m3u
 
-def live_lines(data, active, epg_map):
+def live_lines(data, active, epg_map, found=None):
+    found = found or {}
     out = []
     chans = [c for c in data["channels"] if c.get("enabled", True) and c.get("url")]
     for c in ordered(chans, data["categories"].get("live"), "group"):
         urls = urls_of(c)
         url = urls[min(active.get(c.get("id"), 0), len(urls) - 1)]
+        if c.get("id") in found:
+            url = found[c["id"]]["url"]
         chno = ' tvg-chno="%s"' % q(c["chno"]) if c.get("chno") else ""
         tvg = epg_map.get(c.get("id")) or c.get("tvg_id") or ""
         out.append('#EXTINF:-1 tvg-id="%s"%s tvg-logo="%s" group-title="%s",%s'
                    % (q(tvg), chno, q(c.get("logo")), q(c.get("group") or "Diğer"), c.get("name", "")))
-        out.extend(c.get("opts", []))
+        out.extend(found[c["id"]].get("opts", []) if c.get("id") in found else c.get("opts", []))
         out.append(url)
     return out
 
@@ -459,6 +535,17 @@ def main():
     active = {k: v[1] for k, v in ch_res.items() if v[1] > 0}
     details = {k: v[2] for k, v in ch_res.items()}
 
+    # Hiçbir adresi çalışmayan kanallar için kaynak listelerde çalışan link ara
+    dead = [c for c in chans if not ch_res[c["id"]][0] and c["id"] not in active]
+    found, link_info = {}, []
+    if dead and os.environ.get("FIND_LINKS", "1") == "1":
+        pool, link_info = load_link_pool(data, os.environ.get("EPG_CACHE"))
+        if pool:
+            with cf.ThreadPoolExecutor(max_workers=8) as ex:
+                for c, r in zip(dead, ex.map(lambda c: find_working(c, pool), dead)):
+                    if r:
+                        found[c["id"]] = r
+
     # 2) EPG (günde bir kez ya da istendiğinde; aksi halde önceki eşleşmeler korunur)
     epg = prev.get("epg") or {}
     if os.environ.get("RUN_EPG") == "1" or not os.path.exists("epg.xml.gz"):
@@ -472,7 +559,7 @@ def main():
     pages = os.environ.get("PAGES_URL", "").rstrip("/")
     tvg = (pages + "/epg.xml.gz") if (pages and os.path.exists("epg.xml.gz")) else data.get("epg", "")
     header = '#EXTM3U url-tvg="%s"' % q(tvg) if tvg else "#EXTM3U"
-    live, mov, ser = live_lines(data, active, epg_map), movie_lines(data), series_lines(data)
+    live, mov, ser = live_lines(data, active, epg_map, found), movie_lines(data), series_lines(data)
     write("playlist.m3u", header, live + mov + ser)
     write("kanallar.m3u", header, live)
     write("filmler.m3u", "#EXTM3U", mov)
@@ -483,6 +570,8 @@ def main():
         "results": results,
         "active": active,
         "details": details,
+        "found": found,
+        "link_sources": link_info,
         "epg": epg,
     }
     with open("status.json", "w", encoding="utf-8") as f:
@@ -492,6 +581,7 @@ def main():
     print("Kanal: %d, film: %d, dizi bölümü: %d" % (count(live), count(mov), count(ser)))
     bad = [(c["name"], details[c["id"]]["code"]) for c in chans if not ch_res[c["id"]][0] and c["id"] not in active]
     print("Yayın vermeyen: " + (", ".join("%s (%s)" % x for x in bad) or "yok"))
+    print("Otomatik link bulunan: " + (", ".join(c["name"] for c in chans if c["id"] in found) or "yok"))
     print("Yedeğe geçen: " + (", ".join(c["name"] for c in chans if c["id"] in active) or "yok"))
     if epg:
         print("EPG: %s/%s kanal eşleşti, %s program" % (epg.get("matched"), epg.get("total"), epg.get("programmes")))
