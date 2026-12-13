@@ -17,7 +17,8 @@
       "Yerel",
       "Diğer",
       "Eğitim",
-      "Ekonomi"
+      "Ekonomi",
+      "beIN Sports"
     ],
     "movie": [
       "Aksiyon",
@@ -396,7 +397,7 @@
       "tvg_id": "beINSports1Turk.tr@SD",
       "logo": "https://images.seeklogo.com/logo-png/48/1/bein-sports-1-logo-png_seeklogo-481583.png",
       "chno": "",
-      "group": "Spor",
+      "group": "beIN Sports",
       "opts": [],
       "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
       "id": "a9v6cubc",
