@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:55:32+00:00",
+ "updated": "2026-12-13T01:56:19+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -9,7 +9,7 @@
   "0vwi2utq": true,
   "7iicgt4o": true,
   "ca91clk9": true,
-  "kvcmdt68": false,
+  "kvcmdt68": true,
   "jj9hcutw": true,
   "iuzsea1n": true,
   "pu9fhsyl": true,
@@ -28,14 +28,14 @@
   "681c4b4e": false,
   "fpejo47n": true,
   "0vtz362b": false,
-  "qqxehu41": true,
+  "qqxehu41": false,
   "77utny0s": false,
   "93m7764j": true,
   "upao22w4": true,
   "gl69bz96": false,
   "y4u55x3i": true,
   "86eaxv4p": false,
-  "a9v6cubc": false,
+  "a9v6cubc": true,
   "ibjiav4o": false,
   "rbfavcyw": false,
   "d587l9sq": true,
@@ -47,7 +47,7 @@
   "capbgwhp": {
    "ok": true,
    "code": "ok",
-   "ms": 12220,
+   "ms": 13045,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -56,7 +56,7 @@
   "wu9ppho6": {
    "ok": true,
    "code": "ok",
-   "ms": 12407,
+   "ms": 13073,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -65,7 +65,7 @@
   "bnaqos9v": {
    "ok": true,
    "code": "ok",
-   "ms": 7173,
+   "ms": 7525,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -74,7 +74,7 @@
   "onx4npv8": {
    "ok": true,
    "code": "ok",
-   "ms": 12770,
+   "ms": 12821,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -83,14 +83,14 @@
   "15xr75nj": {
    "ok": true,
    "code": "ok",
-   "ms": 11664,
+   "ms": 16033,
    "index": 0,
    "primary": "ok"
   },
   "0vwi2utq": {
    "ok": true,
    "code": "ok",
-   "ms": 11928,
+   "ms": 13126,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -99,7 +99,7 @@
   "7iicgt4o": {
    "ok": true,
    "code": "ok",
-   "ms": 7164,
+   "ms": 7550,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -108,24 +108,24 @@
   "ca91clk9": {
    "ok": true,
    "code": "ok",
-   "ms": 10175,
+   "ms": 10861,
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
   "kvcmdt68": {
-   "ok": false,
-   "code": "frozen",
-   "ms": 10158,
+   "ok": true,
+   "code": "ok",
+   "ms": 10882,
    "res": "1080p",
    "variants": 1,
    "index": 0,
-   "primary": "frozen"
+   "primary": "ok"
   },
   "jj9hcutw": {
    "ok": true,
    "code": "ok",
-   "ms": 11605,
+   "ms": 12625,
    "res": "720p",
    "variants": 3,
    "index": 0,
@@ -134,7 +134,7 @@
   "iuzsea1n": {
    "ok": true,
    "code": "ok",
-   "ms": 9620,
+   "ms": 9283,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -143,7 +143,7 @@
   "pu9fhsyl": {
    "ok": true,
    "code": "ok",
-   "ms": 12182,
+   "ms": 12306,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -152,21 +152,21 @@
   "coil5zgs": {
    "ok": true,
    "code": "ok",
-   "ms": 11631,
+   "ms": 14427,
    "index": 0,
    "primary": "ok"
   },
   "6g6d7vzq": {
    "ok": true,
    "code": "ok",
-   "ms": 10071,
+   "ms": 10932,
    "index": 0,
    "primary": "ok"
   },
   "u6wtt00b": {
    "ok": false,
    "code": "segment_400",
-   "ms": 1511,
+   "ms": 1840,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -175,16 +175,16 @@
   "n1o2abkq": {
    "ok": true,
    "code": "ok",
-   "ms": 8198,
+   "ms": 9002,
    "res": "1440p",
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
   "u1pd95xo": {
-   "ok": false,
-   "code": "segment_400",
-   "ms": 1972,
+   "ok": true,
+   "code": "ok",
+   "ms": 8699,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -193,7 +193,7 @@
   "xkivkug2": {
    "ok": true,
    "code": "ok",
-   "ms": 7772,
+   "ms": 8211,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -202,7 +202,7 @@
   "t8xt8bh2": {
    "ok": true,
    "code": "ok",
-   "ms": 7271,
+   "ms": 7653,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -211,7 +211,7 @@
   "uly1zdso": {
    "ok": true,
    "code": "ok",
-   "ms": 7572,
+   "ms": 8606,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -220,7 +220,7 @@
   "vqv261ac": {
    "ok": true,
    "code": "ok",
-   "ms": 7692,
+   "ms": 7349,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -229,14 +229,14 @@
   "anmo33fs": {
    "ok": false,
    "code": "http_403",
-   "ms": 291,
+   "ms": 66,
    "index": 0,
    "primary": "http_403"
   },
   "u621r1eu": {
    "ok": true,
    "code": "ok",
-   "ms": 11370,
+   "ms": 12206,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -245,21 +245,21 @@
   "3z0kafzp": {
    "ok": false,
    "code": "http_401",
-   "ms": 423,
+   "ms": 620,
    "index": 0,
    "primary": "http_401"
   },
   "681c4b4e": {
    "ok": false,
    "code": "http_401",
-   "ms": 338,
+   "ms": 600,
    "index": 0,
    "primary": "http_401"
   },
   "fpejo47n": {
    "ok": true,
    "code": "ok",
-   "ms": 12222,
+   "ms": 10534,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -268,23 +268,23 @@
   "0vtz362b": {
    "ok": false,
    "code": "http_401",
-   "ms": 379,
+   "ms": 464,
    "index": 0,
    "primary": "http_401"
   },
   "qqxehu41": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10008,
+   "ok": false,
+   "code": "frozen",
+   "ms": 10742,
    "res": "1080p",
    "variants": 4,
    "index": 0,
-   "primary": "ok"
+   "primary": "frozen"
   },
   "77utny0s": {
    "ok": false,
    "code": "segment_401",
-   "ms": 1045,
+   "ms": 1829,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -293,7 +293,7 @@
   "93m7764j": {
    "ok": true,
    "code": "ok",
-   "ms": 11813,
+   "ms": 12612,
    "res": "720p",
    "variants": 3,
    "index": 0,
@@ -302,21 +302,21 @@
   "upao22w4": {
    "ok": true,
    "code": "ok",
-   "ms": 9575,
+   "ms": 10510,
    "index": 0,
    "primary": "ok"
   },
   "gl69bz96": {
    "ok": false,
    "code": "http_403",
-   "ms": 262,
+   "ms": 27,
    "index": 0,
    "primary": "http_403"
   },
   "y4u55x3i": {
    "ok": true,
    "code": "ok",
-   "ms": 7763,
+   "ms": 7908,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -325,16 +325,16 @@
   "86eaxv4p": {
    "ok": false,
    "code": "http_403",
-   "ms": 172,
+   "ms": 25,
    "index": 0,
    "primary": "http_403"
   },
   "a9v6cubc": {
-   "ok": false,
-   "code": "frozen",
-   "ms": 10621,
+   "ok": true,
+   "code": "ok",
+   "ms": 11469,
    "index": 0,
-   "primary": "frozen"
+   "primary": "ok"
   }
  },
  "found": {},
@@ -351,7 +351,7 @@
   }
  ],
  "epg": {
-  "updated": "2026-12-13T01:55:31+00:00",
+  "updated": "2026-12-13T01:56:19+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
