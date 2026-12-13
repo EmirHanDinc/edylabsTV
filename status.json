@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:34:04+00:00",
+ "updated": "2026-12-13T01:55:32+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -7,66 +7,35 @@
   "onx4npv8": true,
   "15xr75nj": true,
   "0vwi2utq": true,
-  "44g8n6r3": true,
   "7iicgt4o": true,
   "ca91clk9": true,
-  "kvcmdt68": true,
-  "tbzukqiu": false,
+  "kvcmdt68": false,
   "jj9hcutw": true,
-  "iuzsea1n": false,
+  "iuzsea1n": true,
   "pu9fhsyl": true,
   "coil5zgs": true,
   "6g6d7vzq": true,
   "u6wtt00b": false,
   "n1o2abkq": true,
-  "u1pd95xo": true,
+  "u1pd95xo": false,
   "xkivkug2": true,
-  "klt1cu7r": false,
-  "fdgxk7ro": false,
   "t8xt8bh2": true,
   "uly1zdso": true,
-  "d19qthf8": false,
   "vqv261ac": true,
   "anmo33fs": false,
-  "ud3k60vk": false,
-  "9z9bopta": false,
   "u621r1eu": true,
-  "djxnieis": false,
   "3z0kafzp": false,
-  "7phepgs3": false,
-  "anoja55n": false,
-  "lu0xm6ua": true,
-  "15olhlew": false,
   "681c4b4e": false,
   "fpejo47n": true,
-  "g3hi97je": false,
   "0vtz362b": false,
-  "m2pcippw": false,
-  "8wx1nyg7": false,
   "qqxehu41": true,
-  "5st6uvb4": true,
   "77utny0s": false,
-  "6odzn4r0": false,
-  "54zxpnqn": true,
   "93m7764j": true,
-  "mtoztske": true,
-  "khqa5es6": false,
-  "5y38rgfn": false,
-  "mz5172jo": false,
-  "9q9wxzu1": false,
   "upao22w4": true,
-  "n34t0e0f": false,
-  "vbidu69b": true,
-  "c219flh4": false,
-  "llktz883": false,
   "gl69bz96": false,
   "y4u55x3i": true,
   "86eaxv4p": false,
-  "l6vwzqvq": false,
-  "kf30ib6m": false,
-  "k4xs9rne": false,
-  "tm2u7nys": false,
-  "d73e70ql": false,
+  "a9v6cubc": false,
   "ibjiav4o": false,
   "rbfavcyw": false,
   "d587l9sq": true,
@@ -78,7 +47,7 @@
   "capbgwhp": {
    "ok": true,
    "code": "ok",
-   "ms": 11519,
+   "ms": 12220,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -87,7 +56,7 @@
   "wu9ppho6": {
    "ok": true,
    "code": "ok",
-   "ms": 12343,
+   "ms": 12407,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -96,7 +65,7 @@
   "bnaqos9v": {
    "ok": true,
    "code": "ok",
-   "ms": 7481,
+   "ms": 7173,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -105,7 +74,7 @@
   "onx4npv8": {
    "ok": true,
    "code": "ok",
-   "ms": 12063,
+   "ms": 12770,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -114,32 +83,23 @@
   "15xr75nj": {
    "ok": true,
    "code": "ok",
-   "ms": 11871,
+   "ms": 11664,
    "index": 0,
    "primary": "ok"
   },
   "0vwi2utq": {
    "ok": true,
    "code": "ok",
-   "ms": 12343,
+   "ms": 11928,
    "res": "1080p",
    "variants": 4,
-   "index": 0,
-   "primary": "ok"
-  },
-  "44g8n6r3": {
-   "ok": true,
-   "code": "ok",
-   "ms": 7806,
-   "res": "1080p",
-   "variants": 1,
    "index": 0,
    "primary": "ok"
   },
   "7iicgt4o": {
    "ok": true,
    "code": "ok",
-   "ms": 7482,
+   "ms": 7164,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -148,51 +108,42 @@
   "ca91clk9": {
    "ok": true,
    "code": "ok",
-   "ms": 10994,
+   "ms": 10175,
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
   "kvcmdt68": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10419,
-   "res": "1080p",
-   "variants": 1,
-   "index": 0,
-   "primary": "ok"
-  },
-  "tbzukqiu": {
    "ok": false,
    "code": "frozen",
-   "ms": 10811,
+   "ms": 10158,
    "res": "1080p",
-   "variants": 4,
+   "variants": 1,
    "index": 0,
    "primary": "frozen"
   },
   "jj9hcutw": {
    "ok": true,
    "code": "ok",
-   "ms": 11700,
+   "ms": 11605,
    "res": "720p",
    "variants": 3,
    "index": 0,
    "primary": "ok"
   },
   "iuzsea1n": {
-   "ok": false,
-   "code": "segment_400",
-   "ms": 2024,
+   "ok": true,
+   "code": "ok",
+   "ms": 9620,
    "res": "1440p",
    "variants": 5,
    "index": 0,
-   "primary": "segment_400"
+   "primary": "ok"
   },
   "pu9fhsyl": {
    "ok": true,
    "code": "ok",
-   "ms": 12266,
+   "ms": 12182,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -201,21 +152,21 @@
   "coil5zgs": {
    "ok": true,
    "code": "ok",
-   "ms": 12025,
+   "ms": 11631,
    "index": 0,
    "primary": "ok"
   },
   "6g6d7vzq": {
    "ok": true,
    "code": "ok",
-   "ms": 10337,
+   "ms": 10071,
    "index": 0,
    "primary": "ok"
   },
   "u6wtt00b": {
    "ok": false,
    "code": "segment_400",
-   "ms": 1919,
+   "ms": 1511,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -224,52 +175,34 @@
   "n1o2abkq": {
    "ok": true,
    "code": "ok",
-   "ms": 7828,
+   "ms": 8198,
    "res": "1440p",
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
   "u1pd95xo": {
-   "ok": true,
-   "code": "ok",
-   "ms": 8933,
+   "ok": false,
+   "code": "segment_400",
+   "ms": 1972,
    "res": "1440p",
    "variants": 5,
    "index": 0,
-   "primary": "ok"
+   "primary": "segment_400"
   },
   "xkivkug2": {
    "ok": true,
    "code": "ok",
-   "ms": 8349,
+   "ms": 7772,
    "res": "720p",
    "variants": 1,
    "index": 0,
    "primary": "ok"
   },
-  "klt1cu7r": {
-   "ok": false,
-   "code": "segment_404",
-   "ms": 3748,
-   "res": "720p",
-   "variants": 1,
-   "index": 0,
-   "primary": "segment_404"
-  },
-  "fdgxk7ro": {
-   "ok": false,
-   "code": "segment_404",
-   "ms": 6913,
-   "res": "720p",
-   "variants": 1,
-   "index": 0,
-   "primary": "segment_404"
-  },
   "t8xt8bh2": {
    "ok": true,
    "code": "ok",
-   "ms": 7979,
+   "ms": 7271,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -278,25 +211,16 @@
   "uly1zdso": {
    "ok": true,
    "code": "ok",
-   "ms": 8063,
+   "ms": 7572,
    "res": "1440p",
    "variants": 5,
    "index": 0,
    "primary": "ok"
   },
-  "d19qthf8": {
-   "ok": false,
-   "code": "segment_403",
-   "ms": 1718,
-   "res": "1440p",
-   "variants": 5,
-   "index": 0,
-   "primary": "segment_403"
-  },
   "vqv261ac": {
    "ok": true,
    "code": "ok",
-   "ms": 9225,
+   "ms": 7692,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -305,139 +229,53 @@
   "anmo33fs": {
    "ok": false,
    "code": "http_403",
-   "ms": 128,
+   "ms": 291,
    "index": 0,
    "primary": "http_403"
-  },
-  "ud3k60vk": {
-   "ok": false,
-   "code": "error",
-   "ms": 435,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
-  },
-  "9z9bopta": {
-   "ok": false,
-   "code": "http_404",
-   "ms": 465,
-   "index": 0,
-   "primary": "http_404"
   },
   "u621r1eu": {
    "ok": true,
    "code": "ok",
-   "ms": 12122,
+   "ms": 11370,
    "res": "1080p",
    "variants": 4,
    "index": 0,
    "primary": "ok"
   },
-  "djxnieis": {
-   "ok": false,
-   "code": "error",
-   "ms": 130,
-   "detail": "<urlopen error [Errno -2] Name or service not known>",
-   "index": 0,
-   "primary": "error"
-  },
   "3z0kafzp": {
    "ok": false,
    "code": "http_401",
-   "ms": 522,
+   "ms": 423,
    "index": 0,
    "primary": "http_401"
-  },
-  "7phepgs3": {
-   "ok": false,
-   "code": "http_401",
-   "ms": 793,
-   "index": 0,
-   "primary": "http_401"
-  },
-  "anoja55n": {
-   "ok": false,
-   "code": "error",
-   "ms": 427,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
-  },
-  "lu0xm6ua": {
-   "ok": true,
-   "code": "ok",
-   "ms": 11457,
-   "res": "720p",
-   "variants": 3,
-   "index": 0,
-   "primary": "ok"
-  },
-  "15olhlew": {
-   "ok": false,
-   "code": "error",
-   "ms": 447,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
   },
   "681c4b4e": {
    "ok": false,
    "code": "http_401",
-   "ms": 466,
+   "ms": 338,
    "index": 0,
    "primary": "http_401"
   },
   "fpejo47n": {
    "ok": true,
    "code": "ok",
-   "ms": 11792,
+   "ms": 12222,
    "res": "720p",
    "variants": 1,
    "index": 0,
    "primary": "ok"
   },
-  "g3hi97je": {
-   "ok": false,
-   "code": "error",
-   "ms": 451,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
-  },
   "0vtz362b": {
    "ok": false,
    "code": "http_401",
-   "ms": 511,
+   "ms": 379,
    "index": 0,
    "primary": "http_401"
-  },
-  "m2pcippw": {
-   "ok": false,
-   "code": "http_404",
-   "ms": 344,
-   "index": 0,
-   "primary": "http_404"
-  },
-  "8wx1nyg7": {
-   "ok": false,
-   "code": "http_403",
-   "ms": 505,
-   "index": 0,
-   "primary": "http_403"
   },
   "qqxehu41": {
    "ok": true,
    "code": "ok",
-   "ms": 10366,
-   "res": "1080p",
-   "variants": 4,
-   "index": 0,
-   "primary": "ok"
-  },
-  "5st6uvb4": {
-   "ok": true,
-   "code": "ok",
-   "ms": 11231,
+   "ms": 10008,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -446,126 +284,39 @@
   "77utny0s": {
    "ok": false,
    "code": "segment_401",
-   "ms": 1584,
+   "ms": 1045,
    "res": "1080p",
    "variants": 4,
    "index": 0,
    "primary": "segment_401"
   },
-  "6odzn4r0": {
-   "ok": false,
-   "code": "variant_403",
-   "ms": 1043,
-   "res": "720p",
-   "variants": 3,
-   "index": 0,
-   "primary": "variant_403"
-  },
-  "54zxpnqn": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10185,
-   "res": "1080p",
-   "variants": 3,
-   "index": 0,
-   "primary": "ok"
-  },
   "93m7764j": {
    "ok": true,
    "code": "ok",
-   "ms": 11821,
+   "ms": 11813,
    "res": "720p",
    "variants": 3,
    "index": 0,
    "primary": "ok"
-  },
-  "mtoztske": {
-   "ok": true,
-   "code": "ok",
-   "ms": 12025,
-   "res": "720p",
-   "variants": 3,
-   "index": 0,
-   "primary": "ok"
-  },
-  "khqa5es6": {
-   "ok": false,
-   "code": "http_401",
-   "ms": 526,
-   "index": 0,
-   "primary": "http_401"
-  },
-  "5y38rgfn": {
-   "ok": false,
-   "code": "http_401",
-   "ms": 382,
-   "index": 0,
-   "primary": "http_401"
-  },
-  "mz5172jo": {
-   "ok": false,
-   "code": "http_403",
-   "ms": 471,
-   "index": 0,
-   "primary": "http_403"
-  },
-  "9q9wxzu1": {
-   "ok": false,
-   "code": "error",
-   "ms": 371,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
   },
   "upao22w4": {
    "ok": true,
    "code": "ok",
-   "ms": 9757,
+   "ms": 9575,
    "index": 0,
    "primary": "ok"
-  },
-  "n34t0e0f": {
-   "ok": false,
-   "code": "error",
-   "ms": 82,
-   "detail": "<urlopen error [Errno -2] Name or service not known>",
-   "index": 0,
-   "primary": "error"
-  },
-  "vbidu69b": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10469,
-   "variants": 2,
-   "index": 0,
-   "primary": "ok"
-  },
-  "c219flh4": {
-   "ok": false,
-   "code": "variant_404",
-   "ms": 1743,
-   "variants": 3,
-   "index": 0,
-   "primary": "variant_404"
-  },
-  "llktz883": {
-   "ok": false,
-   "code": "http_403",
-   "ms": 539,
-   "index": 0,
-   "primary": "http_403"
   },
   "gl69bz96": {
    "ok": false,
    "code": "http_403",
-   "ms": 118,
+   "ms": 262,
    "index": 0,
    "primary": "http_403"
   },
   "y4u55x3i": {
    "ok": true,
    "code": "ok",
-   "ms": 9190,
+   "ms": 7763,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -574,100 +325,19 @@
   "86eaxv4p": {
    "ok": false,
    "code": "http_403",
-   "ms": 76,
+   "ms": 172,
    "index": 0,
    "primary": "http_403"
   },
-  "l6vwzqvq": {
+  "a9v6cubc": {
    "ok": false,
-   "code": "http_404",
-   "ms": 474,
+   "code": "frozen",
+   "ms": 10621,
    "index": 0,
-   "primary": "http_404"
-  },
-  "kf30ib6m": {
-   "ok": false,
-   "code": "segment_401",
-   "ms": 2014,
-   "res": "1080p",
-   "variants": 4,
-   "index": 0,
-   "primary": "segment_401"
-  },
-  "k4xs9rne": {
-   "ok": false,
-   "code": "error",
-   "ms": 119,
-   "detail": "<urlopen error [Errno -2] Name or service not known>",
-   "index": 0,
-   "primary": "error"
-  },
-  "tm2u7nys": {
-   "ok": false,
-   "code": "http_404",
-   "ms": 260,
-   "index": 0,
-   "primary": "http_404"
-  },
-  "d73e70ql": {
-   "ok": false,
-   "code": "error",
-   "ms": 338,
-   "detail": "Remote end closed connection without response",
-   "index": 0,
-   "primary": "error"
+   "primary": "frozen"
   }
  },
- "found": {
-  "ud3k60vk": {
-   "url": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8",
-   "opts": [],
-   "name": "24 TV (1080p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:01+00:00"
-  },
-  "9z9bopta": {
-   "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
-   "opts": [],
-   "name": "360 (1080p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:00+00:00"
-  },
-  "7phepgs3": {
-   "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
-   "opts": [],
-   "name": "Beyaz TV (1080p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:03+00:00"
-  },
-  "8wx1nyg7": {
-   "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
-   "opts": [],
-   "name": "Haberturk TV (720p) [Not 24/7]",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:03+00:00"
-  },
-  "mz5172jo": {
-   "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
-   "opts": [],
-   "name": "NTV (Turkiye) (1080p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:03+00:00"
-  },
-  "l6vwzqvq": {
-   "url": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
-   "opts": [],
-   "name": "TV 4 (1080p)",
-   "src": "https://iptv-org.github.io/iptv/countries/tr.m3u",
-   "res": "1080p",
-   "at": "2026-12-13T01:34:01+00:00"
-  }
- },
+ "found": {},
  "link_sources": [
   {
    "url": "https://iptv-org.github.io/iptv/countries/tr.m3u",
@@ -681,7 +351,7 @@
   }
  ],
  "epg": {
-  "updated": "2026-12-13T01:34:04+00:00",
+  "updated": "2026-12-13T01:55:31+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
@@ -695,17 +365,15 @@
     "error": "<urlopen error [Errno -2] Name or service not known>"
    }
   ],
-  "matched": 36,
-  "total": 66,
-  "programmes": 1965,
+  "matched": 21,
+  "total": 35,
+  "programmes": 1231,
   "map": {
    "wu9ppho6": "AHaber.tr@SD",
    "bnaqos9v": "ANews.tr@SD",
    "onx4npv8": "APara.tr@SD",
    "15xr75nj": "ATV.tr@SD",
-   "44g8n6r3": "CNNTurk.tr@SD",
    "7iicgt4o": "DMAX.tr@SD",
-   "tbzukqiu": "KanalD.tr@SD",
    "iuzsea1n": "TRT1.tr@HD",
    "coil5zgs": "ShowTV.tr@SD",
    "6g6d7vzq": "StarTV.tr@SD",
@@ -715,26 +383,13 @@
    "uly1zdso": "TRTMuzik.tr@SD",
    "vqv261ac": "TRTTurk.tr@SD",
    "anmo33fs": "TRTSpor.tr@SD",
-   "ud3k60vk": "24TV.tr@SD",
-   "9z9bopta": "360.tr@SD",
    "u621r1eu": "ASpor.tr@SD",
-   "djxnieis": "AkitTV.tr@SD",
-   "7phepgs3": "BeyazTV.tr@SD",
-   "lu0xm6ua": "BloombergHT.tr@SD",
    "0vtz362b": "FX.tr@HD",
-   "8wx1nyg7": "HaberturkTV.tr@SD",
    "77utny0s": "Kanal7.tr@SD",
    "93m7764j": "MinikaCocuk.tr@SD",
-   "mtoztske": "MinikaGo.tr@SD",
-   "khqa5es6": "NationalGeographic.tr@SD",
-   "mz5172jo": "NTV.tr@SD",
    "upao22w4": "StarTV.tr@SD",
-   "llktz883": "tv2.tr@SD",
    "gl69bz96": "TRTBelgesel.tr@SD",
-   "y4u55x3i": "TRTKurdi.tr@SD",
-   "kf30ib6m": "TV8.tr@SD",
-   "tm2u7nys": "TVNET.tr@SD",
-   "d73e70ql": "UlkeTV.tr@SD"
+   "y4u55x3i": "TRTKurdi.tr@SD"
   }
  }
 }
