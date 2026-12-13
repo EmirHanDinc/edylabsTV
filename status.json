@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T23:55:29+00:00",
+ "updated": "2026-12-13T00:59:48+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -13,7 +13,7 @@
   "kvcmdt68": true,
   "tbzukqiu": true,
   "jj9hcutw": true,
-  "iuzsea1n": false,
+  "iuzsea1n": true,
   "pu9fhsyl": true,
   "coil5zgs": true,
   "6g6d7vzq": true,
@@ -79,13 +79,13 @@
  },
  "active": {},
  "epg": {
-  "updated": "2026-12-12T23:55:28+00:00",
+  "updated": "2026-12-13T00:59:48+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "ok": true,
     "channels": 178,
-    "programmes": 14945
+    "programmes": 10628
    },
    {
     "url": "https://streams.uzunmuhalefet.com/epg/tr.xml",
@@ -95,7 +95,7 @@
   ],
   "matched": 36,
   "total": 66,
-  "programmes": 2036,
+  "programmes": 1965,
   "map": {
    "wu9ppho6": "AHaber.tr@SD",
    "bnaqos9v": "ANews.tr@SD",
