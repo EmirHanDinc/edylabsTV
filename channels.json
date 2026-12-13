@@ -98,16 +98,6 @@
       "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
     },
     {
-      "id": "44g8n6r3",
-      "enabled": true,
-      "name": "CNN Turk",
-      "tvg_id": "CNNTurk.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png",
-      "group": "Haber",
-      "opts": [],
-      "url": "http://85.117.61.84/cnnturk/index.m3u8"
-    },
-    {
       "id": "7iicgt4o",
       "enabled": true,
       "name": "DMAX (Turkiye)",
@@ -136,16 +126,6 @@
       "group": "Diğer",
       "opts": [],
       "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
-    },
-    {
-      "id": "tbzukqiu",
-      "enabled": true,
-      "name": "Kanal D (Turkiye)",
-      "tvg_id": "KanalD.tr@SD",
-      "logo": "https://i.imgur.com/9o1atM6.png",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3"
     },
     {
       "id": "jj9hcutw",
@@ -239,26 +219,6 @@
       "url": "https://tv-e-okul01.medya.trt.com.tr/master.m3u8"
     },
     {
-      "id": "klt1cu7r",
-      "enabled": true,
-      "name": "TRT EBA Ilkokul",
-      "tvg_id": "TRTEBAIlkokul.tr@SD",
-      "logo": "https://i.imgur.com/CRBfZi4.png",
-      "group": "Eğitim",
-      "opts": [],
-      "url": "https://tv-e-okul00.medya.trt.com.tr/master.m3u8"
-    },
-    {
-      "id": "fdgxk7ro",
-      "enabled": true,
-      "name": "TRT EBA Lise",
-      "tvg_id": "TRTEBALise.tr@SD",
-      "logo": "https://i.imgur.com/vj2L2L2.png",
-      "group": "Eğitim",
-      "opts": [],
-      "url": "https://tv-e-okul02.medya.trt.com.tr/master.m3u8"
-    },
-    {
       "id": "t8xt8bh2",
       "enabled": true,
       "name": "TRT Haber",
@@ -277,16 +237,6 @@
       "group": "Müzik",
       "opts": [],
       "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
-    },
-    {
-      "id": "d19qthf8",
-      "enabled": true,
-      "name": "TRT Spor Yildiz",
-      "tvg_id": "TRTSporYildiz.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg/960px-TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg.png",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor"
     },
     {
       "id": "vqv261ac",
@@ -310,30 +260,6 @@
       "enabled": true
     },
     {
-      "name": "24 TV",
-      "tvg_id": "24TV.tr@SD",
-      "logo": "https://i.imgur.com/8FO41es.png",
-      "chno": "",
-      "group": "Haber",
-      "opts": [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 Macintosh; Intel Mac OS X 10_14_5 AppleWebKit/537.36 KHTML, like Gecko Chrome/76.0.3809.25 Safari/537.36"
-      ],
-      "url": "https://mn-nl.mncdn.com/kanal24/smil:kanal24.smil/playlist.m3u8",
-      "id": "ud3k60vk",
-      "enabled": true
-    },
-    {
-      "name": "360 TV",
-      "tvg_id": "360.tr@SD",
-      "logo": "https://i.imgur.com/agn47sQ.png",
-      "chno": "",
-      "group": "Haber",
-      "opts": [],
-      "url": "https://turkmedya-live.ercdn.net/tv360/tv360.m3u8",
-      "id": "9z9bopta",
-      "enabled": true
-    },
-    {
       "name": "A Spor",
       "tvg_id": "ASpor.tr@SD",
       "logo": "https://i.imgur.com/ZhkZzLf.png",
@@ -345,17 +271,6 @@
       "enabled": true
     },
     {
-      "name": "Akit TV",
-      "tvg_id": "AkitTV.tr@SD",
-      "logo": "https://i.imgur.com/oGto929.png",
-      "chno": "",
-      "group": "Haber",
-      "opts": [],
-      "url": "https://akittv-live.ercdn.net/akittv/akittv.m3u8",
-      "id": "djxnieis",
-      "enabled": true
-    },
-    {
       "name": "BabyTV Turkiye",
       "tvg_id": "BabyTV.uk@Turkiye",
       "logo": "https://i.imgur.com/4BDJ5FT.png",
@@ -364,50 +279,6 @@
       "opts": [],
       "url": "https://saran-live.ercdn.net/babytv/index.m3u8",
       "id": "3z0kafzp",
-      "enabled": true
-    },
-    {
-      "name": "Beyaz TV",
-      "tvg_id": "BeyazTV.tr@SD",
-      "logo": "https://i.imgur.com/uykIdML.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://beyaztv.daioncdn.net/beyaztv/beyaztv.m3u8?app=fcd5c66b-da9d-44ba-a410-4f34805c397d&ce=3",
-      "id": "7phepgs3",
-      "enabled": true
-    },
-    {
-      "name": "Bizimev TV",
-      "tvg_id": "BizimevTV.tr@SD",
-      "logo": "https://i.imgur.com/eJa6sFY.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/blutv_bizimev/bizimev_sd.smil/playlist.m3u8",
-      "id": "anoja55n",
-      "enabled": true
-    },
-    {
-      "name": "Bloomberg HT",
-      "tvg_id": "BloombergHT.tr@SD",
-      "logo": "https://i.imgur.com/bmkXfIE.png",
-      "chno": "",
-      "group": "Ekonomi",
-      "opts": [],
-      "url": "https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8",
-      "id": "lu0xm6ua",
-      "enabled": true
-    },
-    {
-      "name": "CGTN Documentary",
-      "tvg_id": "CGTNDocumentary.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/CGTN_Documentary_logo.png/960px-CGTN_Documentary_logo.png",
-      "chno": "",
-      "group": "Belgesel",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/dogusdyg_drone/cgtn/playlist.m3u8",
-      "id": "15olhlew",
       "enabled": true
     },
     {
@@ -433,17 +304,6 @@
       "enabled": true
     },
     {
-      "name": "Flash TV",
-      "tvg_id": "FlashTV.tr@SD",
-      "logo": "https://i.imgur.com/L0NHKBM.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/blutv_flashtv/live.m3u8",
-      "id": "g3hi97je",
-      "enabled": true
-    },
-    {
       "name": "FX",
       "tvg_id": "FX.tr@HD",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/FX_International_logo.svg/960px-FX_International_logo.svg.png",
@@ -452,28 +312,6 @@
       "opts": [],
       "url": "https://saran-live.ercdn.net/fx/index.m3u8",
       "id": "0vtz362b",
-      "enabled": true
-    },
-    {
-      "name": "GZT",
-      "tvg_id": "GZT.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/GZT_logo.svg/960px-GZT_logo.svg.png",
-      "chno": "",
-      "group": "Belgesel",
-      "opts": [],
-      "url": "https://gzttv-live.lg.mncdn.com/gzttv/gzttv/playlist.m3u8",
-      "id": "m2pcippw",
-      "enabled": true
-    },
-    {
-      "name": "Habertürk TV",
-      "tvg_id": "HaberturkTV.tr@SD",
-      "logo": "https://i.imgur.com/6Tw3rUp.png",
-      "chno": "",
-      "group": "Haber",
-      "opts": [],
-      "url": "https://ciner-live.daioncdn.net/haberturktv/haberturktv.m3u8",
-      "id": "8wx1nyg7",
       "enabled": true
     },
     {
@@ -488,17 +326,6 @@
       "enabled": true
     },
     {
-      "name": "HTSpor TV",
-      "tvg_id": "HTSporTV.tr@SD",
-      "logo": "https://www.htspor.com/images/manifest/social-share-logo.png",
-      "chno": "",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
-      "id": "5st6uvb4",
-      "enabled": true
-    },
-    {
       "name": "Kanal 7",
       "tvg_id": "Kanal7.tr@SD",
       "logo": "https://i.imgur.com/0gq9xOm.png",
@@ -507,28 +334,6 @@
       "opts": [],
       "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
       "id": "77utny0s",
-      "enabled": true
-    },
-    {
-      "name": "KRAL Pop TV",
-      "tvg_id": "KralPopTV.tr@SD",
-      "logo": "https://i.imgur.com/ch365lh.png",
-      "chno": "",
-      "group": "Müzik",
-      "opts": [],
-      "url": "https://dogus-live.daioncdn.net/kralpoptv/playlist.m3u8",
-      "id": "6odzn4r0",
-      "enabled": true
-    },
-    {
-      "name": "Mekameleen TV",
-      "tvg_id": "MekameleenTV.tr@SD",
-      "logo": "https://i.imgur.com/q7iVchl.png",
-      "chno": "",
-      "group": "Haber",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
-      "id": "54zxpnqn",
       "enabled": true
     },
     {
@@ -543,61 +348,6 @@
       "enabled": true
     },
     {
-      "name": "Minika Go",
-      "tvg_id": "MinikaGo.tr@SD",
-      "logo": "https://i.imgur.com/qIoipDq.png",
-      "chno": "",
-      "group": "Çocuk",
-      "opts": [],
-      "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
-      "id": "mtoztske",
-      "enabled": true
-    },
-    {
-      "name": "National Geographic",
-      "tvg_id": "NationalGeographic.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
-      "chno": "",
-      "group": "Belgesel",
-      "opts": [],
-      "url": "https://saran-live.ercdn.net/natgeohd/index.m3u8",
-      "id": "khqa5es6",
-      "enabled": true
-    },
-    {
-      "name": "National Geographic Wild",
-      "tvg_id": "NationalGeographicWild.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",
-      "chno": "",
-      "group": "Belgesel",
-      "opts": [],
-      "url": "https://saran-live.ercdn.net/natgeowild/index.m3u8",
-      "id": "5y38rgfn",
-      "enabled": true
-    },
-    {
-      "name": "NTV",
-      "tvg_id": "NTV.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://dogus-live.daioncdn.net/ntv/ntv.m3u8",
-      "id": "mz5172jo",
-      "enabled": true
-    },
-    {
-      "name": "Number 1 Türk",
-      "tvg_id": "Number1Turk.tr@SD",
-      "logo": "https://i.imgur.com/18zjk3q.png",
-      "chno": "",
-      "group": "Müzik",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/blutv_nr1turk2/live.m3u8",
-      "id": "9q9wxzu1",
-      "enabled": true
-    },
-    {
       "name": "Star TV",
       "tvg_id": "StarTV.tr@SD",
       "logo": "https://i.imgur.com/9O3DHRB.png",
@@ -606,50 +356,6 @@
       "opts": [],
       "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=8l4w3lst4co5&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3",
       "id": "upao22w4",
-      "enabled": true
-    },
-    {
-      "name": "Tabii Spor 6",
-      "tvg_id": "TabiiSpor6.tr@SD",
-      "logo": "https://cms-tabii-public-image.tabii.com/int/w300/43020.jpeg",
-      "chno": "",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://vbtob9hyq58eiophct5qctxr2.medya.trt.com.tr/master.m3u8",
-      "id": "n34t0e0f",
-      "enabled": true
-    },
-    {
-      "name": "TBMM TV",
-      "tvg_id": "TBMMTV.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
-      "id": "vbidu69b",
-      "enabled": true
-    },
-    {
-      "name": "Tele 1",
-      "tvg_id": "Tele1.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
-      "id": "c219flh4",
-      "enabled": true
-    },
-    {
-      "name": "Teve2",
-      "tvg_id": "tv2.tr@SD",
-      "logo": "https://i.imgur.com/rsoSLih.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://demiroren-live.daioncdn.net/teve2/teve2.m3u8",
-      "id": "llktz883",
       "enabled": true
     },
     {
@@ -686,59 +392,16 @@
       "enabled": true
     },
     {
-      "name": "TV4",
-      "tvg_id": "TV4.tr@SD",
-      "logo": "https://i.imgur.com/UpsQsbd.png",
+      "name": "beIN Sports 1 Turk",
+      "tvg_id": "beINSports1Turk.tr@SD",
+      "logo": "https://images.seeklogo.com/logo-png/48/1/bein-sports-1-logo-png_seeklogo-481583.png",
       "chno": "",
-      "group": "Ulusal",
+      "group": "Spor",
       "opts": [],
-      "url": "https://turkmedya-live.ercdn.net/tv4/tv4.m3u8",
-      "id": "l6vwzqvq",
-      "enabled": true
-    },
-    {
-      "name": "TV 8",
-      "tvg_id": "TV8.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-      "id": "kf30ib6m",
-      "enabled": true
-    },
-    {
-      "name": "TV 100",
-      "tvg_id": "TV100.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/0/0f/TV100_logo.png/960px-TV100_logo.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://tv100-live.daioncdn.net/tv100/tv100.m3u8",
-      "id": "k4xs9rne",
-      "enabled": true
-    },
-    {
-      "name": "TVNET",
-      "tvg_id": "TVNET.tr@SD",
-      "logo": "https://i.imgur.com/mQo8yWQ.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://tvnet-live.lg.mncdn.com/tvnet/tvnet/playlist.m3u8",
-      "id": "tm2u7nys",
-      "enabled": true
-    },
-    {
-      "name": "Ülke TV",
-      "tvg_id": "UlkeTV.tr@SD",
-      "logo": "https://i.imgur.com/wdWR7Qk.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://mn-nl.mncdn.com/blutv_ulketv2/live.m3u8",
-      "id": "d73e70ql",
-      "enabled": true
+      "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+      "id": "a9v6cubc",
+      "enabled": true,
+      "backups": []
     }
   ],
   "movies": [
@@ -846,5 +509,6 @@
         }
       ]
     }
-  ]
+  ],
+  "link_sources": []
 }
