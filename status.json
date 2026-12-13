@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:23:40+00:00",
+ "updated": "2026-12-13T20:28:48+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -8,10 +8,10 @@
   "15xr75nj": true,
   "0vwi2utq": true,
   "7iicgt4o": true,
-  "ca91clk9": false,
+  "ca91clk9": true,
   "kvcmdt68": true,
   "jj9hcutw": false,
-  "iuzsea1n": false,
+  "iuzsea1n": true,
   "pu9fhsyl": true,
   "coil5zgs": true,
   "6g6d7vzq": true,
@@ -28,7 +28,7 @@
   "681c4b4e": false,
   "fpejo47n": true,
   "0vtz362b": false,
-  "qqxehu41": true,
+  "qqxehu41": false,
   "77utny0s": false,
   "93m7764j": true,
   "upao22w4": true,
@@ -37,6 +37,7 @@
   "86eaxv4p": false,
   "a9v6cubc": false,
   "8t8g9g53": false,
+  "vi5vxsuy": false,
   "ibjiav4o": false,
   "rbfavcyw": false,
   "d587l9sq": true,
@@ -48,7 +49,7 @@
   "capbgwhp": {
    "ok": true,
    "code": "ok",
-   "ms": 12796,
+   "ms": 12697,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -57,7 +58,7 @@
   "wu9ppho6": {
    "ok": true,
    "code": "ok",
-   "ms": 14609,
+   "ms": 11788,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -66,7 +67,7 @@
   "bnaqos9v": {
    "ok": true,
    "code": "ok",
-   "ms": 7609,
+   "ms": 7425,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -75,7 +76,7 @@
   "onx4npv8": {
    "ok": true,
    "code": "ok",
-   "ms": 12872,
+   "ms": 11858,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -84,14 +85,14 @@
   "15xr75nj": {
    "ok": true,
    "code": "ok",
-   "ms": 21404,
+   "ms": 20677,
    "index": 0,
    "primary": "ok"
   },
   "0vwi2utq": {
    "ok": true,
    "code": "ok",
-   "ms": 12388,
+   "ms": 13315,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -100,24 +101,24 @@
   "7iicgt4o": {
    "ok": true,
    "code": "ok",
-   "ms": 7593,
+   "ms": 7349,
    "res": "1080p",
    "variants": 1,
    "index": 0,
    "primary": "ok"
   },
   "ca91clk9": {
-   "ok": false,
-   "code": "frozen",
-   "ms": 10934,
+   "ok": true,
+   "code": "ok",
+   "ms": 10733,
    "variants": 5,
    "index": 0,
-   "primary": "frozen"
+   "primary": "ok"
   },
   "kvcmdt68": {
    "ok": true,
    "code": "ok",
-   "ms": 10703,
+   "ms": 10493,
    "res": "1080p",
    "variants": 1,
    "index": 0,
@@ -126,7 +127,7 @@
   "jj9hcutw": {
    "ok": false,
    "code": "timeout",
-   "ms": 11782,
+   "ms": 11433,
    "res": "720p",
    "variants": 3,
    "detail": "The read operation timed out",
@@ -134,18 +135,18 @@
    "primary": "timeout"
   },
   "iuzsea1n": {
-   "ok": false,
-   "code": "segment_400",
-   "ms": 2606,
+   "ok": true,
+   "code": "ok",
+   "ms": 9201,
    "res": "1440p",
    "variants": 5,
    "index": 0,
-   "primary": "segment_400"
+   "primary": "ok"
   },
   "pu9fhsyl": {
    "ok": true,
    "code": "ok",
-   "ms": 12696,
+   "ms": 12510,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -154,21 +155,21 @@
   "coil5zgs": {
    "ok": true,
    "code": "ok",
-   "ms": 14521,
+   "ms": 11482,
    "index": 0,
    "primary": "ok"
   },
   "6g6d7vzq": {
    "ok": true,
    "code": "ok",
-   "ms": 12162,
+   "ms": 10274,
    "index": 0,
    "primary": "ok"
   },
   "u6wtt00b": {
    "ok": false,
    "code": "segment_400",
-   "ms": 2358,
+   "ms": 1707,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -177,7 +178,7 @@
   "n1o2abkq": {
    "ok": true,
    "code": "ok",
-   "ms": 8833,
+   "ms": 8493,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -186,7 +187,7 @@
   "u1pd95xo": {
    "ok": true,
    "code": "ok",
-   "ms": 9218,
+   "ms": 8625,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -195,7 +196,7 @@
   "xkivkug2": {
    "ok": true,
    "code": "ok",
-   "ms": 7583,
+   "ms": 8379,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -204,7 +205,7 @@
   "t8xt8bh2": {
    "ok": true,
    "code": "ok",
-   "ms": 8012,
+   "ms": 8542,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -213,7 +214,7 @@
   "uly1zdso": {
    "ok": true,
    "code": "ok",
-   "ms": 8527,
+   "ms": 8597,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -222,7 +223,7 @@
   "vqv261ac": {
    "ok": true,
    "code": "ok",
-   "ms": 9759,
+   "ms": 8950,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -231,14 +232,14 @@
   "anmo33fs": {
    "ok": false,
    "code": "http_403",
-   "ms": 30,
+   "ms": 367,
    "index": 0,
    "primary": "http_403"
   },
   "u621r1eu": {
    "ok": true,
    "code": "ok",
-   "ms": 13746,
+   "ms": 11847,
    "res": "1080p",
    "variants": 4,
    "index": 0,
@@ -247,21 +248,21 @@
   "3z0kafzp": {
    "ok": false,
    "code": "http_401",
-   "ms": 651,
+   "ms": 483,
    "index": 0,
    "primary": "http_401"
   },
   "681c4b4e": {
    "ok": false,
    "code": "http_401",
-   "ms": 492,
+   "ms": 489,
    "index": 0,
    "primary": "http_401"
   },
   "fpejo47n": {
    "ok": true,
    "code": "ok",
-   "ms": 11733,
+   "ms": 10401,
    "res": "720p",
    "variants": 1,
    "index": 0,
@@ -270,32 +271,30 @@
   "0vtz362b": {
    "ok": false,
    "code": "http_401",
-   "ms": 492,
+   "ms": 529,
    "index": 0,
    "primary": "http_401"
   },
   "qqxehu41": {
-   "ok": true,
-   "code": "ok",
-   "ms": 10462,
-   "res": "1080p",
-   "variants": 4,
+   "ok": false,
+   "code": "timeout",
+   "ms": 14459,
+   "detail": "<urlopen error _ssl.c:994: The handshake operation timed out>",
    "index": 0,
-   "primary": "ok"
+   "primary": "timeout"
   },
   "77utny0s": {
    "ok": false,
-   "code": "segment_401",
-   "ms": 1480,
-   "res": "1080p",
-   "variants": 4,
+   "code": "timeout",
+   "ms": 10462,
+   "detail": "The read operation timed out",
    "index": 0,
-   "primary": "segment_401"
+   "primary": "timeout"
   },
   "93m7764j": {
    "ok": true,
    "code": "ok",
-   "ms": 12340,
+   "ms": 12395,
    "res": "720p",
    "variants": 3,
    "index": 0,
@@ -304,21 +303,21 @@
   "upao22w4": {
    "ok": true,
    "code": "ok",
-   "ms": 10242,
+   "ms": 9951,
    "index": 0,
    "primary": "ok"
   },
   "gl69bz96": {
    "ok": false,
    "code": "http_403",
-   "ms": 38,
+   "ms": 295,
    "index": 0,
    "primary": "http_403"
   },
   "y4u55x3i": {
    "ok": true,
    "code": "ok",
-   "ms": 11008,
+   "ms": 7956,
    "res": "1440p",
    "variants": 5,
    "index": 0,
@@ -327,21 +326,28 @@
   "86eaxv4p": {
    "ok": false,
    "code": "http_403",
-   "ms": 72,
+   "ms": 185,
    "index": 0,
    "primary": "http_403"
   },
   "a9v6cubc": {
    "ok": false,
    "code": "http_429",
-   "ms": 41,
+   "ms": 89,
    "index": 0,
    "primary": "http_429"
   },
   "8t8g9g53": {
    "ok": false,
    "code": "http_429",
-   "ms": 42,
+   "ms": 41,
+   "index": 0,
+   "primary": "http_429"
+  },
+  "vi5vxsuy": {
+   "ok": false,
+   "code": "http_429",
+   "ms": 52,
    "index": 0,
    "primary": "http_429"
   }
@@ -360,7 +366,7 @@
   }
  ],
  "epg": {
-  "updated": "2026-12-13T16:23:40+00:00",
+  "updated": "2026-12-13T20:28:48+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
@@ -375,7 +381,7 @@
    }
   ],
   "matched": 22,
-  "total": 36,
+  "total": 37,
   "programmes": 1254,
   "map": {
    "wu9ppho6": "AHaber.tr@SD",
