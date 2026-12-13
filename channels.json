@@ -403,6 +403,18 @@
       "id": "a9v6cubc",
       "enabled": true,
       "backups": []
+    },
+    {
+      "id": "8t8g9g53",
+      "enabled": true,
+      "name": "kanal",
+      "url": "https://vavoo.to/vavoo-iptv/play/35317279904b909276b540",
+      "group": "Ulusal",
+      "logo": "",
+      "tvg_id": "",
+      "chno": "",
+      "opts": [],
+      "backups": []
     }
   ],
   "movies": [
