@@ -89,14 +89,132 @@ def alive(url, headers):
         return False
 
 
+# ---- derin kontrol: liste → kalite → son parça (görüntü verisi) → yayın ilerliyor mu
+
+def _get(url, headers, rng=None, limit=400000):
+    h = dict(headers)
+    if rng:
+        h["Range"] = rng
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return r.status, r.geturl(), r.read(limit)
+
+
+def looks_like_media(b):
+    if not b or len(b) < 4:
+        return False
+    if b[0] == 0x47 and (len(b) < 189 or b[188] == 0x47):
+        return True
+    if b[4:8] in (b"ftyp", b"styp", b"moof", b"sidx", b"moov"):
+        return True
+    if b[:3] == b"ID3":
+        return True
+    if b[0] == 0xFF and (b[1] & 0xF6) == 0xF0:
+        return True
+    if b[:4] == b"\x1a\x45\xdf\xa3":
+        return True
+    return False
+
+
+def parse_media(text):
+    lines = [l.strip() for l in text.splitlines()]
+    segs = []
+    for i, l in enumerate(lines):
+        if l.startswith("#EXTINF"):
+            j = i + 1
+            while j < len(lines) and (not lines[j] or lines[j].startswith("#")):
+                j += 1
+            if j < len(lines):
+                segs.append(lines[j])
+    seq = re.search(r"#EXT-X-MEDIA-SEQUENCE:(\d+)", text)
+    tgt = re.search(r"#EXT-X-TARGETDURATION:([\d.]+)", text)
+    key = re.search(r"#EXT-X-KEY:[^\n]*METHOD=([A-Z0-9-]+)", text)
+    return {"segs": segs, "seq": int(seq.group(1)) if seq else 0, "target": float(tgt.group(1)) if tgt else 6.0,
+            "ended": "#EXT-X-ENDLIST" in text, "encrypted": bool(key and key.group(1) != "NONE")}
+
+
+def deep_check(url, headers, freshness=True):
+    import time
+    from urllib.parse import urljoin
+    from urllib.error import HTTPError
+    t0 = time.time()
+    info = {}
+
+    def out(code, **extra):
+        return {"ok": code == "ok", "code": code, "ms": int((time.time() - t0) * 1000), **info, **extra}
+
+    try:
+        st, base, buf = _get(url, headers)
+        text = buf.decode("utf-8", "ignore")
+        if not text.lstrip().startswith("#EXTM3U"):
+            return out("ok", kind="direct") if looks_like_media(buf) else out("not_stream")
+        media_url = base
+        if "#EXT-X-STREAM-INF" in text:
+            lines = [l.strip() for l in text.splitlines()]
+            vars_ = []
+            for i, l in enumerate(lines):
+                if l.startswith("#EXT-X-STREAM-INF"):
+                    j = i + 1
+                    while j < len(lines) and (not lines[j] or lines[j].startswith("#")):
+                        j += 1
+                    res = re.search(r"RESOLUTION=(\d+)x(\d+)", l)
+                    bw = re.search(r"[^-]BANDWIDTH=(\d+)", l)
+                    if j < len(lines):
+                        vars_.append({"uri": lines[j], "h": int(res.group(2)) if res else 0, "bw": int(bw.group(1)) if bw else 0})
+            if not vars_:
+                return out("empty")
+            best = max(vars_, key=lambda v: v["h"])
+            if best["h"]:
+                info["res"] = "%dp" % best["h"]
+            info["variants"] = len(vars_)
+            pick = min(vars_, key=lambda v: v["bw"] or 1 << 60)
+            media_url = urljoin(base, pick["uri"])
+            try:
+                st, media_url, buf = _get(media_url, headers)
+            except HTTPError as e:
+                return out("variant_%d" % e.code)
+            text = buf.decode("utf-8", "ignore")
+        m = parse_media(text)
+        if not m["segs"]:
+            return out("empty")
+        seg = urljoin(media_url, m["segs"][-1])
+        try:
+            st, _, sb = _get(seg, headers, "bytes=0-1879", 4096)
+        except HTTPError as e:
+            return out("segment_%d" % e.code)
+        if not sb or (not m["encrypted"] and not looks_like_media(sb)):
+            return out("bad_segment")
+        if m["ended"]:
+            return out("ended")
+        if freshness:
+            time.sleep(min(max(m["target"], 2), 8) + 0.5)
+            try:
+                _, _, buf2 = _get(media_url, headers)
+                m2 = parse_media(buf2.decode("utf-8", "ignore"))
+                if m2["seq"] == m["seq"] and m2["segs"][-1:] == m["segs"][-1:]:
+                    return out("frozen")
+            except Exception:
+                pass
+        return out("ok")
+    except HTTPError as e:
+        return out("http_%d" % e.code)
+    except Exception as e:
+        name = type(e).__name__
+        return out("timeout" if "timeout" in str(e).lower() or "timed out" in str(e).lower() or name in ("TimeoutError", "socket.timeout") else "error", detail=str(e)[:120])
+
+
 def check_item(item):
-    """(ana link çalışıyor mu, kullanılacak linkin sırası)"""
+    """(ana link çalışıyor mu, kullanılacak linkin sırası, ayrıntı)"""
     h = headers_for(item)
     urls = urls_of(item)
+    first = None
     for i, u in enumerate(urls):
-        if alive(u, h):
-            return (i == 0, i)
-    return (False, 0)
+        r = deep_check(u, h)
+        if first is None:
+            first = r
+        if r["ok"]:
+            return (i == 0, i, {**r, "index": i, "primary": first["code"]})
+    return (False, 0, {**(first or {"code": "error"}), "index": 0, "primary": (first or {}).get("code", "error")})
 
 
 # ------------------------------------------------------------------ EPG
@@ -339,6 +457,7 @@ def main():
     results = {k: v[0] for k, v in ch_res.items()}
     results.update(mv_res)
     active = {k: v[1] for k, v in ch_res.items() if v[1] > 0}
+    details = {k: v[2] for k, v in ch_res.items()}
 
     # 2) EPG (günde bir kez ya da istendiğinde; aksi halde önceki eşleşmeler korunur)
     epg = prev.get("epg") or {}
@@ -363,6 +482,7 @@ def main():
         "updated": dt.datetime.now(UTC).isoformat(timespec="seconds"),
         "results": results,
         "active": active,
+        "details": details,
         "epg": epg,
     }
     with open("status.json", "w", encoding="utf-8") as f:
@@ -370,7 +490,8 @@ def main():
 
     count = lambda ls: sum(1 for l in ls if l.startswith("#EXTINF"))
     print("Kanal: %d, film: %d, dizi bölümü: %d" % (count(live), count(mov), count(ser)))
-    print("Ana linki çalışmayan: " + (", ".join(c["name"] for c in chans if not results.get(c["id"])) or "yok"))
+    bad = [(c["name"], details[c["id"]]["code"]) for c in chans if not ch_res[c["id"]][0] and c["id"] not in active]
+    print("Yayın vermeyen: " + (", ".join("%s (%s)" % x for x in bad) or "yok"))
     print("Yedeğe geçen: " + (", ".join(c["name"] for c in chans if c["id"] in active) or "yok"))
     if epg:
         print("EPG: %s/%s kanal eşleşti, %s program" % (epg.get("matched"), epg.get("total"), epg.get("programmes")))

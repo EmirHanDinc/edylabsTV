@@ -258,6 +258,7 @@ Bundan sonra her cihazda sadece şifre sorulur. ✅
 | Sırala | Satırı soldaki ⠿ tutamaçtan sürükle |
 | Toplu işlem | Satırları seç → Aç / Kapat / Kategoriye taşı / Sil |
 | Test | ▶ butonu yayını panelin içinde açar |
+| Yayınları tara | Kanalları gerçek izleyici gibi açar: liste, kalite, görüntü verisi ve yayının ilerleyip ilerlemediği kontrol edilir. Seçili kanal varsa sadece onlar, yoksa görünenler taranır |
 
 </details>
 
@@ -427,6 +428,25 @@ Cloudflare'deki <code>USERS_KEY</code> paneldekiyle birebir aynı değil (başta
 <summary><b>Cloudflare editörü salt okunur açılıyor</b></summary>
 <br>
 Bir sürüm (version) ekranındasın. Worker sayfasında sağ üstteki <b>Edit code</b>'a bas. Worker Git'e bağlıysa sil ve <b>Hello World</b> ile yeniden oluştur (aynı adı verirsen adres değişmez).
+</details>
+
+<details>
+<summary><b>Tarama sonuçları ne anlama geliyor?</b></summary>
+<br>
+
+| Sonuç | Anlamı |
+|:--|:--|
+| 🟢 Yayında | Liste açıldı, video parçasında görüntü verisi var, yayın ilerliyor |
+| 🟠 Yedekte | Ana adres çalışmıyor, yedek adres kullanılıyor |
+| 🔴 Donmuş | Liste açılıyor ama birkaç saniyede ilerlemiyor |
+| 🔴 Erişim engelli | Sunucu reddetti (403): bölge kısıtı ya da süresi dolmuş link |
+| 🔴 Bulunamadı | Adres artık yok (404) |
+| 🔴 Boş liste / Görüntü yok | Liste var ama içinde oynatılabilir video yok |
+| 🔴 Canlı değil | Bitmiş bir kayıt, canlı yayın değil |
+| 🔴 Yayın değil | Adres bir web sayfası ya da başka bir dosya |
+| 🔴 Zaman aşımı | Sunucu 9 saniyede cevap vermedi |
+
+Panelden yapılan tarama Cloudflare üzerinden, otomatik kontrol GitHub sunucularından yapılır. Tarama çubuğunda hangi konumdan tarandığı yazar.
 </details>
 
 <details>

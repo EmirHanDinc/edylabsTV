@@ -165,7 +165,7 @@ aside .brand{padding:4px 8px 18px}
       .bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--acc);border-radius:var(--r);padding:8px 10px;margin-bottom:12px}
       .bulk select{width:auto;padding:6px 10px;font-size:14px}
       .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-      .lh,.ch{display:grid;grid-template-columns:22px 22px 40px 52px minmax(0,1fr) 150px 92px 52px 118px;gap:10px;align-items:center;padding:8px 12px}
+      .lh,.ch{display:grid;grid-template-columns:22px 22px 40px 52px minmax(0,1fr) 150px 128px 52px 118px;gap:10px;align-items:center;padding:8px 12px}
       .lh{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);font-weight:500}
       .ch{border-bottom:1px solid var(--line);background:var(--card)}
       .ch:last-child{border-bottom:0}
@@ -193,6 +193,13 @@ aside .brand{padding:4px 8px 18px}
       .sd i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
       .sd.ok i{background:var(--ok)}.sd.bad i{background:var(--bad)}
       .ghost{opacity:.4;background:var(--card2)}
+      .scanbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:12px}
+      .sbar{flex:1 1 200px;height:8px;border-radius:8px;background:var(--card2);overflow:hidden}
+      .sbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+      .scanbar.done .sbar i{background:var(--ok)}
+      .spin{width:10px;height:10px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;display:inline-block;animation:rot .8s linear infinite}
+      @keyframes rot{to{transform:rotate(360deg)}}
+      .sd small{color:var(--mute);font-size:11px}
       @media(max-width:900px){.lh{display:none}.ch{grid-template-columns:22px 22px 48px minmax(0,1fr) 44px;grid-template-areas:"d c l n s" ". . . g a";row-gap:6px}.ch .drag{grid-area:d}.ch .ckc{grid-area:c}.ch .num,.ch .sdc{display:none}.ch .lgc{grid-area:l}.ch .nm{grid-area:n}.ch .grc{grid-area:g}.ch .swc{grid-area:s}.ch .acts{grid-area:a}}
       </style>
       <section id="pCh">
@@ -212,7 +219,17 @@ aside .brand{padding:4px 8px 18px}
           <button id="compactBtn" title="Sıkı görünüm"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Sıkı</button>
           <button class="p" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Kanal ekle</button>
           <button id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>İçe aktar</button>
+          <button id="scanBtn" title="Kanalları gerçek izleyici gibi açıp yayın verip vermediklerini kontrol eder"><svg class="i" viewBox="0 0 24 24"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Yayınları tara</button>
           <button id="fixBtn" title="Kopyaları sil, adları ve kategorileri düzelt"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Liste bakımı</button>
+        </div>
+        <div class="scanbar hide" id="scanBar">
+          <b id="scanTitle" style="font-size:14px">Yayınlar taranıyor</b>
+          <div class="sbar"><i id="scanFill"></i></div>
+          <span id="scanTxt" class="mute" style="font-size:13px"></span>
+          <button class="sm" id="scanStop">Durdur</button>
+          <button class="sm hide" id="scanSelBad">Sorunluları seç</button>
+          <button class="sm hide" id="scanOffBad">Sorunluları kapat</button>
+          <button class="sm g hide" id="scanClose" aria-label="Kapat">✕</button>
         </div>
         <div class="bulk hide" id="bulk">
           <b id="bulkN">0 seçili</b>
@@ -455,7 +472,7 @@ video{width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;display:bl
       <div><label for="eName">Kanal adı</label><input id="eName"></div>
       <div><label for="eCat">Kategori</label><select id="eCat" data-cat="live"></select></div>
     </div>
-    <div style="margin-bottom:12px"><label for="eUrl">Yayın adresi (.m3u8)</label><input id="eUrl" placeholder="https://..."></div>
+    <div style="margin-bottom:12px"><label for="eUrl">Yayın adresi (.m3u8)</label><input id="eUrl" placeholder="https://..."><div class="vmsg" id="eLast"></div></div>
     <div class="g2">
       <div><label for="eLogo">Logo adresi</label><div class="lprev"><img id="eLogoP" alt=""><input id="eLogo"></div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -814,7 +831,53 @@ $$('select[data-cat]').forEach(sel => {
 });
 
 /* ---------- render ---------- */
-const stOf = x => { const r = S.status.results || {}; return x.id in r ? (r[x.id] ? 'ok' : 'bad') : 'none'; };
+/* kanal durumu: panelden yapılan canlı tarama, otomatik kontrolden yeniyse o geçerli */
+const SCAN_KEY = 'edyTvScan';
+S.scan = (() => { try { return JSON.parse(localStorage.getItem(SCAN_KEY) || 'null') || {r:{}}; } catch (e) { return {r:{}}; } })();
+const saveScan = () => { try { localStorage.setItem(SCAN_KEY, JSON.stringify(S.scan)); } catch (e) {} };
+const SCAN_LABEL = {ok:'Yayında', ended:'Canlı değil', frozen:'Donmuş', empty:'Boş liste', bad_segment:'Görüntü yok', not_stream:'Yayın değil', timeout:'Zaman aşımı', error:'Bağlantı hatası'};
+const SCAN_HELP = {ok:'Liste açıldı, son video parçasında görüntü verisi var ve yayın ilerliyor.', ended:'Liste bitmiş bir kayıt, canlı yayın değil.', frozen:'Liste birkaç saniye içinde ilerlemedi; yayın donmuş.', empty:'Yayın listesi boş, içinde video parçası yok.', bad_segment:'Video parçası indirildi ama içinde görüntü verisi yok.', not_stream:'Adres bir yayın değil (web sayfası ya da başka bir dosya).', timeout:'Sunucu 9 saniye içinde cevap vermedi.', error:'Sunucuya bağlanılamadı.'};
+function scanLabel(code){
+  code = code || '';
+  if (SCAN_LABEL[code]) return SCAN_LABEL[code];
+  if (code === 'http_403') return 'Erişim engelli';
+  if (code === 'http_404') return 'Bulunamadı';
+  if (code.startsWith('http_')) return 'Hata ' + code.slice(5);
+  if (code.startsWith('variant_')) return 'Kalite listesi yok';
+  if (code.startsWith('segment_')) return 'Parça inmiyor';
+  return code || '—';
+}
+function scanHelp(code){
+  code = code || '';
+  if (SCAN_HELP[code]) return SCAN_HELP[code];
+  if (code === 'http_403') return 'Sunucu erişimi reddetti (403). Bölge kısıtı ya da süresi dolmuş bir link olabilir.';
+  if (code === 'http_404') return 'Adres artık yok (404).';
+  if (code.startsWith('http_')) return 'Sunucu ' + code.slice(5) + ' hatası verdi.';
+  if (code.startsWith('variant_')) return 'Ana liste açıldı ama kalite listesi indirilemedi (' + code.split('_')[1] + ').';
+  if (code.startsWith('segment_')) return 'Liste açıldı ama video parçası indirilemedi (' + code.split('_')[1] + ').';
+  return '';
+}
+function effOf(c){
+  const sc = (S.scan.r || {})[c.id], autoAt = S.status.updated ? Date.parse(S.status.updated) : 0;
+  if (sc && sc.at > autoAt) return {...sc, src:'scan'};
+  const res = S.status.results || {}, det = (S.status.details || {})[c.id];
+  if (!(c.id in res) && !det) return sc ? {...sc, src:'scan'} : null;
+  const idx = (S.status.active || {})[c.id] || (det && det.index) || 0;
+  return {ok: !!res[c.id] || idx > 0, code: det ? det.code : (res[c.id] ? 'ok' : 'error'), res: det && det.res, ms: det && det.ms, index: idx, primary: det && det.primary, at: autoAt, src:'auto'};
+}
+const stOf = x => { const e = effOf(x); return !e ? 'none' : e.ok ? 'ok' : 'bad'; };
+S.scanning = new Set();
+function statusCell(c){
+  if (S.scanning.has(c.id)) return '<span class="sd"><span class="spin"></span>Taranıyor…</span>';
+  const e = effOf(c);
+  if (!e) return '<span class="sd"><i></i>—</span>';
+  const when = e.at ? new Date(e.at).toLocaleString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+  const src = e.src === 'scan' ? 'Canlı tarama' : 'Otomatik kontrol';
+  if (e.ok && e.index > 0) return `<span class="sd" style="color:var(--warn)" title="Ana adres: ${esc(scanLabel(e.primary))}. ${e.index}. yedek adres kullanılıyor. ${src}, ${esc(when)}"><i style="background:var(--warn)"></i><span>Yedekte${e.res ? ' <small>' + esc(e.res) + '</small>' : ''}</span></span>`;
+  const tip = `${scanHelp(e.code)}${e.ms ? ' Süre: ' + (e.ms / 1000).toFixed(1) + ' sn.' : ''} ${src}, ${when}`;
+  return `<span class="sd ${e.ok ? 'ok' : 'bad'}" title="${esc(tip)}"><i></i><span>${esc(scanLabel(e.ok ? 'ok' : e.code))}${e.ok && e.res ? ' <small>' + esc(e.res) + '</small>' : ''}</span></span>`;
+}
+function paintRow(id){ const r = $(`.ch[data-id="${CSS.escape(id)}"] .sdc`); const c = S.data.channels.find(x => x.id === id); if (r && c) r.innerHTML = statusCell(c); }
 function filtered(){
   const q = $('#q').value.trim().toLocaleLowerCase('tr'), g = $('#fg').value, st = $('#fs').value;
   return S.data.channels.filter(c => {
@@ -855,8 +918,7 @@ function renderRows(){
   if (!all.length) $('#rows').innerHTML = `<div class="emptyBox"><b>Henüz kanal yok</b>"İçe aktar" ile iptv-org'daki Türk kanallarını seçebilir ya da "Kanal ekle" ile elle ekleyebilirsin.</div>`;
   else if (!list.length) $('#rows').innerHTML = `<div class="emptyBox"><b>Sonuç yok</b>Filtreleri temizlemeyi dene.</div>`;
   else $('#rows').innerHTML = list.map(c => {
-    const i = all.indexOf(c), st = stOf(c);
-    const stT = st === 'ok' ? 'Çalışıyor' : st === 'bad' ? 'Yanıt yok' : '—';
+    const i = all.indexOf(c);
     return `<div class="ch${c.enabled ? '' : ' off'}${S.sel.has(c.id) ? ' sel' : ''}" data-id="${esc(c.id)}">
       <span class="drag" title="${f ? 'Sürükle: görünen kanallar kendi aralarında sıralanır' : 'Sürükleyerek sırala'}">${ICON.grip}</span>
       <span class="ckc"><input type="checkbox" class="ck" data-a="sel" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Seç"></span>
@@ -864,7 +926,7 @@ function renderRows(){
       <span class="lgc">${c.logo ? imgTag(c.logo, 'lg2') : '<span class="lg2"></span>'}</span>
       <span class="nm" data-a="edit"><b>${esc(c.name)}${((S.status.epg || {}).map || {})[c.id] ? ' <span class="chip" style="font-size:10.5px;padding:0 6px;vertical-align:1px" title="Yayın akışı var">EPG</span>' : ''}${(c.backups || []).length ? ` <span class="chip" style="font-size:10.5px;padding:0 6px;vertical-align:1px" title="${(c.backups || []).length} yedek adres">+${(c.backups || []).length}</span>` : ''}</b><small>${esc(c.url)}</small></span>
       <span class="grc"><select class="cat" data-a="cat" aria-label="Kategori">${catOpts('live', c.group)}</select></span>
-      <span class="sdc">${(S.status.active || {})[c.id] > 0 ? `<span class="sd" style="color:var(--warn)" title="Ana adres çalışmıyor, ${(S.status.active || {})[c.id]}. yedek adres kullanılıyor"><i style="background:var(--warn)"></i>Yedekte</span>` : `<span class="sd ${st}"><i></i>${stT}</span>`}</span>
+      <span class="sdc">${statusCell(c)}</span>
       <span class="swc"><label class="sw" title="Playlist'te göster"><input type="checkbox" data-a="tog" ${c.enabled ? 'checked' : ''} aria-label="Açık"><span></span></label></span>
       <span class="acts">
         <button class="g sm" data-a="play" title="Test et" aria-label="Test et">${ICON.play}</button>
@@ -1083,6 +1145,8 @@ function openEdit(c){
   editing = c || null;
   const v = c || {name:'', group:$('#fg').value || cats('live')[0] || 'Ulusal', url:'', logo:'', tvg_id:'', chno:'', opts:[]};
   $('#eTitle').textContent = c ? 'Kanalı düzenle' : 'Yeni kanal';
+  const ef = c ? effOf(c) : null;
+  $('#eLast').innerHTML = ef ? `Son kontrol: <b style="color:var(${ef.ok ? '--ok' : '--bad'})">${esc(scanLabel(ef.ok ? 'ok' : ef.code))}</b>${ef.res ? ' · ' + esc(ef.res) : ''}${ef.index > 0 ? ' · ' + ef.index + '. yedek adresten' : ''} · ${esc(scanHelp(ef.ok ? 'ok' : ef.code))}` : '';
   $('#eName').value = v.name; $('#eCat').innerHTML = catOpts('live', v.group); $('#eUrl').value = v.url; $('#eLogo').value = v.logo || '';
   $('#eTvg').value = v.tvg_id || ''; $('#eChno').value = v.chno || ''; $('#eOpts').value = (v.opts || []).join('\n');
   $('#eBak').value = (v.backups || []).join('\n');
@@ -1355,6 +1419,59 @@ $('#iAdd').addEventListener('click', () => {
   $('#dImp').close(); toast(`${sel.length} kanal eklendi. Yayınlamak için "Kaydet ve yayınla"ya bas.`, 4000);
 });
 
+/* ---------- yayın tarama ---------- */
+let scanStop = false, scanBad = [];
+async function runScan(){
+  if (!S.data.server || !S.cfg.usersKey) { toast('Tarama Cloudflare Worker üzerinden yapılır. Önce Kullanıcılar sayfasında kullanıcı sistemini başlat ve Xtream sunucu adresini kaydet.', 6000); go('us'); return; }
+  if (S.scanning.size) return;
+  const list = (S.sel.size ? S.data.channels.filter(c => S.sel.has(c.id)) : filtered()).filter(c => c.url);
+  if (!list.length) return toast('Taranacak kanal yok.');
+  scanStop = false; scanBad = [];
+  const bar = $('#scanBar'); bar.classList.remove('hide', 'done');
+  ['#scanSelBad', '#scanOffBad', '#scanClose'].forEach(x => $(x).classList.add('hide')); $('#scanStop').classList.remove('hide');
+  $('#scanTitle').textContent = `${list.length} kanal taranıyor`;
+  let done = 0, ok = 0, where = '';
+  const upd = () => { $('#scanFill').style.width = (done / list.length * 100) + '%'; $('#scanTxt').textContent = `${done}/${list.length} · ${ok} yayında · ${scanBad.length} sorunlu${where}`; };
+  upd();
+  const queue = [...list];
+  const worker = async () => {
+    while (queue.length && !scanStop) {
+      const c = queue.shift();
+      S.scanning.add(c.id); paintRow(c.id);
+      try {
+        const r = await adminFetch('/admin/check', 'POST', {url:c.url, backups:c.backups || [], opts:c.opts || []});
+        if (r.error) throw new Error(r.error);
+        const b = r.best || {};
+        S.scan.r[c.id] = {ok:r.ok, code:b.code, res:b.res || (r.primary || {}).res, ms:b.ms, index:r.index, primary:(r.primary || {}).code, at:Date.now()};
+        if (r.colo && !where) where = ` · konum: ${r.colo}${r.country ? ' (' + r.country + ')' : ''}`;
+        if (r.ok) ok++; else scanBad.push(c.id);
+      } catch (e) {
+        if (e.message === 'old') { scanStop = true; toast('Worker eski sürümde. Tarama için yeni worker.js dosyasını Cloudflare\'e yükle.', 6000); }
+        else if (e.message === 'auth') { scanStop = true; toast('Worker isteği reddetti: Cloudflare\'deki USERS_KEY paneldekiyle aynı olmalı.', 6000); }
+        else scanBad.push(c.id);
+      }
+      S.scanning.delete(c.id); done++; paintRow(c.id); upd(); renderStats();
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  list.forEach(c => { S.scanning.delete(c.id); });
+  saveScan(); renderStats(); renderRows();
+  bar.classList.add('done'); $('#scanStop').classList.add('hide'); $('#scanClose').classList.remove('hide');
+  $('#scanTitle').textContent = scanStop ? 'Tarama durduruldu' : 'Tarama bitti';
+  if (scanBad.length) { $('#scanSelBad').classList.remove('hide'); $('#scanOffBad').classList.remove('hide'); }
+  toast(`${done} kanal tarandı: ${ok} yayında, ${scanBad.length} sorunlu.`, 4500);
+}
+$('#scanBtn').addEventListener('click', runScan);
+$('#scanStop').addEventListener('click', () => { scanStop = true; $('#scanTitle').textContent = 'Durduruluyor…'; });
+$('#scanClose').addEventListener('click', () => $('#scanBar').classList.add('hide'));
+$('#scanSelBad').addEventListener('click', () => { S.sel = new Set(scanBad.filter(id => S.data.channels.some(c => c.id === id))); renderRows(); toast(`${S.sel.size} sorunlu kanal seçildi. Üstteki çubuktan kapatabilir, silebilir ya da taşıyabilirsin.`, 4000); });
+$('#scanOffBad').addEventListener('click', async () => {
+  const bad = S.data.channels.filter(c => scanBad.includes(c.id) && c.enabled);
+  if (!bad.length) return toast('Kapatılacak kanal yok.');
+  if (!await confirmBox(`${bad.length} sorunlu kanal kapatılsın mı?`, 'Kanallar silinmez, sadece playlist\'ten çıkar. Sonra tekrar açabilirsin.', 'Kapat')) return;
+  change(() => bad.forEach(c => c.enabled = false)); toast('Kapatıldı. Yayınlamak için "Kaydet ve yayınla"ya bas.', 4000);
+});
+
 /* ---------- liste bakımı ---------- */
 function fixPlan(){
   const ch = S.data.channels, keyOf = c => (c.url || '').trim().toLowerCase();
@@ -1515,13 +1632,13 @@ $('#themeBtn').addEventListener('click', () => { const l = document.documentElem
 
 /* ---------- cihazlar ve son görülme (Worker yönetici API'si) ---------- */
 S.sess = null; S.sessErr = '';
-async function adminFetch(path, method = 'GET'){
+async function adminFetch(path, method = 'GET', body){
   const srv = (S.data.server || '').replace(/\/+$/, '');
   if (!srv || !S.cfg.usersKey) throw new Error('no_server');
   const ts = Math.floor(Date.now() / 1000);
   const hk = await crypto.subtle.importKey('raw', unb64(S.cfg.usersKey), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
   const sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', hk, enc.encode('edy-admin:' + ts)))].map(b => b.toString(16).padStart(2, '0')).join('');
-  const r = await fetch(srv + path, {method, headers:{'X-Edy-Ts':String(ts), 'X-Edy-Sig':sig}, cache:'no-store'});
+  const r = await fetch(srv + path, {method, headers:{'X-Edy-Ts':String(ts), 'X-Edy-Sig':sig, ...(body ? {'Content-Type':'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined, cache:'no-store'});
   if (r.status === 401) throw new Error('auth');
   if (r.status === 404) throw new Error('old');
   return r.json();
