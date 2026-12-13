@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:00:04+00:00",
+ "updated": "2026-12-13T01:16:31+00:00",
  "results": {
   "capbgwhp": true,
   "wu9ppho6": true,
@@ -13,19 +13,19 @@
   "kvcmdt68": true,
   "tbzukqiu": true,
   "jj9hcutw": true,
-  "iuzsea1n": true,
+  "iuzsea1n": false,
   "pu9fhsyl": true,
   "coil5zgs": true,
   "6g6d7vzq": true,
-  "u6wtt00b": true,
+  "u6wtt00b": false,
   "n1o2abkq": true,
   "u1pd95xo": true,
   "xkivkug2": true,
-  "klt1cu7r": true,
-  "fdgxk7ro": true,
+  "klt1cu7r": false,
+  "fdgxk7ro": false,
   "t8xt8bh2": true,
   "uly1zdso": true,
-  "d19qthf8": true,
+  "d19qthf8": false,
   "vqv261ac": true,
   "anmo33fs": false,
   "ud3k60vk": false,
@@ -35,7 +35,7 @@
   "3z0kafzp": false,
   "7phepgs3": false,
   "anoja55n": false,
-  "lu0xm6ua": true,
+  "lu0xm6ua": false,
   "15olhlew": false,
   "681c4b4e": false,
   "fpejo47n": true,
@@ -44,9 +44,9 @@
   "m2pcippw": false,
   "8wx1nyg7": false,
   "qqxehu41": true,
-  "5st6uvb4": true,
-  "77utny0s": true,
-  "6odzn4r0": true,
+  "5st6uvb4": false,
+  "77utny0s": false,
+  "6odzn4r0": false,
   "54zxpnqn": true,
   "93m7764j": true,
   "mtoztske": true,
@@ -63,7 +63,7 @@
   "y4u55x3i": true,
   "86eaxv4p": false,
   "l6vwzqvq": false,
-  "kf30ib6m": true,
+  "kf30ib6m": false,
   "k4xs9rne": false,
   "tm2u7nys": false,
   "d73e70ql": false,
@@ -74,8 +74,551 @@
   "lt6s4dk3": true
  },
  "active": {},
+ "details": {
+  "capbgwhp": {
+   "ok": true,
+   "code": "ok",
+   "ms": 11928,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "wu9ppho6": {
+   "ok": true,
+   "code": "ok",
+   "ms": 11789,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "bnaqos9v": {
+   "ok": true,
+   "code": "ok",
+   "ms": 7248,
+   "res": "1080p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "onx4npv8": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12168,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "15xr75nj": {
+   "ok": true,
+   "code": "ok",
+   "ms": 20687,
+   "index": 0,
+   "primary": "ok"
+  },
+  "0vwi2utq": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12416,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "44g8n6r3": {
+   "ok": true,
+   "code": "ok",
+   "ms": 7741,
+   "res": "1080p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "7iicgt4o": {
+   "ok": true,
+   "code": "ok",
+   "ms": 7242,
+   "res": "1080p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "ca91clk9": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10573,
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "kvcmdt68": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10334,
+   "res": "1080p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "tbzukqiu": {
+   "ok": true,
+   "code": "ok",
+   "ms": 11297,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "jj9hcutw": {
+   "ok": true,
+   "code": "ok",
+   "ms": 11619,
+   "res": "720p",
+   "variants": 3,
+   "index": 0,
+   "primary": "ok"
+  },
+  "iuzsea1n": {
+   "ok": false,
+   "code": "segment_400",
+   "ms": 1542,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "segment_400"
+  },
+  "pu9fhsyl": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12264,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "coil5zgs": {
+   "ok": true,
+   "code": "ok",
+   "ms": 13435,
+   "index": 0,
+   "primary": "ok"
+  },
+  "6g6d7vzq": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10197,
+   "index": 0,
+   "primary": "ok"
+  },
+  "u6wtt00b": {
+   "ok": false,
+   "code": "segment_400",
+   "ms": 1724,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "segment_400"
+  },
+  "n1o2abkq": {
+   "ok": true,
+   "code": "ok",
+   "ms": 8049,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "u1pd95xo": {
+   "ok": true,
+   "code": "ok",
+   "ms": 8774,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "xkivkug2": {
+   "ok": true,
+   "code": "ok",
+   "ms": 8453,
+   "res": "720p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "klt1cu7r": {
+   "ok": false,
+   "code": "segment_404",
+   "ms": 3620,
+   "res": "720p",
+   "variants": 1,
+   "index": 0,
+   "primary": "segment_404"
+  },
+  "fdgxk7ro": {
+   "ok": false,
+   "code": "segment_404",
+   "ms": 6717,
+   "res": "720p",
+   "variants": 1,
+   "index": 0,
+   "primary": "segment_404"
+  },
+  "t8xt8bh2": {
+   "ok": true,
+   "code": "ok",
+   "ms": 7628,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "uly1zdso": {
+   "ok": true,
+   "code": "ok",
+   "ms": 8440,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "d19qthf8": {
+   "ok": false,
+   "code": "segment_403",
+   "ms": 1434,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "segment_403"
+  },
+  "vqv261ac": {
+   "ok": true,
+   "code": "ok",
+   "ms": 7853,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "anmo33fs": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 288,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "ud3k60vk": {
+   "ok": false,
+   "code": "error",
+   "ms": 400,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  },
+  "9z9bopta": {
+   "ok": false,
+   "code": "http_404",
+   "ms": 411,
+   "index": 0,
+   "primary": "http_404"
+  },
+  "u621r1eu": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12319,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "djxnieis": {
+   "ok": false,
+   "code": "error",
+   "ms": 267,
+   "detail": "<urlopen error [Errno -2] Name or service not known>",
+   "index": 0,
+   "primary": "error"
+  },
+  "3z0kafzp": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 573,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "7phepgs3": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 824,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "anoja55n": {
+   "ok": false,
+   "code": "error",
+   "ms": 388,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  },
+  "lu0xm6ua": {
+   "ok": false,
+   "code": "frozen",
+   "ms": 11028,
+   "res": "720p",
+   "variants": 3,
+   "index": 0,
+   "primary": "frozen"
+  },
+  "15olhlew": {
+   "ok": false,
+   "code": "error",
+   "ms": 388,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  },
+  "681c4b4e": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 613,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "fpejo47n": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10110,
+   "res": "720p",
+   "variants": 1,
+   "index": 0,
+   "primary": "ok"
+  },
+  "g3hi97je": {
+   "ok": false,
+   "code": "error",
+   "ms": 319,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  },
+  "0vtz362b": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 367,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "m2pcippw": {
+   "ok": false,
+   "code": "http_404",
+   "ms": 256,
+   "index": 0,
+   "primary": "http_404"
+  },
+  "8wx1nyg7": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 413,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "qqxehu41": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10517,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "ok"
+  },
+  "5st6uvb4": {
+   "ok": false,
+   "code": "segment_401",
+   "ms": 1298,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "segment_401"
+  },
+  "77utny0s": {
+   "ok": false,
+   "code": "segment_401",
+   "ms": 1438,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "segment_401"
+  },
+  "6odzn4r0": {
+   "ok": false,
+   "code": "variant_403",
+   "ms": 830,
+   "res": "720p",
+   "variants": 3,
+   "index": 0,
+   "primary": "variant_403"
+  },
+  "54zxpnqn": {
+   "ok": true,
+   "code": "ok",
+   "ms": 9909,
+   "res": "1080p",
+   "variants": 3,
+   "index": 0,
+   "primary": "ok"
+  },
+  "93m7764j": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12166,
+   "res": "720p",
+   "variants": 3,
+   "index": 0,
+   "primary": "ok"
+  },
+  "mtoztske": {
+   "ok": true,
+   "code": "ok",
+   "ms": 12297,
+   "res": "720p",
+   "variants": 3,
+   "index": 0,
+   "primary": "ok"
+  },
+  "khqa5es6": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 488,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "5y38rgfn": {
+   "ok": false,
+   "code": "http_401",
+   "ms": 502,
+   "index": 0,
+   "primary": "http_401"
+  },
+  "mz5172jo": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 563,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "9q9wxzu1": {
+   "ok": false,
+   "code": "error",
+   "ms": 324,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  },
+  "upao22w4": {
+   "ok": true,
+   "code": "ok",
+   "ms": 9932,
+   "index": 0,
+   "primary": "ok"
+  },
+  "n34t0e0f": {
+   "ok": false,
+   "code": "error",
+   "ms": 93,
+   "detail": "<urlopen error [Errno -2] Name or service not known>",
+   "index": 0,
+   "primary": "error"
+  },
+  "vbidu69b": {
+   "ok": true,
+   "code": "ok",
+   "ms": 10631,
+   "variants": 2,
+   "index": 0,
+   "primary": "ok"
+  },
+  "c219flh4": {
+   "ok": false,
+   "code": "http_404",
+   "ms": 789,
+   "index": 0,
+   "primary": "http_404"
+  },
+  "llktz883": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 431,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "gl69bz96": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 92,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "y4u55x3i": {
+   "ok": true,
+   "code": "ok",
+   "ms": 8408,
+   "res": "1440p",
+   "variants": 5,
+   "index": 0,
+   "primary": "ok"
+  },
+  "86eaxv4p": {
+   "ok": false,
+   "code": "http_403",
+   "ms": 151,
+   "index": 0,
+   "primary": "http_403"
+  },
+  "l6vwzqvq": {
+   "ok": false,
+   "code": "http_404",
+   "ms": 413,
+   "index": 0,
+   "primary": "http_404"
+  },
+  "kf30ib6m": {
+   "ok": false,
+   "code": "segment_401",
+   "ms": 1866,
+   "res": "1080p",
+   "variants": 4,
+   "index": 0,
+   "primary": "segment_401"
+  },
+  "k4xs9rne": {
+   "ok": false,
+   "code": "error",
+   "ms": 239,
+   "detail": "<urlopen error [Errno -2] Name or service not known>",
+   "index": 0,
+   "primary": "error"
+  },
+  "tm2u7nys": {
+   "ok": false,
+   "code": "http_404",
+   "ms": 222,
+   "index": 0,
+   "primary": "http_404"
+  },
+  "d73e70ql": {
+   "ok": false,
+   "code": "error",
+   "ms": 389,
+   "detail": "Remote end closed connection without response",
+   "index": 0,
+   "primary": "error"
+  }
+ },
  "epg": {
-  "updated": "2026-12-13T01:00:04+00:00",
+  "updated": "2026-12-13T01:16:31+00:00",
   "sources": [
    {
     "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
