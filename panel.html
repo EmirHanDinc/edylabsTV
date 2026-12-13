@@ -1429,8 +1429,13 @@ $$('[data-it]').forEach(b => b.addEventListener('click', () => setImpTab(b.datas
 $('#impBtn').addEventListener('click', () => { $('#iq').value = ''; $('#dImp').showModal(); setImpTab('org'); });
 $('#iUrlGo').addEventListener('click', async () => {
   const u = $('#iUrl').value.trim(); if (!u) return; $('#iInfo').textContent = 'Okunuyor…';
-  try { const r = await fetch(u); imp = parseM3U(await r.text()); renderImp(); if (!imp.length) $('#iInfo').textContent = 'Bu adreste kanal bulunamadı.'; }
-  catch (e) { $('#iInfo').textContent = 'Adres okunamadı. Sunucu tarayıcı erişimine izin vermiyor olabilir; içeriği "M3U yapıştır" sekmesine yapıştırmayı dene.'; }
+  try {
+    const {text, via} = await fetchList(u);
+    imp = parseM3U(text); renderImp();
+    if (!imp.length) $('#iInfo').textContent = 'Bu adreste kanal bulunamadı.';
+    else if (via !== 'direct') $('#iInfo').textContent += via === 'worker-vlc' ? ' (Site sadece oynatıcılara izin veriyor; liste Worker üzerinden VLC gibi alındı.)' : ' (Site tarayıcıya izin vermediği için liste Worker üzerinden alındı.)';
+  }
+  catch (e) { $('#iInfo').textContent = e.message; }
 });
 $('#iTxtGo').addEventListener('click', () => { imp = parseM3U($('#iTxt').value); imp.forEach(c => c._s = true); renderImp(); });
 $('#iq').addEventListener('input', renderImp);
@@ -1499,6 +1504,20 @@ $('#scanOffBad').addEventListener('click', async () => {
   change(() => bad.forEach(c => c.enabled = false)); toast('Kapatıldı. Yayınlamak için "Kaydet ve yayınla"ya bas.', 4000);
 });
 
+/* ---------- liste indirme: önce doğrudan, CORS'a takılırsa Worker üzerinden ---------- */
+async function fetchList(url){
+  try {
+    const r = await fetch(url);
+    if (r.ok) { const t = (await r.text()).replace(/^\uFEFF/, ''); if (/#EXTM3U|#EXTINF/i.test(t.slice(0, 5000))) return {text:t, via:'direct'}; }
+  } catch (e) { /* CORS ya da ağ hatası: Worker'a geç */ }
+  if (!S.data.server || !S.cfg.usersKey) throw new Error('Bu site listeyi tarayıcıya vermiyor. Worker üzerinden çekebilmek için Kullanıcılar sayfasında Xtream sunucu adresini kaydet.');
+  let j;
+  try { j = await adminFetch('/admin/fetch', 'POST', {url}); }
+  catch (e) { throw new Error(e.message === 'old' ? 'Worker eski sürümde: yeni worker.js dosyasını Cloudflare\'e yükle.' : e.message === 'auth' ? 'Worker isteği reddetti (USERS_KEY).' : 'Worker\'a ulaşılamadı: ' + e.message); }
+  if (!j.ok) throw new Error('Liste alınamadı: ' + (j.error || 'bilinmeyen hata'));
+  return {text:j.text, via: j.as === 'vlc' ? 'worker-vlc' : 'worker'};
+}
+
 /* ---------- çalışan link bulucu ---------- */
 const LINK_DEFAULTS = ['https://iptv-org.github.io/iptv/countries/tr.m3u', 'https://iptv-org.github.io/iptv/languages/tur.m3u'];
 const TRM = {'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u','Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ş':'S','Ü':'U','Â':'A','Î':'I','Û':'U'};
@@ -1511,7 +1530,7 @@ async function loadPool(){
   const srcs = (S.data.link_sources || []).length ? S.data.link_sources : LINK_DEFAULTS;
   const pool = [];
   for (const u of srcs) {
-    try { const t = await (await fetch(u)).text(); parseM3U(t).forEach(it => pool.push({...it, src:u})); }
+    try { const {text:t} = await fetchList(u); parseM3U(t).forEach(it => pool.push({...it, src:u})); }
     catch (e) { toast('Kaynak okunamadı: ' + u, 4000); }
   }
   FIND.pool = pool; return pool;

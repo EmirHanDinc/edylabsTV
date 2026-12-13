@@ -263,9 +263,18 @@ def fetch_source(url, cache_dir):
             with open(path, "rb") as f:
                 raw = f.read()
             return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        raw = r.read()
+    raw = b""
+    for agent in (UA, "VLC/3.0.20 LibVLC/3.0.20"):   # bazı siteler sadece oynatıcılara cevap verir
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                raw = r.read()
+            body = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+            if body.lstrip()[:7] in (b"#EXTM3U", b"<?xml v") or b"<tv" in body[:2000] or b"#EXTINF" in body[:5000]:
+                break
+        except Exception:
+            if agent != UA:
+                raise
     if path:
         with open(path, "wb") as f:
             f.write(raw)
