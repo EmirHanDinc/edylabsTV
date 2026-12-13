@@ -18,7 +18,12 @@
       "Diğer",
       "Eğitim",
       "Ekonomi",
-      "beIN Sports"
+      "beIN Sports",
+      "Arabia",
+      "France",
+      "Spain",
+      "Turkey",
+      "United Kingdom"
     ],
     "movie": [
       "Aksiyon",
@@ -117,16 +122,6 @@
       "group": "Müzik",
       "opts": [],
       "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8"
-    },
-    {
-      "id": "kvcmdt68",
-      "enabled": true,
-      "name": "Kanal 7 Avrupa",
-      "tvg_id": "Kanal7Avrupa.tr@SD",
-      "logo": "https://i.imgur.com/wlfyj5l.png",
-      "group": "Diğer",
-      "opts": [],
-      "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
     },
     {
       "id": "jj9hcutw",
@@ -250,50 +245,6 @@
       "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8"
     },
     {
-      "name": "TRT Spor",
-      "tvg_id": "TRTSpor.tr@SD",
-      "logo": "https://i.imgur.com/6tv0zxh.png",
-      "chno": "",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
-      "id": "anmo33fs",
-      "enabled": true
-    },
-    {
-      "name": "A Spor",
-      "tvg_id": "ASpor.tr@SD",
-      "logo": "https://i.imgur.com/ZhkZzLf.png",
-      "chno": "",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
-      "id": "u621r1eu",
-      "enabled": true
-    },
-    {
-      "name": "BabyTV Turkiye",
-      "tvg_id": "BabyTV.uk@Turkiye",
-      "logo": "https://i.imgur.com/4BDJ5FT.png",
-      "chno": "",
-      "group": "Çocuk",
-      "opts": [],
-      "url": "https://saran-live.ercdn.net/babytv/index.m3u8",
-      "id": "3z0kafzp",
-      "enabled": true
-    },
-    {
-      "name": "Disney Jr.",
-      "tvg_id": "DisneyJr.tr@SD",
-      "logo": "https://www.dsmart.com.tr/api/v1/public/images/kanallar/disneyjr.png",
-      "chno": "",
-      "group": "Çocuk",
-      "opts": [],
-      "url": "https://saran-live.ercdn.net/disneyjunior/index.m3u8",
-      "id": "681c4b4e",
-      "enabled": true
-    },
-    {
       "name": "Elsharq TV",
       "tvg_id": "ElsharqTV.tr@SD",
       "logo": "https://i.imgur.com/8vmfZb5.png",
@@ -305,17 +256,6 @@
       "enabled": true
     },
     {
-      "name": "FX",
-      "tvg_id": "FX.tr@HD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/FX_International_logo.svg/960px-FX_International_logo.svg.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://saran-live.ercdn.net/fx/index.m3u8",
-      "id": "0vtz362b",
-      "enabled": true
-    },
-    {
       "name": "Halk TV",
       "tvg_id": "HalkTV.tr@SD",
       "logo": "https://i.imgur.com/xM0HA30.png",
@@ -324,17 +264,6 @@
       "opts": [],
       "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
       "id": "qqxehu41",
-      "enabled": true
-    },
-    {
-      "name": "Kanal 7",
-      "tvg_id": "Kanal7.tr@SD",
-      "logo": "https://i.imgur.com/0gq9xOm.png",
-      "chno": "",
-      "group": "Ulusal",
-      "opts": [],
-      "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
-      "id": "77utny0s",
       "enabled": true
     },
     {
@@ -360,17 +289,6 @@
       "enabled": true
     },
     {
-      "name": "TRT Belgesel",
-      "tvg_id": "TRTBelgesel.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png",
-      "chno": "",
-      "group": "Belgesel",
-      "opts": [],
-      "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
-      "id": "gl69bz96",
-      "enabled": true
-    },
-    {
       "name": "TRT Kurdî",
       "tvg_id": "TRTKurdi.tr@SD",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/TRT_Kurd%C3%AE_logo.svg/960px-TRT_Kurd%C3%AE_logo.svg.png",
@@ -382,49 +300,14 @@
       "enabled": true
     },
     {
-      "name": "TRT Spor Yildiz",
-      "tvg_id": "TRTSporYildiz.tr@SD",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg/960px-TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg.png",
-      "chno": "",
-      "group": "Spor",
-      "opts": [],
-      "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8",
-      "id": "86eaxv4p",
-      "enabled": true
-    },
-    {
-      "name": "beIN Sports 1 Turk",
-      "tvg_id": "beINSports1Turk.tr@SD",
-      "logo": "https://images.seeklogo.com/logo-png/48/1/bein-sports-1-logo-png_seeklogo-481583.png",
-      "chno": "",
-      "group": "beIN Sports",
-      "opts": [],
-      "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
-      "id": "a9v6cubc",
+      "id": "02qlzvyk",
       "enabled": true,
-      "backups": []
-    },
-    {
-      "id": "8t8g9g53",
-      "enabled": true,
-      "name": "kanal",
-      "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%235317279904b909276b540",
-      "group": "beIN Sports",
-      "logo": "",
+      "name": "Nat Geo Wild",
+      "url": "https://flat-frog-c64c.ninnikusmasal.workers.dev/?url=https%3A%2F%2Fkool.to%2Fkool-iptv%2Fplay%2F10783553250ea885deefe4",
+      "group": "Ulusal",
+      "logo": "https://www.svgrepo.com/download/303387/national-geographic-logo.svg",
       "tvg_id": "",
-      "chno": "",
-      "opts": [],
-      "backups": []
-    },
-    {
-      "id": "vi5vxsuy",
-      "enabled": true,
-      "name": "vavo demee",
-      "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F3502516687d88e81fb2613",
-      "group": "beIN Sports",
-      "logo": "",
-      "tvg_id": "",
-      "chno": "",
+      "chno": "1",
       "opts": [],
       "backups": []
     }
